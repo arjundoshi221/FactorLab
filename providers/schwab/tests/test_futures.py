@@ -108,6 +108,8 @@ def test_parse_contract(symbol: str, expected: tuple[str, int, int] | None) -> N
         ({"product_type": "common"}, "futures product type"),
         ({"months": "HMUA"}, "month codes"),
         ({"depth": 0}, "depth"),
+        ({"horizon_months": -1}, "horizon_months"),
+        ({"horizon_months": 121}, "horizon_months"),
     ],
 )
 def test_roster_entries_are_validated(kwargs: dict[str, Any], message: str) -> None:
@@ -183,6 +185,49 @@ def test_discovery_keeps_depth_contracts_from_the_active_one() -> None:
     ]
     rows = normalize_futures_contracts(capture(payload, roots=[deep.to_mapping()]))
     assert [r.ref.alias_value for r in rows] == ["/ESZ26", "/ESH27", "/ESM27", "/ESU27"]
+
+
+CL5 = FuturesRoot(
+    "/CL", "XNYM", "commodity_future", "FGHJKMNQUVXZ", "WTI crude oil", horizon_months=60
+)
+
+
+def test_horizon_candidates_cover_every_cycle_month_to_the_horizon() -> None:
+    es = FuturesRoot("/ES", "XCME", "index_future", "HMUZ", horizon_months=60)
+    symbols = candidate_symbols(es, date(2026, 12, 2))
+    assert symbols[:3] == ["/ES", "/ESZ26", "/ESH27"]
+    assert symbols[-1] == "/ESZ31"
+    assert len(symbols) == 1 + 21
+    assert len(candidate_symbols(CL5, date(2026, 12, 2))) == 1 + 61
+
+
+def test_horizon_discovery_keeps_every_live_contract_to_the_horizon() -> None:
+    # FETCHED is 2026-09-14, so the horizon ends 2031-09-14. The expiring September
+    # contract is kept even though December is active: the whole curve is recorded.
+    payload = {
+        "/CLV26": future("/CLV26", date(2026, 9, 22)),
+        "/CLX26": future("/CLX26", date(2026, 10, 20), active=True),
+        "/CLU31": future("/CLU31", date(2031, 8, 20)),
+        "/CLV31": future("/CLV31", date(2031, 9, 22)),  # past the horizon
+        "/CLQ26": future("/CLQ26", date(2026, 8, 20)),  # expired
+    }
+    rows = normalize_futures_contracts(capture(payload, roots=[CL5.to_mapping()]))
+    assert [r.ref.alias_value for r in rows] == ["/CLV26", "/CLX26", "/CLU31"]
+
+
+def test_contract_plan_splits_a_horizon_root_too_long_for_one_request() -> None:
+    roots = [ES.to_mapping(), CL5.to_mapping(), ES.to_mapping() | {"root": "/NQ"}]
+    source = SchwabFuturesContracts(SchwabSettings(name="schwab"))
+    units = source.plan(ReferenceRequest("USA", params={"roots": roots, "as_of": "2026-12-02"}))
+    by_name = {u.name: u for u in units}
+    assert by_name["futures_contracts:/CL:0"].params["symbols"][:2] == ["/CL", "/CLZ26"]
+    assert [len(by_name[f"futures_contracts:/CL:{n}"].params["symbols"]) for n in (0, 1)] == [
+        50,
+        12,
+    ]
+    assert all(len(u.params["symbols"]) <= 50 for u in units)
+    assert len({u.name for u in units}) == len(units)
+    assert {r["root"] for u in units for r in u.params["roots"]} == {"/ES", "/CL", "/NQ"}
 
 
 def test_roots_become_listings_named_from_the_roster() -> None:

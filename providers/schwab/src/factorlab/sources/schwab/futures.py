@@ -3,7 +3,9 @@
 Schwab names a futures root ``/ES`` and a dated contract ``/ESZ26`` (root, CME month
 code, two-digit year). Quoting a root returns its active contract. Discovery quotes
 each root together with the next few contracts of its listing cycle and keeps the
-active contract and the ones after it; nothing here touches the network or the clock.
+active contract and the ones after it, or, for a root with a ``horizon_months``, every
+listed contract expiring within that horizon. Nothing here touches the network or the
+clock.
 
 Field names follow Schwab's ``QuoteFuture`` and ``ReferenceFuture`` schemas. The
 settlement field is read from the quote first and the reference second, because
@@ -13,6 +15,7 @@ capture (F-043 acceptance).
 
 from __future__ import annotations
 
+import calendar
 import logging
 import re
 from collections.abc import Iterator, Mapping, Sequence
@@ -38,6 +41,7 @@ log = logging.getLogger(__name__)
 
 MONTH_CODES = "FGHJKMNQUVXZ"  # January .. December
 _EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
+MAX_HORIZON_MONTHS = 120
 _ROOT = re.compile(r"/[A-Z0-9]{1,4}")
 _CONTRACT = re.compile(r"(?P<root>/[A-Z0-9]{1,4}?)(?P<month>[FGHJKMNQUVXZ])(?P<year>\d{2})")
 
@@ -52,6 +56,8 @@ class FuturesRoot:
     months: str  # listing cycle as CME month codes, e.g. "HMUZ"
     name: str = ""
     depth: int = 2  # active contract plus the next ``depth - 1``
+    # When set, every listed contract expiring within this many months (depth ignored).
+    horizon_months: int = 0
 
     def __post_init__(self) -> None:
         if not _ROOT.fullmatch(self.root):
@@ -64,6 +70,11 @@ class FuturesRoot:
             raise ValueError(f"{self.root}: months must be CME month codes, got {self.months!r}")
         if self.depth < 1:
             raise ValueError(f"{self.root}: depth must be positive")
+        if not 0 <= self.horizon_months <= MAX_HORIZON_MONTHS:
+            raise ValueError(
+                f"{self.root}: horizon_months must be 0..{MAX_HORIZON_MONTHS},"
+                f" got {self.horizon_months}"
+            )
 
     @classmethod
     def from_mapping(cls, item: Mapping[str, Any]) -> FuturesRoot:
@@ -74,6 +85,7 @@ class FuturesRoot:
             months=str(item["months"]).upper(),
             name=str(item.get("name") or ""),
             depth=int(item.get("depth", 2)),
+            horizon_months=int(item.get("horizon_months") or 0),
         )
 
     def to_mapping(self) -> dict[str, Any]:
@@ -84,6 +96,7 @@ class FuturesRoot:
             "months": self.months,
             "name": self.name,
             "depth": self.depth,
+            "horizon_months": self.horizon_months,
         }
 
     def ref(self) -> InstrumentRef:
@@ -118,8 +131,29 @@ def cycle_contracts(root: FuturesRoot, as_of: date, count: int) -> list[str]:
     return out
 
 
+def add_months(day: date, months: int) -> date:
+    """``day`` moved ``months`` calendar months on, clamped to the end of the month."""
+    year, month = divmod(day.month - 1 + months, 12)
+    year, month = day.year + year, month + 1
+    last = calendar.monthrange(year, month)[1]
+    return date(year, month, min(day.day, last))
+
+
+def horizon_contracts(root: FuturesRoot, as_of: date) -> list[str]:
+    """Every contract of ``root``'s cycle from ``as_of``'s month to the horizon's month."""
+    out: list[str] = []
+    for offset in range(root.horizon_months + 1):
+        moved = add_months(as_of.replace(day=1), offset)
+        if MONTH_CODES[moved.month - 1] in root.months:
+            out.append(contract_symbol(root.root, moved.year, moved.month))
+    return out
+
+
 def candidate_symbols(root: FuturesRoot, as_of: date) -> list[str]:
-    """What discovery quotes for ``root``: the root and enough contracts to roll past one."""
+    """What discovery quotes for ``root``: the root and enough contracts to roll past one,
+    or every cycle contract up to the horizon. Unlisted ones come back as invalid."""
+    if root.horizon_months:
+        return [root.root, *horizon_contracts(root, as_of)]
     return [root.root, *cycle_contracts(root, as_of, root.depth + 2)]
 
 
@@ -237,10 +271,14 @@ def _contract_rows(
         if expiry >= today:
             dated.append((expiry, symbol, item))
     dated.sort()
-    active_expiry = next((expiry for expiry, symbol, _ in dated if symbol == active), None)
-    if active_expiry is not None:
-        dated = [row for row in dated if row[0] >= active_expiry]
-    for expiry, symbol, item in dated[: root.depth]:
+    if root.horizon_months:
+        # Every live contract to the horizon; no active contract needed, so a root's
+        # candidates may span several captures.
+        limit = add_months(today, root.horizon_months)
+        kept = [row for row in dated if row[0] <= limit]
+    else:
+        kept = _from_active(dated, active)[: root.depth]
+    for expiry, symbol, item in kept:
         reference = item.get("reference") or {}
         quote = item.get("quote") or {}
         multiplier = _count(reference.get("futureMultiplier"))
@@ -252,6 +290,15 @@ def _contract_rows(
             multiplier=multiplier or 1,
             tick_size=_price(quote.get("tick")) or None,
         )
+
+
+def _from_active(
+    dated: list[tuple[date, str, Mapping[str, Any]]], active: str
+) -> list[tuple[date, str, Mapping[str, Any]]]:
+    active_expiry = next((expiry for expiry, symbol, _ in dated if symbol == active), None)
+    if active_expiry is None:
+        return dated
+    return [row for row in dated if row[0] >= active_expiry]
 
 
 def normalize_futures_contracts(capture: RawCapture) -> list[ContractRecord]:
@@ -316,13 +363,16 @@ def batches(items: Sequence[Any], size: int) -> Iterator[Sequence[Any]]:
 
 
 __all__ = [
+    "MAX_HORIZON_MONTHS",
     "MONTH_CODES",
     "FuturesRoot",
+    "add_months",
     "batches",
     "candidate_symbols",
     "contract_symbol",
     "cycle_contracts",
     "futures_ref",
+    "horizon_contracts",
     "normalize_futures_contracts",
     "normalize_futures_quotes",
     "normalize_futures_roots",

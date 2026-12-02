@@ -270,7 +270,8 @@ class SchwabFuturesContracts(_SchwabSource):
 
     ``params.roots`` holds roster entries and ``params.as_of`` the date the cycle
     starts from (the caller's clock, so ``plan`` stays pure). Each unit quotes whole
-    roots: a root with its next contracts never spans two captures. Not registered
+    roots: a depth root with its next contracts never spans two captures; a horizon
+    root longer than one request gets captures of its own. Not registered
     until a recorded production capture backs its conformance fixture.
     """
 
@@ -285,9 +286,27 @@ class SchwabFuturesContracts(_SchwabSource):
         units: list[FetchUnit] = []
         batch: list[FuturesRoot] = []
         size = 0
+        limit = self.settings.quote_batch_size
         for root in [*roots, None]:
             wanted = len(candidate_symbols(root, as_of)) if root else 0
-            if batch and (root is None or size + wanted > self.settings.quote_batch_size):
+            if root is not None and root.horizon_months and wanted > limit:
+                # A horizon root needs no active quote alongside its contracts, so one
+                # too long for a request is split across captures of its own.
+                symbols = candidate_symbols(root, as_of)
+                for n, start in enumerate(range(0, len(symbols), limit)):
+                    units.append(
+                        FetchUnit(
+                            f"futures_contracts:{root.root}:{n}",
+                            self._channel("quotes"),
+                            params={
+                                "symbols": symbols[start : start + limit],
+                                "roots": [root.to_mapping()],
+                            },
+                            instruments=(root.ref(),),
+                        )
+                    )
+                continue
+            if batch and (root is None or size + wanted > limit):
                 symbols = [s for item in batch for s in candidate_symbols(item, as_of)]
                 units.append(
                     FetchUnit(
