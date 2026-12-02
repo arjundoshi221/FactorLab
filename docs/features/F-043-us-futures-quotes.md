@@ -72,3 +72,8 @@ streaming recorder that would deliver 1-minute futures bars (F-021) is unbuilt a
 
 - 2026-10-22: roster deepened for the hub's futures curves (F-044): per-root `depth` 3-12,
   about 72 contracts and 2 `/quotes` requests a minute. Needs an `ingest-us` release.
+- 2026-12-02: per-root `horizon_months` records every listed contract expiring within the
+  horizon (depth ignored), and a root too long for one 50-symbol request is split across
+  captures. All 14 roots set to 60 months; metals and `/6E` probe all twelve months for
+  serials (`024c7da`). Deployed as `ingest-trial/futures-us/024c7da42ec6`: 313 contracts
+  resolved and quoted every minute.

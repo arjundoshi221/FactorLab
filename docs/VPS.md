@@ -14,6 +14,15 @@ values.
 
 ## Server
 
+US futures five-year curves, 2026-12-02 12:39 UTC: `ingest-trial/futures-us/024c7da42ec6`
+([workflow](https://github.com/arjundoshi221/FactorLab/actions/runs/46882903789), success)
+replaced only `futures-us` (image `0.0.0-trial.024c7da42ec6`; previous `0.0.0-trial.71242a70d9e7`).
+Every roster root now has `horizon_months: 60`: the first roster refresh resolved 313 contracts
+(previously about 72): /CL 60, /NG 60, /HG 46, /GC 31, /SI 31, /6E 28, /ES 20, /NQ 11, /RTY 10,
+/YM 4, and 3 each for /ZT, /ZF, /ZN and /ZB. In the first 4 minutes `market.futures_quotes`
+took 711 rows covering all 313 contracts, with no warnings. Quote rows are about 4x the earlier
+rate, so watch ClickHouse memory and part counts.
+
 IBKR Flex sync from the hub (F-047), 2026-10-30: `ingest-trial/ingest-broker/a711b2d2151b`
 ([workflow](https://github.com/arjundoshi221/FactorLab/actions/runs/41098028600), success)
 replaced `ibkr-snapshot` and added `ibkr-flex-runner` (profile `ibkr`, backend network only,
