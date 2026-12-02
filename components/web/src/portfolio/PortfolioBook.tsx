@@ -1,13 +1,17 @@
-import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import type { AccountFee, AttrValue, BrokerAccount, CatalogEntry, CatalogKind, Dimension, IbkrValues, ItemsPage, OrderAssignment, OrdersPage, PnlDetail, PnlGroup, PnlReport as PnlReportPayload, Profile, ReconciliationRow, StatementInfo, TaggedOrder } from "./types";
 import { errorMessage, fetchJson, useRemote } from "../shared/api";
 import { formatTime } from "../shared/format";
 import { toNumber } from "../shared/market";
-import { Amount, EmptyState, GroupByChips, PortfolioHeader, PortfolioIcon, ProfileSelect, setPortfolioQuery, usePortfolioRefresh } from "./PortfolioUI";
-import { sumDecimals, treeKeys, useDimensions, useGroupBy, type Level } from "./pivot";
+import { Amount, EmptyState, PortfolioHeader, PortfolioIcon, ProfileSelect, portfolioNumber, setPortfolioQuery, usePortfolioRefresh } from "./PortfolioUI";
+import { sumDecimals, useDimensions, type TreeNode } from "./pivot";
 import { DISPLAY_CURRENCIES, FX_UNAVAILABLE, inCurrency } from "./fx";
-import { attributeLevel, pnlSections, tagLevel, TAG_LEVELS, type PnlNode, type PnlSection, type PnlTotals } from "./pnlPivot";
+import { aggregatePnl, pnlSections, TAG_LEVELS, type PnlTotals } from "./pnlPivot";
+import { formatMeasure, splitCells, type Field, type MatrixNode, type Measure } from "./pivot/engine";
+import { dimensionField, LONG, plainValue, rowField, SHORT, sideOf, tagFields } from "./pivot/fields";
+import { Pivot, pivotLevels } from "./pivot/Pivot";
+import { usePivotState } from "./pivot/state";
 import { GroupTrades } from "./GroupTrades";
 import { ytdStart } from "./pnlSplit";
 import "./Portfolio.css";
@@ -278,14 +282,33 @@ function symbolList(rows: { trading_symbol: string }[]): string {
 }
 
 const ownLevel = { themes: "theme", strategies: "strategy", "trade-names": "trade_name" } as const;
-type SortKey = "realized" | "unrealized" | "commissions" | "total" | "ibkr_total";
+
+const CLOSED: AttrValue = { id: "closed", label: "Closed" };
+/** Row fields every PnL report offers besides tags and API dimensions. */
+const pnlRowFields: Field<PnlDetail>[] = [
+  rowField("side", "Side", "Position", row => sumDecimals([row.quantity]) === "0" ? CLOSED : sideOf(row.quantity), { order: [LONG, SHORT, CLOSED], description: "Long, short or closed out" }),
+  rowField("account", "Account", "Position", row => plainValue(row.account_id, `${row.broker_code.toUpperCase()} · ${row.account_id}`), { description: "Broker account holding the instrument" }),
+];
+
+/** A holding's own figures in the totals shape, so leaves use the same columns as groups. */
+const holdingTotals = (row: PnlDetail): PnlTotals => ({
+  realized: row.realized, unrealized: row.unrealized, commissions: row.commissions, total: row.total, issues: row.issues, excluded: [],
+  ibkr_realized: row.ibkr_realized ?? null, ibkr_unrealized: row.ibkr_unrealized ?? null, ibkr_total: row.ibkr_total ?? null, ibkr_excluded: [], ibkr_issues: row.ibkr_issues ?? [],
+});
+
+const withCells = <T, A>(node: TreeNode<T, A>, column: Field<T> | null, aggregate: (rows: T[]) => A): MatrixNode<T, A> =>
+  ({ ...node, cells: splitCells(node.rows, column, aggregate), children: node.children.map(child => withCells(child, column, aggregate)) });
+
+const PNL_MEASURES = ["realized", "unrealized", "commissions", "total", "ibkr_total"];
 
 function PnlValues({ kind, userId, filter, period, currency, account }: { kind: CatalogKind; userId: string; filter: string; period: Period; currency: string; account: BrokerAccount | undefined }) {
   const ytd = period === "ytd";
+  const suffix = ytd ? " YTD" : "";
   const dimensions = useDimensions();
   const own = ownLevel[kind];
-  const [groupBy, setGroupBy] = useGroupBy([own]);
-  const requested = dimensions.filter(dimension => groupBy.includes(dimension.id));
+  const pivot = usePivotState(useMemo(() => ({ rows: [own], vals: PNL_MEASURES, sort: { by: "total", desc: true }, minRows: 1 }), [own]));
+  const used = [...pivot.rows, ...(pivot.cols ? [pivot.cols] : []), ...Object.keys(pivot.filters)];
+  const requested = dimensions.filter(dimension => used.includes(dimension.id));
   const dims = requested.map(dimension => dimension.id).join(",");
   const remote = useRemote<PnlReportPayload>(`${API}/pnl/${kind}?user_id=${userId}${filter}${ytd ? `&since=${ytdStart()}` : ""}${dims ? `&dims=${encodeURIComponent(dims)}` : ""}`, 60_000);
   const catalog = (tag: CatalogKind) => `${API}/catalogs/${tag}?user_id=${encodeURIComponent(userId)}`;
@@ -303,120 +326,77 @@ function PnlValues({ kind, userId, filter, period, currency, account }: { kind: 
   };
   // Every holding in the display currency at the broker's rates; same-tag groups merge across currencies.
   const groups = remote.data ? inCurrency(remote.data.items, currency, remote.data.fx_rates ?? []) : [];
+  const details = groups.flatMap(group => group.details);
   const unavailable = remote.data?.unavailable_dimensions ?? [];
   // Group by an attribute only once the API has labelled every holding, so an unlabelled one is never shown as Unclassified.
   const failed = requested.filter(dimension => unavailable.includes(dimension.id));
-  const labelled = (dimension: Dimension) => !failed.includes(dimension) && remote.data !== null && groups.every(group => group.details.every(detail => detail.attributes?.[dimension.id]));
+  const labelled = (dimension: Dimension) => !failed.includes(dimension) && remote.data !== null && details.every(detail => detail.attributes?.[dimension.id]);
   const pending = requested.filter(dimension => !failed.includes(dimension) && !labelled(dimension));
-  const levels = groupBy.flatMap((id): Level<PnlDetail>[] => {
-    const tag = TAG_LEVELS.find(item => item.id === id);
-    if (tag) {
-      const entries = catalogs[tag.kind].data?.items;
-      const known = new Map((entries ?? []).map(entry => [entry.id, entry.name]));
-      if (tag.id === own) for (const group of groups) if (group.id !== null) known.set(group.id, group.name);
-      return [tagLevel(tag, entries || tag.id === own ? known : null)];
-    }
-    const dimension = requested.find(item => item.id === id);
-    return dimension && labelled(dimension) ? [attributeLevel(dimension)] : [];
-  });
-  const shown = levels.length ? levels : [tagLevel<PnlDetail>(TAG_LEVELS.find(item => item.id === own)!, new Map(groups.map(group => [group.id ?? "", group.name])))];
-  const sections = remote.data ? pnlSections(groups, shown, own, ytd) : [];
-  const available = [...TAG_LEVELS.map(tag => ({ id: tag.id, label: tag.label })), ...dimensions.map(dimension => ({ id: dimension.id, label: dimension.label }))];
-  return <><div className="portfolio-report-tools">
-    <GroupByChips available={available} value={groupBy} onChange={setGroupBy} />
-    <button className="portfolio-button portfolio-button--ghost" onClick={remote.refresh} disabled={remote.refreshing}><PortfolioIcon name="refresh" />{remote.refreshing ? "Refreshing…" : "Refresh PnL"}</button></div>
+  const tagNames = Object.fromEntries(TAG_LEVELS.map(tag => {
+    const entries = catalogs[tag.kind].data?.items;
+    const known = new Map((entries ?? []).map(entry => [entry.id, entry.name]));
+    if (tag.id === own) for (const group of groups) if (group.id !== null) known.set(group.id, group.name);
+    return [tag.id, entries || tag.id === own ? known : null];
+  }));
+  const fields: Field<PnlDetail>[] = [...tagFields<PnlDetail>(tagNames), ...pnlRowFields, ...dimensions.map(dimension => dimensionField<PnlDetail>(dimension))];
+  const blocked = [...failed, ...pending].map(dimension => dimension.id);
+  const { levels, column } = pivotLevels(pivot, fields, blocked);
+  const aggregate = (rows: PnlDetail[]) => aggregatePnl(rows, ytd);
+  const measures: Measure<PnlTotals>[] = [
+    { id: "realized", label: `Realized${suffix}`, value: totals => totals.realized, format: "money", tone: "signed", defaultOn: true },
+    { id: "unrealized", label: ytd ? "Unrealized (open)" : "Unrealized", value: totals => totals.unrealized, format: "money", tone: "signed", defaultOn: true },
+    { id: "commissions", label: `Fees${suffix}`, value: totals => totals.commissions, format: "money", defaultOn: true },
+    { id: "total", label: metric, value: totals => totals.total, format: "money", tone: "signed", bar: "diverging", defaultOn: true },
+    { id: "ibkr_total", label: `IBKR${suffix}`, title: "IBKR-reported, net of commissions", value: totals => totals.ibkr_total, format: "money", tone: "signed", defaultOn: true,
+      render: (totals, ctx) => <IbkrFigure values={totals} excluded={ctx.kind === "leaf" ? [] : totals.ibkr_excluded} ytd={ytd} ours={totals.total} compact={ctx.compact} /> },
+  ];
+  // Sections keep the API's rules: own-tag rows carry the API group totals unless filters narrow them.
+  const sections = (rows: PnlDetail[]) => {
+    const keep = new Set(rows);
+    const narrowed = rows.length !== details.length;
+    const source = narrowed ? groups.map(group => {
+      const members = group.details.filter(detail => keep.has(detail));
+      return { ...group, ...aggregatePnl(members, ytd), details: members };
+    }).filter(group => group.details.length > 0) : groups;
+    const shown = levels.length ? levels : fields.filter(field => field.id === own);
+    return pnlSections(source, shown, own, ytd).map(section => ({
+      key: section.key,
+      title: `${section.currency} · ${section.account_mode}${section.simulated ? " · simulated" : ""}`,
+      rows: section.nodes.flatMap(node => node.rows), totals: section.totals,
+      nodes: section.nodes.map(node => withCells(node, column, aggregate)),
+    }));
+  };
+  return <>
     {Boolean(remote.error) && <p className="portfolio-notice portfolio-notice--error" role="alert">{errorMessage(remote.error, "PnL refresh failed.")} Any visible report is from the last successful refresh.</p>}
-    {failed.map(dimension => <p key={dimension.id} className="portfolio-notice portfolio-notice--error" role="alert">{dimension.label} classification is unavailable right now, so the report is shown without that level.</p>)}
-    {pending.length > 0 && remote.data && <p className="portfolio-empty-inline" role="status">Labelling holdings by {pending.map(dimension => dimension.label.toLowerCase()).join(" and ")}…</p>}
     {remote.loading && !remote.data ? <p className="portfolio-empty-inline" role="status">Calculating PnL…</p> : remote.data?.items.length === 0 ? <EmptyState title="No performance to show yet">PnL appears here when this profile has recorded fills or holdings.</EmptyState>
-      : remote.data && <PnlTree key={shown.map(level => level.id).join(",")} sections={sections} levels={shown} ytd={ytd} userId={userId} metric={metric} tradesLevel={own} activeTag={tradeTag} onTrades={showTrades} />}
+      : remote.data && <Pivot label={`PnL by ${(levels[0]?.label ?? singular[kind]).toLowerCase()}`} rows={details} fields={fields} measures={measures} aggregate={aggregate} pivot={pivot}
+        searchText={row => `${row.trading_symbol} ${row.account_id}`} sections={sections} leafNoun="holding" options={{ minRows: 1 }} unavailable={blocked}
+        tools={<button type="button" className="pv-toggle-btn" onClick={remote.refresh} disabled={remote.refreshing}>{remote.refreshing ? "Refreshing…" : "Refresh PnL"}</button>}
+        notices={<>
+          {failed.map(dimension => <p key={dimension.id} className="portfolio-notice portfolio-notice--error" role="alert">{dimension.label} classification is unavailable right now, so the report is shown without that level.</p>)}
+          {pending.length > 0 && <p className="portfolio-empty-inline" role="status">Labelling holdings by {pending.map(dimension => dimension.label.toLowerCase()).join(" and ")}…</p>}
+        </>}
+        footnote={<>Values in {currency} at the latest broker exchange rates; paper, live and simulated accounts stay separate · — means unavailable</>}
+        nodeMeta={(node, level) => <>
+          {level.id === own && node.value.id && <button type="button" className={`portfolio-row-action${tradeTag === node.value.id ? " is-active" : ""}`} aria-pressed={tradeTag === node.value.id}
+            aria-label={`Show trades in ${node.value.label}`} onClick={() => showTrades(node.value.id!)}><PortfolioIcon name="arrow" />Trades</button>}
+          {node.totals.issues.length > 0 && <span className="portfolio-stale" title={node.totals.issues.map(issue => issueLabels[issue] ?? issue).join(" · ")}>{badgeFor(node.totals.issues)}</span>}
+          <ExcludedNote rows={node.totals.excluded} total={node.totals.total} />
+        </>}
+        leaf={{
+          key: (row, index) => `${row.account_id}/${row.trading_symbol}/${index}`, totals: holdingTotals, sortText: row => row.trading_symbol,
+          name: row => row.trading_symbol,
+          meta: row => <>
+            <span>Qty <Amount value={row.quantity} quantity /></span>
+            {row.issues.some(issue => issue !== "unassigned") && <span className="portfolio-stale" title={row.issues.map(issue => issueLabels[issue] ?? issue).join(" · ")}>{badgeFor(row.issues)}</span>}
+            <a className="portfolio-text-link" title={[row.price_time ? `Valued ${formatTime(row.price_time)}` : "No open-position valuation", row.history_start ? `Recorded since ${formatTime(row.history_start)}` : ""].filter(Boolean).join(" · ")}
+              href={`/portfolio?user_id=${userId}&account=${encodeURIComponent(JSON.stringify([row.broker_code, row.account_id]))}`}>{row.orders.length ? `${row.orders.length} contributing ${row.orders.length === 1 ? "order" : "orders"}` : "View account"}<PortfolioIcon name="arrow" /></a>
+          </>,
+        }} />}
     <GroupTrades ref={tradesPanel} kind={kind} userId={userId} account={account} ytd={ytd} entries={catalogs[kind].data?.items ?? []} tag={tradeTag} onTag={setTradeTag} />
     {remote.data?.reconciliation && <Reconciliation rows={remote.data.reconciliation} statements={remote.data.statements ?? []} />}
     {remote.data && <AccountFees rows={remote.data.account_fees ?? []} ytd={ytd} />}
   </>;
-}
-
-const sortLast = (node: { value: AttrValue }) => node.value.id === null ? 1 : 0;
-
-/** The PnL report as one tree table: a section per currency, the same columns at every depth. */
-function PnlTree({ sections, levels, ytd, userId, metric, tradesLevel, activeTag, onTrades }: {
-  sections: PnlSection[]; levels: Level<PnlDetail>[]; ytd: boolean; userId: string; metric: string;
-  /** The page's own tag level: its rows get a "Trades" button for the trades panel. */
-  tradesLevel: string; activeTag: string; onTrades: (id: string) => void;
-}) {
-  const [open, setOpen] = useState<Set<string>>(() => new Set(levels.length > 1 ? sections.flatMap(section => section.nodes.map(node => node.key)) : []));
-  const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "total", desc: true });
-  const suffix = ytd ? " YTD" : "";
-  const allKeys = sections.flatMap(section => treeKeys(section.nodes));
-  const toggle = (key: string) => setOpen(previous => { const next = new Set(previous); if (next.has(key)) next.delete(key); else next.add(key); return next; });
-  const compare = (a: number | null, b: number | null) => a === null ? (b === null ? 0 : 1) : b === null ? -1 : sort.desc ? b - a : a - b;
-  const ordered = (nodes: PnlNode[]) => [...nodes].sort((a, b) => sortLast(a) - sortLast(b) || compare(toNumber(a.totals[sort.key]), toNumber(b.totals[sort.key])));
-  const orderedRows = (rows: PnlDetail[]) => [...rows].sort((a, b) => compare(toNumber(a[sort.key]), toNumber(b[sort.key])) || a.trading_symbol.localeCompare(b.trading_symbol));
-  const columns: [SortKey, string, string][] = [
-    ["realized", `Realized${suffix}`, ""], ["unrealized", ytd ? "Unrealized (open)" : "Unrealized", ""], ["commissions", `Fees${suffix}`, ""],
-    ["total", metric, " portfolio-total"], ["ibkr_total", `IBKR${suffix}`, " portfolio-ibkr"],
-  ];
-  return <>
-    <div className="portfolio-tree-tools"><span className="portfolio-footnote">Values in {sections[0]?.currency ?? "the display currency"} at the latest broker exchange rates{sections.length > 1 ? "; paper, live and simulated accounts stay separate" : ""} · — means unavailable</span>
-      <span className="portfolio-tree-tools__buttons"><button type="button" className="portfolio-button portfolio-button--ghost" onClick={() => setOpen(new Set(allKeys))}>Expand all</button>
-        <button type="button" className="portfolio-button portfolio-button--ghost" disabled={open.size === 0} onClick={() => setOpen(new Set())}>Collapse all</button></span></div>
-    <div className="portfolio-table-scroll" role="region" aria-label="Performance table" tabIndex={0}><table className="portfolio-pnl-table portfolio-tree" role="treegrid" aria-label={`PnL by ${levels[0].label.toLowerCase()}`}>
-      <thead><tr><th scope="col">{levels.map(level => level.label).join(" › ")}</th>{columns.map(([key, label, extra]) => <th key={key} scope="col" className={`portfolio-numeric${extra}`} aria-sort={sort.key === key ? sort.desc ? "descending" : "ascending" : undefined}
-        title={key === "ibkr_total" ? "IBKR-reported, net of commissions" : undefined}>
-        <button type="button" className="portfolio-sort" onClick={() => setSort(sort.key === key ? { key, desc: !sort.desc } : { key, desc: true })}>{label}<span aria-hidden="true">{sort.key === key ? sort.desc ? " ↓" : " ↑" : ""}</span></button></th>)}</tr></thead>
-      {sections.map(section => {
-        const where = [section.currency, section.account_mode, ...(section.simulated ? ["simulated"] : [])].join(", ");
-        const scale = Math.max(0, ...treeValues(section.nodes).map(value => Math.abs(value)));
-        const cells = (values: PnlTotals | PnlDetail, excluded?: PnlTotals["ibkr_excluded"]) => <>
-          <td className="portfolio-numeric"><Amount value={values.realized} signed /></td><td className="portfolio-numeric"><Amount value={values.unrealized} signed /></td>
-          <td className="portfolio-numeric"><Amount value={values.commissions} /></td>
-          <td className="portfolio-numeric portfolio-total"><Amount value={values.total} signed /><DataBar value={toNumber(values.total)} scale={scale} /></td>
-          <IbkrCell values={values} excluded={excluded} ytd={ytd} ours={values.total} /></>;
-        const holding = (detail: PnlDetail, depth: number, key: string) => <tr key={key} aria-level={depth + 1} className="portfolio-tree-leaf">
-          <th scope="row" style={{ paddingLeft: `${12 + depth * 20}px` }}><div className="portfolio-tree-name"><span className="portfolio-tree-spacer" />
-            <div><strong>{detail.trading_symbol}</strong><div className="portfolio-group-meta"><span>Qty <Amount value={detail.quantity} quantity /></span>
-              {detail.issues.some(issue => issue !== "unassigned") && <span className="portfolio-stale" title={detail.issues.map(issue => issueLabels[issue] ?? issue).join(" · ")}>{badgeFor(detail.issues)}</span>}
-              <a className="portfolio-text-link" title={[detail.price_time ? `Valued ${formatTime(detail.price_time)}` : "No open-position valuation", detail.history_start ? `Recorded since ${formatTime(detail.history_start)}` : ""].filter(Boolean).join(" · ")}
-                href={`/portfolio?user_id=${userId}&account=${encodeURIComponent(JSON.stringify([detail.broker_code, detail.account_id]))}`}>{detail.orders.length ? `${detail.orders.length} contributing ${detail.orders.length === 1 ? "order" : "orders"}` : "View account"}<PortfolioIcon name="arrow" /></a></div></div></div></th>
-          {cells(detail)}</tr>;
-        const row = (node: PnlNode, path: string[]): ReactNode[] => {
-          const isOpen = open.has(node.key);
-          const expandable = node.children.length > 0 || node.rows.length > 0;
-          const name = [...path, node.value.label];
-          const next = levels[node.depth + 1]?.label.toLowerCase();
-          const count = node.children.length && next ? `${node.children.length} ${next}${node.children.length === 1 ? "" : "s"}` : `${node.rows.length} ${node.rows.length === 1 ? "holding" : "holdings"}`;
-          return [<tr key={node.key} aria-level={node.depth + 1} aria-expanded={expandable ? isOpen : undefined} className={`portfolio-tree-row portfolio-tree-row--d${Math.min(node.depth, 3)}${isOpen ? " is-expanded" : ""}`}>
-            <th scope="row" style={{ paddingLeft: `${12 + node.depth * 20}px` }}><div className="portfolio-tree-name">
-              {expandable ? <button type="button" className="portfolio-expand" aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${name.join(" › ")} (${where})`} onClick={() => toggle(node.key)}><PortfolioIcon name="chevron" /></button> : <span className="portfolio-tree-spacer" />}
-              <div><strong>{node.value.label}</strong><div className="portfolio-group-meta"><span>{count}</span>
-                {levels[node.depth]?.id === tradesLevel && node.value.id && <button type="button" className={`portfolio-row-action${activeTag === node.value.id ? " is-active" : ""}`} aria-pressed={activeTag === node.value.id}
-                  aria-label={`Show trades in ${node.value.label}`} onClick={() => onTrades(node.value.id!)}><PortfolioIcon name="arrow" />Trades</button>}
-                {node.totals.issues.length > 0 && <span className="portfolio-stale" title={node.totals.issues.map(issue => issueLabels[issue] ?? issue).join(" · ")}>{badgeFor(node.totals.issues)}</span>}</div>
-                <ExcludedNote rows={node.totals.excluded} total={node.totals.total} /></div></div></th>
-            {cells(node.totals, node.totals.ibkr_excluded)}</tr>,
-            ...(!isOpen ? [] : node.children.length ? ordered(node.children).flatMap(child => row(child, name)) : orderedRows(node.rows).map((detail, index) => holding(detail, node.depth + 1, `${node.key}#${index}`)))];
-        };
-        return <tbody key={section.key} aria-label={where}>
-          <tr className="portfolio-tree-section"><th scope="rowgroup"><span className="portfolio-currency">{section.currency}</span><span className="portfolio-tree-section__mode">{section.account_mode}{section.simulated ? " · simulated" : ""}</span></th>
-            <td className="portfolio-numeric"><Amount value={section.totals.realized} signed /></td><td className="portfolio-numeric"><Amount value={section.totals.unrealized} signed /></td>
-            <td className="portfolio-numeric"><Amount value={section.totals.commissions} /></td><td className="portfolio-numeric portfolio-total"><Amount value={section.totals.total} signed /></td>
-            <IbkrCell values={section.totals} ytd={ytd} ours={section.totals.total} /></tr>
-          {ordered(section.nodes).flatMap(node => row(node, []))}
-        </tbody>;
-      })}
-    </table></div></>;
-}
-
-/** Every total in a tree, nodes and holdings, to scale a section's bars. */
-function treeValues(nodes: PnlNode[]): number[] {
-  return nodes.flatMap(node => [toNumber(node.totals.total), ...node.rows.map(row => toNumber(row.total)), ...treeValues(node.children)].filter((value): value is number => value !== null));
-}
-
-/** Diverging bar from the cell's centre: right for gains, left for losses (sign and colour also on the figure). */
-function DataBar({ value, scale }: { value: number | null; scale: number }) {
-  if (value === null || !scale) return null;
-  const width = Math.min(50, (Math.abs(value) / scale) * 50);
-  return <span className="portfolio-databar" aria-hidden="true"><i className={value < 0 ? "is-negative" : "is-positive"} style={value < 0 ? { right: "50%", width: `${width}%` } : { left: "50%", width: `${width}%` }} /></span>;
 }
 
 type Period = "all" | "ytd";
@@ -434,7 +414,7 @@ function badgeFor(issues: string[]): string {
 }
 
 /** IBKR's figure beside ours; the title carries its realized/unrealized split and why parts are missing. */
-function IbkrCell({ values, excluded = [], ytd, ours }: { values: IbkrValues; excluded?: { trading_symbol: string }[]; ytd: boolean; ours?: string | null }) {
+function IbkrFigure({ values, excluded = [], ytd, ours, compact }: { values: IbkrValues; excluded?: { trading_symbol: string }[]; ytd: boolean; ours?: string | null; compact: boolean }) {
   const issues = values.ibkr_issues ?? [];
   const gap = ours == null || values.ibkr_total == null ? null : sumDecimals([values.ibkr_total, [ours, -1]]);
   const differs = gap !== null && Math.abs(Number(gap)) >= 0.005;
@@ -442,11 +422,13 @@ function IbkrCell({ values, excluded = [], ytd, ours }: { values: IbkrValues; ex
     `IBKR realized ${values.ibkr_realized ?? "unavailable"}${ytd ? "" : ` · unrealized ${values.ibkr_unrealized ?? "unavailable"}`} (net of commissions)`,
     ...issues.map(issue => issueLabels[issue] ?? issue),
   ].join("\n");
-  return <td className="portfolio-numeric portfolio-ibkr" title={differs ? `${title}\nDiffers from ours by ${gap}` : title}><Amount value={values.ibkr_total} signed />
+  const number = toNumber(values.ibkr_total);
+  return <span className="portfolio-ibkr" title={differs ? `${title}\nDiffers from ours by ${gap}` : title}>
+    <span className={`pv-num pv-num--${number === null ? "plain" : number > 0 ? "up" : number < 0 ? "down" : "flat"}`}>{formatMeasure(values.ibkr_total, "money", compact, value => portfolioNumber(value))}</span>
     {differs && <span className="portfolio-ibkr-gap" aria-label={`Differs from ours by ${gap}`}>≠</span>}
     {excluded.length > 0 && <small className="portfolio-cell-note" title={excluded.map(row => row.trading_symbol).join(", ")}>Excludes {symbolList(excluded)}</small>}
     {excluded.length === 0 && values.ibkr_total == null && issues.length > 0 && <small className="portfolio-cell-note">{issueLabels[issues[0]]?.split(";")[0] ?? issues[0]}</small>}
-  </td>;
+  </span>;
 }
 
 const reconciliationLabels: Record<ReconciliationRow["status"], string> = {

@@ -246,8 +246,6 @@
 .pf-exposure__note { margin: 8px 18px 0 !important; }
 .pf-card--exposure .pf-table th small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
 .pf-card--exposure tfoot th, .pf-card--exposure tfoot td { border-top: 1px solid var(--line-2); color: var(--ink); font-weight: 600; }
-.pf-share { display: block; height: 3px; margin-top: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.pf-share i { display: block; height: 100%; background: var(--accent); }
 
 /* Folded groups of cards; the summary carries the headline. */
 .pf-fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
@@ -260,4 +258,3 @@
 /* Positions & concentration grouped by a pivot dimension (`by=sector`). */
 .pf-app .pf-table .pf-group-row th, .pf-app .pf-table .pf-group-row td { background: var(--panel-soft); font-weight: 600; }
 .pf-app .pf-table tbody .pf-group-member th { padding-left: 28px; }
-.pf-card__aside .portfolio-pivot { margin-left: 0; }

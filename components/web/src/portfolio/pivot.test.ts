@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { attributeOf, parseGroupBy, pivotRows, pivotTree, sumDecimals, treeKeys, UNCLASSIFIED } from "./pivot";
+import { attributeOf, pivotRows, pivotTree, sumDecimals, treeKeys, UNCLASSIFIED } from "./pivot";
 
 describe("sumDecimals", () => {
   it("adds exactly across scales and subtracts signed terms", () => {
@@ -64,13 +64,3 @@ describe("pivotTree", () => {
   });
 });
 
-describe("parseGroupBy", () => {
-  const parse = (query: string, defaults = ["theme"]) => parseGroupBy(new URLSearchParams(query), defaults);
-  it("reads group= and maps the older pivot links", () => {
-    expect(parse("")).toEqual(["theme"]);
-    expect(parse("", ["theme", "sector"])).toEqual(["theme", "sector"]);
-    expect(parse("group=sector,theme,sector")).toEqual(["sector", "theme"]);
-    expect(parse("pivot=sector")).toEqual(["theme", "sector"]);
-    expect(parse("pivot=sector&rows=attr")).toEqual(["sector", "theme"]);
-  });
-});

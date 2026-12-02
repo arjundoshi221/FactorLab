@@ -50,6 +50,7 @@ No ClickHouse access. Files written (mode 0444, atomic replace) per volume:
 | `political_runtime` (`/run/secrets/political`) | `api`, `bootstrap`, `ingest-political` | `CLICKHOUSE_PASSWORD`, `FACTORLAB_API_KEY` |
 | `ibkr_paper_runtime`, `ibkr_live_runtime` | the Gateways | `TWS_PASSWORD`, `VNC_SERVER_PASSWORD` |
 | `ibkr_client_runtime` (`/run/secrets/ibkr-client`) | `ibkr-snapshot` | `CLICKHOUSE_PASSWORD`, optional `IBKR_FLEX_TOKEN` (removed when absent) |
+| `mcp_runtime` (`/run/secrets/mcp`, optional: rendered only when mounted) | `mcp` | `CLICKHOUSE_PASSWORD` = secret `CLICKHOUSE_MCP_PASSWORD` (user `mcp_reader`; removed when absent) |
 
 Tokens are written only when the Worker reports `status == "valid"`; otherwise, and when
 the local `expires_at` has passed, the files are removed. Pooled-account files whose
@@ -62,7 +63,8 @@ account the Worker no longer lists are removed too. Account ids must match
 - Worker response contract (`version: 1`, at most 64 KiB): `secrets.CLICKHOUSE_PASSWORD`,
   `CLICKHOUSE_PASSWORD_SHA256` (must equal SHA-256 of the password), `FACTORLAB_API_KEY`
   (all required), optional `EODHD_API_KEY`, `UPSTOX_ACCESS_TOKEN`, `SCHWAB_ACCESS_TOKEN`,
-  `IBKR_PAPER_PASSWORD`, `IBKR_LIVE_PASSWORD`, `IBKR_VNC_PASSWORD`, `IBKR_FLEX_TOKEN`; `upstox.status` /
+  `IBKR_PAPER_PASSWORD`, `IBKR_LIVE_PASSWORD`, `IBKR_VNC_PASSWORD`, `IBKR_FLEX_TOKEN`,
+  `CLICKHOUSE_MCP_PASSWORD` (plaintext; the agent hashes it); `upstox.status` /
   `expires_at`; `schwab.status` / `access_expires_at`; optional
   `schwab_accounts.<id>.{status, access_expires_at}` with `secrets.SCHWAB_ACCESS_TOKEN_<ID>`. Change it together with
   [upstox-auth-worker/src/index.ts](../../cloudflare/upstox-auth-worker/src/index.ts).
@@ -113,3 +115,5 @@ until the rollout completes.
   or volume here breaks ClickHouse start-up and every writer.
 
 **UDP service monitoring:** `monitor_runtime` receives only CLICKHOUSE_PASSWORD. The XML-defined monitor user can SELECT and INSERT only meta.service_events and meta.service_status, and SELECT system.metrics and system.server_settings (the monitor's ClickHouse pressure probe); no schema or access-management grants.
+
+**MCP read-only user:** when the Worker returns `CLICKHOUSE_MCP_PASSWORD`, `runtime-users.xml` also defines user `mcp_reader` (`password_sha256_hex` computed by the agent) for the remote MCP server's LLM-written SQL. It has `GRANT SELECT` only on `ref`, `market`, `fundamentals`, `alt`, `derived`, `broker`, `book`, `risk`, `meta` and `research` (`MCP_READER_DATABASES`; no `raw`, no `factorlab`, no writes, no access management). Profile `mcp_reader`: `readonly=2`, `max_execution_time=30`, `max_memory_usage=5e8`, `max_threads=4`, `max_rows_to_read=5e8`, `max_bytes_to_read=4e9` (`throw`), `max_result_rows=10000` (`break`), `max_concurrent_queries_for_user=2`. Its `<constraints>` make `readonly` const and cap `max_memory_usage` at 1e9, `max_execution_time` at 30, `max_rows_to_read` at 5e8, `max_bytes_to_read` at 4e9 and `max_threads` at 4. Result limits (`max_result_rows`, `max_result_bytes`, `result_overflow_mode`) are deliberately unconstrained: the api repositories the MCP server reuses set them per query (up to 20,000 rows), and a constraint would make ClickHouse reject those queries. Quota `mcp_reader`: 2000 queries and 2e10 read rows per hour. Without the secret the user, profile and quota are omitted and `/run/secrets/mcp/CLICKHOUSE_PASSWORD` is removed, so deployments without it keep working.

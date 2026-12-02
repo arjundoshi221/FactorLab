@@ -146,3 +146,7 @@ volumes:
   ibkr_client_runtime:
     driver: local
     driver_opts: *tmpfs-options
+  # CLICKHOUSE_PASSWORD of the read-only mcp_reader user, for the api image's MCP service.
+  mcp_runtime:
+    driver: local
+    driver_opts: *tmpfs-options

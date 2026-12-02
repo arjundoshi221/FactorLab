@@ -26,6 +26,12 @@ from factorlab.components.api.portfolio_attributes import (
     parse_dims,
     pivot_groups,
 )
+from factorlab.components.api.portfolio_cube import (
+    TradeCell,
+    narrow,
+    trade_cells,
+    trade_coordinates,
+)
 from factorlab.components.api.portfolio_ledger import CATALOG_KINDS, MAX_ACCOUNTS, MAX_FILLS
 from factorlab.components.api.portfolio_pnl import (
     FX_CONVERSIONS,
@@ -151,6 +157,8 @@ class TradesPage(BaseModel):
     # ``dims=sector``: buckets over every filtered trade (all statuses, ignoring ``bucket``).
     pivots: dict[str, list[TradeBucket]] = {}
     unavailable_dimensions: list[str] = []
+    # ``cube=true``: every filtered trade grouped by all pivot fields, before ``filter=``.
+    cells: list[TradeCell] = []
 
 
 def text(value: Any) -> str | None:
@@ -520,6 +528,8 @@ def trades(
     end: datetime | None = None,
     dims: Annotated[str, Query(max_length=200)] = "",
     bucket: Annotated[str, Query(max_length=200)] = "",
+    cube: bool = False,
+    filters: Annotated[str, Query(alias="filter", max_length=4000)] = "",
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0, le=20_000)] = 0,
 ) -> TradesPage:
@@ -529,6 +539,9 @@ def trades(
     and results over every filtered trade); ``bucket=sector:<id>`` (``sector:`` for
     Unclassified) then keeps one bucket. A failed lookup is named in
     ``unavailable_dimensions`` and its bucket filter is not applied.
+
+    ``cube=true`` adds ``cells`` (see ``portfolio_cube``) over every filtered trade, and
+    ``filter=side:long;sector:45`` then narrows the list, counts and summary.
     """
     if bool(broker_code) != bool(account_id):
         raise HTTPException(422, "broker_code and account_id must be supplied together")
@@ -601,6 +614,10 @@ def trades(
             selected = [
                 row for row in selected if (row.attributes.get(dim) or {}).get("id") == wanted
             ]
+    labelled = [name for name in pivot_dims if name not in failed]
+    now = datetime.now(UTC)
+    cells = trade_cells(selected, labelled, now) if cube else []
+    selected = narrow(selected, lambda row: trade_coordinates(row, labelled, now), filters)
     # Status counts and the closed-trade summary ignore the status filter itself.
     counts = {"open": 0, "closed": 0}
     for row in selected:
@@ -628,4 +645,5 @@ def trades(
         generated_at=datetime.now(UTC),
         pivots=pivots,
         unavailable_dimensions=failed,
+        cells=cells,
     )

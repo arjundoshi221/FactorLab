@@ -42,6 +42,31 @@ Repeat both rules for `www.arjundoshi221.com` if that hostname is used.
 - The web container answers `/hub/api/*` with 404. A misrouted API call therefore
   never receives the SPA's HTML.
 
+## MCP hostname (read-only ClickHouse MCP server)
+
+The `mcp` service (api image, `factorlab-mcp`) is the one origin outside the hub
+hostnames. It has its **own hostname and its own Access application**, so the hub's
+browser-SSO app is untouched:
+
+| Hostname | Path | Service |
+|---|---|---|
+| `mcp.arjundoshi221.com` | *(empty)* | `http://127.0.0.1:8300` (mcp) |
+
+- Access application: self-hosted, hostname `mcp.arjundoshi221.com` only, an Allow policy
+  naming the people who may query the data (it includes `broker.*` account data). Under
+  **Advanced settings**, turn on **Managed OAuth** with dynamic client registration, allow
+  localhost/loopback redirect URIs (Claude Code) and `https://claude.ai/*`, access token
+  lifetime 15 minutes, grant session 1-2 weeks.
+- Set `FACTORLAB_MCP_ACCESS_TEAM_DOMAIN` (`<team>.cloudflareaccess.com`) and
+  `FACTORLAB_MCP_ACCESS_AUD` (the application's AUD tag) in `production.env`. The server
+  re-verifies `Cf-Access-Jwt-Assertion` on every request and answers 401 without it.
+- Invariants 1-4 apply to this hostname too: no A/AAAA record, loopback port only, no
+  Bypass policy. Set the `FACTORLAB_MCP_HOSTS` repository variable to
+  `mcp.arjundoshi221.com` so the edge canary checks that unauthenticated requests stop at
+  Access (401/403 or a redirect, never 2xx).
+- Clients: `claude mcp add --transport http factorlab https://mcp.arjundoshi221.com/mcp`
+  (Claude Code), or a custom connector with the same URL (claude.ai / Desktop).
+
 ## Checking
 
 ```bash

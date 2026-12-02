@@ -14,28 +14,40 @@ import os
 import re
 import shutil
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 import ingestion_test as test
 
 SERVICES = {"api-candidate": "api", "web": "web"}
+# Services from the api image that the trial also moves when the live model has them
+# (the MCP server runs only once its compose profile is enabled; see components/api).
+OPTIONAL_SERVICES = {"mcp": "api"}
 IMAGE_RE = re.compile(r"ghcr\.io/arjundoshi221/factorlab-(api|web)@sha256:[0-9a-f]{64}\Z")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}\Z")
 TRIAL_RE = re.compile(r"ui-[0-9a-f]{12}\Z")
+
+
+def trial_services(model: dict) -> dict[str, str]:
+    """The services this trial replaces: the UI pair plus optional ones the model defines."""
+
+    present = {k: v for k, v in OPTIONAL_SERVICES.items() if k in model.get("services", {})}
+    return {**SERVICES, **present}
 
 
 def candidate_model(live: dict, image_ids: dict[str, str]) -> dict:
     missing = SERVICES.keys() - live["services"].keys()
     if missing:
         raise RuntimeError(f"Trial services are missing: {', '.join(sorted(missing))}")
+    services = trial_services(live)
     candidate = copy.deepcopy(live)
     for service, image_id in image_ids.items():
-        if service not in SERVICES or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
+        if service not in services or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
             raise RuntimeError(f"Invalid candidate image for {service}")
         candidate["services"][service]["image"] = image_id
-    if set(image_ids) != set(SERVICES):
-        raise RuntimeError("Both API candidate and web images are required")
+    if set(image_ids) != set(services):
+        raise RuntimeError("Every trial service needs a candidate image")
     return candidate
 
 
@@ -50,8 +62,8 @@ def running_names() -> list[str]:
     ).splitlines()
 
 
-def protected_names() -> list[str]:
-    changed = {f"factorlab-{service}-1" for service in SERVICES}
+def protected_names(services: dict[str, str] = SERVICES) -> list[str]:
+    changed = {f"factorlab-{service}-1" for service in services}
     names = sorted(set(running_names()) - changed)
     if not {"factorlab-api-1", "factorlab-clickhouse"}.issubset(names):
         raise RuntimeError("Primary API or ClickHouse is not running")
@@ -132,9 +144,30 @@ def verify_instruments() -> None:
     print("Instrument explorer verified: " + json.dumps(states), flush=True)
 
 
+def verify_mcp() -> None:
+    """The MCP service is up and refuses requests without a Cloudflare Access assertion."""
+
+    with urllib.request.urlopen("http://127.0.0.1:8300/health", timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError("MCP health check failed")
+    request = urllib.request.Request(
+        "http://127.0.0.1:8300/mcp",
+        data=b'{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+        headers={"content-type": "application/json", "accept": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            status = response.status
+    except urllib.error.HTTPError as exc:
+        status = exc.code
+    if status != 401:
+        raise RuntimeError(f"MCP answered an unauthenticated request with {status}, not 401")
+
+
 def verify(root: Path) -> None:
     candidate = json.loads((root / "candidate.json").read_text())
-    for service in SERVICES:
+    for service in trial_services(candidate):
         wait_healthy(service)
         [container] = test.inspect([f"factorlab-{service}-1"])
         if container["Image"] != candidate["services"][service]["image"]:
@@ -191,12 +224,15 @@ def verify(root: Path) -> None:
     if "All tickers" not in bundle or "Collection coverage" not in bundle:
         raise RuntimeError("The served bundle does not contain the instrument explorer")
     verify_instruments()
+    if "mcp" in trial_services(candidate):
+        verify_mcp()
     print("FACTORLAB_RESULT_VERIFICATION=passed", flush=True)
 
 
 def restore(root: Path) -> None:
     test.install_model(root / "before.json")
-    for service in SERVICES:
+    before = json.loads((root / "before.json").read_text())
+    for service in trial_services(before):
         test.compose(
             test.DEPLOY / "compose.production.yml",
             "up",
@@ -207,7 +243,6 @@ def restore(root: Path) -> None:
         )
         wait_healthy(service)
         [container] = test.inspect([f"factorlab-{service}-1"])
-        before = json.loads((root / "before.json").read_text())
         if container["Image"] != before["services"][service]["image"]:
             raise RuntimeError(f"Rollback image mismatch: {service}")
     print("FACTORLAB_RESULT_ROLLBACK=restored", flush=True)
@@ -233,9 +268,12 @@ def apply(root: Path, commit: str, api_image: str, web_image: str) -> None:
     live = json.loads(
         test.compose(test.DEPLOY / "compose.production.yml", "config", "--format", "json")
     )
-    names = protected_names()
+    services = trial_services(live)
+    for service, unit in services.items():
+        ids.setdefault(service, ids["api-candidate"] if unit == "api" else ids["web"])
+    names = protected_names(services)
     protected = test.public_state(names)
-    for service in SERVICES:
+    for service in services:
         [container] = test.inspect([f"factorlab-{service}-1"])
         live["services"][service]["image"] = container["Image"]
     candidate = candidate_model(live, ids)
@@ -246,7 +284,7 @@ def apply(root: Path, commit: str, api_image: str, web_image: str) -> None:
     test.compose(root / "candidate.json", "config", "--quiet")
     try:
         test.install_model(root / "candidate.json")
-        for service in SERVICES:
+        for service in services:
             test.compose(
                 test.DEPLOY / "compose.production.yml",
                 "up",

@@ -20,6 +20,10 @@ jobs:
       HOSTS: ${{ vars.FACTORLAB_HUB_HOSTS || 'arjundoshi221.com www.arjundoshi221.com' }}
       # The SPA (web on :8080), the hub and public APIs (api on :8000), health and docs.
       PATHS: / /docker-images /hub/api/v1/overview /hub/api/v1/docker-images /api/v1/ /health /docs /openapi.json
+      # The MCP hostname (its own Access app with Managed OAuth answers 401, not a redirect).
+      # Empty until the hostname exists; then set the FACTORLAB_MCP_HOSTS repository variable.
+      MCP_HOSTS: ${{ vars.FACTORLAB_MCP_HOSTS || '' }}
+      MCP_PATHS: /mcp /health /
     steps:
       - name: Every route redirects to Cloudflare Access
         run: |
@@ -42,9 +46,22 @@ jobs:
               fi
             done
           done
+          for host in $MCP_HOSTS; do
+            for path in $MCP_PATHS; do
+              url="https://${host}${path}"
+              code=$(curl -sS -o /dev/null --max-time 20 -X POST -H 'content-type: application/json'                 -H 'accept: application/json, text/event-stream'                 --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'                 -w '%{http_code}' "$url") || code="000"
+              if [[ $code == 401 || $code == 403 || $code =~ ^30[1278]$ ]]; then
+                echo "ok    POST $url -> $code"
+              else
+                echo "FAIL  POST $url -> $code"
+                failures=$((failures + 1))
+              fi
+            done
+          done
           {
             echo "## Edge canary"
             echo "- Hosts: \`${HOSTS}\`"
+            echo "- MCP hosts: \`${MCP_HOSTS:-none}\`"
             echo "- Failures: ${failures}"
           } >> "$GITHUB_STEP_SUMMARY"
           if (( failures > 0 )); then

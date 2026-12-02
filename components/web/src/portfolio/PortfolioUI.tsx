@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-import type { PivotRows } from "./pivot";
-import type { Dimension, Profile } from "./types";
+import type { Profile } from "./types";
 
 /** Refresh mounted panels without throwing away their last result or unsaved forms. */
 export function usePortfolioRefresh(revision: number, ...refreshers: Array<() => void>) {
@@ -82,65 +81,4 @@ export function PortfolioHeader({ title, description, eyebrow = "Portfolio", chi
   </header>;
 }
 
-/**
- * "Pivot by" for any dimension the API offers (`/portfolio/dimensions`). With `groupLabel`
- * it also flips the row order: groups first (e.g. Theme → Sector) or the attribute first.
- */
-export function PivotControl({ dimensions, value, onChange, rows, onRows, groupLabel }: {
-  dimensions: Dimension[]; value: string; onChange: (value: string) => void;
-  rows?: PivotRows; onRows?: (rows: PivotRows) => void; groupLabel?: string;
-}) {
-  if (dimensions.length === 0) return null;
-  const dimension = dimensions.find(item => item.id === value);
-  return <div className="portfolio-pivot">
-    <label className="portfolio-selector"><span>Pivot by</span><select value={dimension ? value : ""} onChange={event => onChange(event.target.value)}>
-      <option value="">None</option>
-      {dimensions.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-    </select></label>
-    {dimension && groupLabel && rows && onRows && <div className="portfolio-period" role="group" aria-label="Row order">
-      {(["group", "attr"] as const).map(order => <button key={order} type="button" aria-pressed={rows === order} onClick={() => onRows(order)}>
-        {order === "group" ? `${groupLabel} → ${dimension.label}` : `${dimension.label} → ${groupLabel}`}
-      </button>)}
-    </div>}
-  </div>;
-}
 
-/**
- * Ordered grouping levels as chips: drag (or ←/→) to reorder, × to remove, "+ Add level" to
- * nest another. At least one level always remains.
- */
-export function GroupByChips({ available, value, onChange, label = "Group by" }: {
-  available: { id: string; label: string }[]; value: string[]; onChange: (levels: string[]) => void; label?: string;
-}) {
-  const [dragging, setDragging] = useState<number | null>(null);
-  const known = value.filter(id => available.some(level => level.id === id));
-  const name = (id: string) => available.find(level => level.id === id)?.label ?? id;
-  const unused = available.filter(level => !value.includes(level.id));
-  const move = (from: number, to: number) => {
-    if (to < 0 || to >= value.length || from === to) return;
-    const next = [...value];
-    const [item] = next.splice(from, 1);
-    next.splice(to, 0, item);
-    onChange(next);
-  };
-  return <div className="portfolio-groupby"><span className="portfolio-groupby__label" id="portfolio-groupby-label">{label}</span>
-    <ol className="portfolio-groupby__chips" aria-labelledby="portfolio-groupby-label">{value.map((id, index) => {
-      if (!known.includes(id)) return null;
-      return <li key={id} className={`portfolio-chip${dragging === index ? " is-dragging" : ""}`} draggable
-        onDragStart={event => { setDragging(index); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", id); }}
-        onDragEnd={() => setDragging(null)}
-        onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = "move"; }}
-        onDrop={event => { event.preventDefault(); if (dragging !== null) move(dragging, index); setDragging(null); }}>
-        <span className="portfolio-chip__grip" aria-hidden="true">⋮⋮</span>
-        <span className="portfolio-chip__name">{name(id)}</span>
-        <button type="button" className="portfolio-chip__move" aria-label={`Move ${name(id)} earlier`} disabled={index === 0} onClick={() => move(index, index - 1)}>‹</button>
-        <button type="button" className="portfolio-chip__move" aria-label={`Move ${name(id)} later`} disabled={index === value.length - 1} onClick={() => move(index, index + 1)}>›</button>
-        <button type="button" className="portfolio-chip__remove" aria-label={`Remove ${name(id)}`} disabled={value.length <= 1} onClick={() => onChange(value.filter(item => item !== id))}>×</button>
-      </li>;
-    })}</ol>
-    {unused.length > 0 && <select className="portfolio-groupby__add" aria-label="Add grouping level" value="" onChange={event => { if (event.target.value) onChange([...value, event.target.value]); }}>
-      <option value="">+ Add level</option>
-      {unused.map(level => <option key={level.id} value={level.id}>{level.label}</option>)}
-    </select>}
-  </div>;
-}

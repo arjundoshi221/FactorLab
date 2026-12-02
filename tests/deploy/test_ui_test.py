@@ -49,3 +49,20 @@ def test_candidate_rejects_missing_mutable_and_non_ui_images(ids):
     live = {"services": {"api-candidate": {}, "web": {}, "api": {}}}
     with pytest.raises(RuntimeError):
         ui_test.candidate_model(live, ids)
+
+
+def test_mcp_moves_with_the_api_image_only_when_the_live_model_has_it():
+    image = "sha256:" + "a" * 64
+    web = "sha256:" + "b" * 64
+    without = {"services": {"api-candidate": {}, "web": {}, "api": {}}}
+    assert ui_test.trial_services(without) == ui_test.SERVICES
+    with_mcp = {"services": {"api-candidate": {}, "web": {}, "api": {}, "mcp": {"image": "old"}}}
+    assert ui_test.trial_services(with_mcp)["mcp"] == "api"
+    candidate = ui_test.candidate_model(
+        with_mcp, {"api-candidate": image, "web": web, "mcp": image}
+    )
+    assert candidate["services"]["mcp"]["image"] == image
+    with pytest.raises(RuntimeError):
+        ui_test.candidate_model(with_mcp, {"api-candidate": image, "web": web})
+    with pytest.raises(RuntimeError):
+        ui_test.candidate_model(without, {"api-candidate": image, "web": web, "mcp": image})

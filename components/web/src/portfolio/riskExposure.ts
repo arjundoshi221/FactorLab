@@ -14,6 +14,13 @@ export interface ExposureSlice extends OrderAssignment, Attributed {
   /** Fraction of the position this slice holds (1 when the whole position has one tag set). */
   share: number;
   value: number | null; unrealized: number | null; beta: number | null; cashLike: boolean; unconverted: boolean;
+  /** Realized PnL year to date, split like the value. */
+  realized: number | null;
+  /** The whole position's base-currency value (single-name limits apply to the position, not the slice). */
+  positionValue: number | null;
+  productType: string | null;
+  /** True when the beta was measured, false when it is assumed (1.0) or unknown. */
+  betaMeasured: boolean;
 }
 
 export interface ExposureTotals {
@@ -25,6 +32,10 @@ export interface ExposureTotals {
   beta: number | null;
   /** Σ unrealized over slices that report it; null when none do or a slice is unconverted. */
   unrealized: number | null;
+  /** Σ realized YTD over slices that report it; null when none do or a slice is unconverted. */
+  realized: number | null;
+  /** Value-weighted beta of the non-cash slices; null while betas load or a slice is unconverted. */
+  betaWeighted: number | null;
   positions: number; unconverted: string[];
 }
 
@@ -61,6 +72,8 @@ export function splitPositions(holdings: Holding[], labelled: BrokerRow[], detai
       attributes: attributes.get(key),
       value: holding.value === null ? null : holding.value * slice.share,
       unrealized: holding.unrealized === null ? null : holding.unrealized * slice.share,
+      realized: holding.realized === null ? null : holding.realized * slice.share,
+      positionValue: holding.value, productType: holding.productType ?? null, betaMeasured: holding.betaSource === "measured",
       beta: holding.beta, cashLike: holding.cashLike, unconverted,
     }));
   });
@@ -71,11 +84,16 @@ export function aggregateExposure(slices: ExposureSlice[]): ExposureTotals {
   const blocked = unconverted.length > 0;
   const reported = slices.filter(slice => slice.unrealized !== null);
   const betaKnown = slices.every(slice => slice.cashLike || slice.beta !== null);
+  const realized = slices.filter(slice => slice.realized !== null);
+  const risky = slices.filter(slice => !slice.cashLike && slice.value !== null);
+  const weight = risky.reduce((total, slice) => total + Math.abs(slice.value as number), 0);
   return {
     gross: blocked ? null : slices.reduce((total, slice) => total + Math.abs(slice.value ?? 0), 0),
     net: blocked ? null : slices.reduce((total, slice) => total + (slice.value ?? 0), 0),
     beta: blocked || !betaKnown ? null : slices.reduce((total, slice) => total + (slice.cashLike ? 0 : (slice.value ?? 0) * (slice.beta ?? 0)), 0),
     unrealized: blocked || reported.length === 0 ? null : reported.reduce((total, slice) => total + (slice.unrealized ?? 0), 0),
+    realized: blocked || realized.length === 0 ? null : realized.reduce((total, slice) => total + (slice.realized ?? 0), 0),
+    betaWeighted: blocked || !betaKnown || weight === 0 ? null : risky.reduce((total, slice) => total + Math.abs(slice.value as number) * (slice.beta as number), 0) / weight,
     positions: new Set(slices.map(slice => identity(slice.symbol, slice.currency))).size,
     unconverted,
   };

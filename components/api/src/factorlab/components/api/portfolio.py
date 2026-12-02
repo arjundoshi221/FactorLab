@@ -11,6 +11,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
+from factorlab.calendars.us import NY
 from factorlab.clickhouse import ClickHouse, rows
 
 from .portfolio_attributes import dimensions, enrich, parse_dims
@@ -49,7 +50,7 @@ class EquityPoint(BaseModel):
     value: str
 
 
-EquityRange = Literal["1m", "3m", "1y", "max"]
+EquityRange = Literal["1m", "3m", "ytd", "1y", "max"]
 
 
 class EquityHistory(BaseModel):
@@ -60,7 +61,13 @@ class EquityHistory(BaseModel):
     basis: str
 
 
-EQUITY_DAYS: dict[str, int | None] = {"1m": 31, "3m": 92, "1y": 366, "max": None}
+EQUITY_DAYS: dict[str, int | None] = {"1m": 31, "3m": 92, "ytd": None, "1y": 366, "max": None}
+
+
+def year_start_new_york(now: datetime | None = None) -> datetime:
+    """Midnight on 1 January, New York time, of the current New York year, in UTC."""
+    local = (now or datetime.now(UTC)).astimezone(NY)
+    return local.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0).astimezone(UTC)
 
 
 class PortfolioRepository:
@@ -232,14 +239,21 @@ class PortfolioRepository:
             if resolution == "hour"
             else "toStartOfDay(snapshot_time)"
         )
-        since = "" if days is None else "AND snapshot_time >= {since:DateTime64(3, 'UTC')} "
+        start: datetime | None = (
+            year_start_new_york()
+            if window == "ytd"
+            else None
+            if days is None
+            else datetime.now(UTC) - timedelta(days=days)
+        )
+        since = "" if start is None else "AND snapshot_time >= {since:DateTime64(3, 'UTC')} "
         params: dict[str, Any] = {
             "broker": account["broker_code"],
             "account": account["account_id"],
             "currency": currency,
         }
-        if days is not None:
-            params["since"] = datetime.now(UTC) - timedelta(days=days)
+        if start is not None:
+            params["since"] = start
         found = self.query(
             f"SELECT {bucket} AS t, argMax(value_num, snapshot_time) AS value "
             "FROM broker.account_state_snapshot FINAL "

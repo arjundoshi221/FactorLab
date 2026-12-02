@@ -23,6 +23,12 @@ from factorlab.components.api.portfolio_attributes import (
     parse_dims,
     pivot_groups,
 )
+from factorlab.components.api.portfolio_cube import (
+    OrderCell,
+    narrow,
+    order_cells,
+    order_coordinates,
+)
 from factorlab.components.api.portfolio_pnl import TAG_FIELDS, number, timestamp
 from factorlab.components.api.portfolio_tagging import Book
 
@@ -91,6 +97,8 @@ class LedgerPage(BaseModel):
     # ``dims=sector``: buckets over every filtered order (all tag statuses, ignoring ``bucket``).
     pivots: dict[str, list[LedgerBucket]] = {}
     unavailable_dimensions: list[str] = []
+    # ``cube=true``: every filtered order grouped by all pivot fields, before ``filter=``.
+    cells: list[OrderCell] = []
 
 
 def text(value: Any) -> str | None:
@@ -240,6 +248,8 @@ def ledger(
     end: datetime | None = None,
     dims: Annotated[str, Query(max_length=200)] = "",
     bucket: Annotated[str, Query(max_length=200)] = "",
+    cube: bool = False,
+    filters: Annotated[str, Query(alias="filter", max_length=4000)] = "",
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0, le=20_000)] = 0,
 ) -> LedgerPage:
@@ -248,6 +258,8 @@ def ledger(
     ``dims=sector`` labels each order's instrument and adds ``pivots`` (orders per sector
     by tag status); ``bucket=sector:<id>`` (``sector:`` for Unclassified) keeps one bucket.
     A failed lookup is named in ``unavailable_dimensions`` and its bucket filter not applied.
+    ``cube=true`` adds ``cells`` (see ``portfolio_cube``) over every filtered order, and
+    ``filter=side:buy;sector:45`` then narrows the list and counts.
     """
     if bool(broker_code) != bool(account_id):
         raise HTTPException(422, "broker_code and account_id must be supplied together")
@@ -346,6 +358,9 @@ def ledger(
             selected = [
                 row for row in selected if (row.attributes.get(dim) or {}).get("id") == wanted
             ]
+    labelled = [name for name in pivot_dims if name not in failed]
+    cells = order_cells(selected, labelled) if cube else []
+    selected = narrow(selected, lambda row: order_coordinates(row, labelled), filters)
     # Chip counts reflect every filter except the tag status itself.
     counts: dict[str, int] = dict.fromkeys(("tagged", "untagged", "not_taggable"), 0)
     for row in selected:
@@ -371,4 +386,5 @@ def ledger(
         generated_at=datetime.now(UTC),
         pivots=pivots,
         unavailable_dimensions=failed,
+        cells=cells,
     )

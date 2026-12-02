@@ -39,7 +39,10 @@ describe("splitPositions", () => {
 describe("aggregateExposure", () => {
   it("sums gross, net and beta-weighted exposure, cash equivalents at beta 0", () => {
     const slices = splitPositions([holding("AAPL", 1, 1000, { beta: 1.5, unrealized: 20 }), holding("XOM", -1, -400, { beta: 0.5 }), holding("BOXX", 1, 600, { cashLike: true, beta: 0 })], [], [], "U1");
-    expect(aggregateExposure(slices)).toEqual({ gross: 2000, net: 1200, beta: 1300, unrealized: 20, positions: 3, unconverted: [] });
+    const totals = aggregateExposure(slices);
+    expect(totals).toMatchObject({ gross: 2000, net: 1200, beta: 1300, unrealized: 20, positions: 3, unconverted: [] });
+    // Value-weighted over the non-cash positions: (1000 × 1.5 + 400 × 0.5) ÷ 1400.
+    expect(totals.betaWeighted).toBeCloseTo(1700 / 1400, 10);
   });
 
   it("is unavailable, not partial, when a position has no FX rate, and unknown while betas load", () => {

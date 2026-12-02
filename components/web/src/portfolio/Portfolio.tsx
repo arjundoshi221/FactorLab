@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import type { AccountSummary, Attributed, BrokerAccount, BrokerRow, Dimension, ExecutionPage, ItemsPage, PnlReport, Profile, SnapshotPage } from "./types";
+import type { AccountSummary, AttrValue, Attributed, BrokerAccount, BrokerRow, Dimension, ExecutionPage, ItemsPage, PnlReport, Profile, SnapshotPage } from "./types";
 import { realizedYtd, splitShares, ytdStart, type RealizedYtd } from "./pnlSplit";
 import { Segmented } from "../components/ui";
 import { ApiError, errorMessage, fetchJson, useRemote } from "../shared/api";
@@ -9,21 +9,28 @@ import { formatDate, formatTime } from "../shared/format";
 import { compactMoney, signedPct, toNumber } from "../shared/market";
 import { OrderTagging } from "./PortfolioBook";
 import { AccountTrades } from "./TradeHistory";
-import { Amount, EmptyState, PivotControl, PortfolioHeader, PortfolioIcon, ProfileSelect, setPortfolioQuery, usePortfolioRefresh } from "./PortfolioUI";
-import { exposureBy, type ExposureBucket } from "./exposurePivot";
+import { Amount, EmptyState, PortfolioHeader, PortfolioIcon, ProfileSelect, setPortfolioQuery, usePortfolioRefresh } from "./PortfolioUI";
+import { accountGross, baseHoldings, exposureByLevel, holdingTotals, type ExposureHolding, type HoldingTotals } from "./exposurePivot";
 import { positionRate } from "./riskModel";
-import { attributeOf, pivotRows, useDimensions, usePivotParams } from "./pivot";
+import { pivotRows, useDimensions } from "./pivot";
+import type { Field, Measure } from "./pivot/engine";
+import { dimensionField, LONG, plainValue, productValue, rowField, SHORT, sideOf } from "./pivot/fields";
+import { Pivot, pivotLevels } from "./pivot/Pivot";
+import { usePivotState, type PivotController } from "./pivot/state";
 import "./Portfolio.css";
 
 const API = "/hub/api/v1/portfolio";
 type Column = [string, string, ("money" | "quantity" | "pnl" | "time")?];
 
-/** `groups` puts rows under a header row per bucket of the dimension, in its display order. */
-function Records({ title, rows, columns, empty, groups }: { title: string; rows: BrokerRow[]; columns: Column[]; empty: string; groups?: Dimension }) {
+/** A row grouping: each row's bucket and the buckets' display order. */
+interface RowGroups { label: string; valueOf: (row: BrokerRow) => AttrValue; order?: AttrValue[] }
+
+/** `groups` puts rows under a header row per bucket, in its display order. */
+function Records({ title, rows, columns, empty, groups }: { title: string; rows: BrokerRow[]; columns: Column[]; empty: string; groups?: RowGroups }) {
   const line = (row: BrokerRow, index: number | string) => <tr key={String(row.exec_id ?? row.vendor_id ?? index)}>{columns.map(([key, label, format]) => <td key={key} data-label={label} className={format && format !== "time" ? "portfolio-numeric" : ""}>
     {format === "time" ? formatTime(String(row[key] ?? ""), "—") : format ? <Amount value={row[key]} quantity={format === "quantity"} signed={format === "pnl"} /> : row[key] ?? "—"}
   </td>)}</tr>;
-  const buckets = groups ? pivotRows(rows, row => attributeOf(row as Attributed, groups.id), groups.buckets) : null;
+  const buckets = groups ? pivotRows(rows, groups.valueOf, groups.order) : null;
   return rows.length ? <div className="portfolio-table-scroll" tabIndex={0} role="region" aria-label={`${title} table`}><table aria-label={groups ? `${title} by ${groups.label.toLowerCase()}` : title}>
     <thead><tr>{columns.map(([key, label, format]) => <th scope="col" key={key} className={format && format !== "time" ? "portfolio-numeric" : ""}>{label}</th>)}</tr></thead>
     {buckets ? buckets.map(bucket => <tbody key={bucket.key} aria-label={bucket.value.label}>
@@ -33,10 +40,33 @@ function Records({ title, rows, columns, empty, groups }: { title: string; rows:
   </table></div> : <p className="portfolio-empty-inline">{empty}</p>;
 }
 
-/** The chosen dimension once every row carries its label (an unlabelled row is never shown as Unclassified). */
-function labelledBy(dimension: Dimension | undefined, page: SnapshotPage | null): Dimension | undefined {
-  if (!dimension || !page || page.unavailable_dimensions?.includes(dimension.id)) return undefined;
-  return page.items.every(row => (row as Attributed).attributes?.[dimension.id]) ? dimension : undefined;
+/** Fields read from the positions themselves. */
+const overviewRowFields: Field<ExposureHolding>[] = [
+  rowField("side", "Side", "Position", holding => sideOf(holding.row.position as string | number | null), { order: [LONG, SHORT], description: "Long or short" }),
+  rowField("currency", "Currency", "Position", holding => plainValue(holding.row.currency ? String(holding.row.currency) : null), { description: "Currency the position trades in" }),
+  rowField("asset_type", "Product type", "Instrument", holding => productValue(holding.row.product_type ? String(holding.row.product_type) : null), { description: "Broker product type: stock, ETF, option, future…" }),
+];
+const OVERVIEW_DEFAULTS = { rows: [] as string[], vals: ["positions", "gross", "share", "net", "unrealized"], sort: { by: "gross", desc: true } };
+
+/** The page's pivot: layout from the URL, labels requested for the API fields in use. */
+interface OverviewPivot {
+  pivot: PivotController; fields: Field<ExposureHolding>[]; blocked: string[]; failed: Dimension[]; pending: Dimension[];
+  level: Field<ExposureHolding> | undefined; dimension: Dimension | undefined; dims: string;
+}
+
+function useOverviewPivot(positions: SnapshotPage | null): OverviewPivot & { request: string } {
+  const dimensions = useDimensions();
+  const pivot = usePivotState(OVERVIEW_DEFAULTS);
+  const used = [...pivot.rows, ...(pivot.cols ? [pivot.cols] : []), ...Object.keys(pivot.filters)];
+  const requested = dimensions.filter(dimension => used.includes(dimension.id));
+  const failed = requested.filter(dimension => positions?.unavailable_dimensions?.includes(dimension.id));
+  // An attribute is used only once every row carries it (an unlabelled row is never shown as Unclassified).
+  const pending = requested.filter(dimension => !failed.includes(dimension) && !(positions && positions.items.every(row => (row as Attributed).attributes?.[dimension.id])));
+  const fields = [...overviewRowFields, ...dimensions.map(dimension => dimensionField<ExposureHolding>(dimension))];
+  const blocked = [...failed, ...pending].map(dimension => dimension.id);
+  const level = pivotLevels(pivot, fields, blocked).levels[0];
+  const dims = requested.map(dimension => dimension.id).join(",");
+  return { pivot, fields, blocked, failed, pending, level, dimension: dimensions.find(dimension => dimension.id === level?.id), dims, request: dims ? `&dims=${encodeURIComponent(dims)}` : "" };
 }
 
 function SnapshotTime({ data }: { data: SnapshotPage }) {
@@ -138,16 +168,15 @@ function useRealizedYtd(account: BrokerAccount, userId: string, revision: number
   return { value: realizedYtd(report, account.base_currency), loading: remote.loading, failed: Boolean(remote.error) || Boolean(remote.data && !report), owned: Boolean(owner), href };
 }
 
-type EquityRange = "1m" | "3m" | "1y" | "max";
+type EquityRange = "1m" | "3m" | "ytd" | "1y" | "max";
 interface EquityHistory { currency: string | null; points: { t: string; value: string }[]; basis: string }
 
-function Performance({ base, filter, positions, balances, currency, dimension }: {
-  base: string; filter: string; positions: SnapshotPage | null; balances: BrokerRow[]; currency: string; dimension: Dimension | undefined;
+function Performance({ base, filter, positions, holdings, currency, view }: {
+  base: string; filter: string; positions: SnapshotPage | null; holdings: ExposureHolding[]; currency: string; view: OverviewPivot;
 }) {
-  const [selected, setSelected] = useState<string | null>(null);
-  const failed = Boolean(dimension && positions?.unavailable_dimensions?.includes(dimension.id));
-  const active = labelledBy(dimension, positions);
-  const buckets = active && positions ? exposureBy(positions.items, balances, currency, active.id, active.buckets) : null;
+  const { level, pivot } = view;
+  const buckets = level ? exposureByLevel(holdings, level.valueOf, level.order) : null;
+  const chosen = level ? pivot.filters[level.id] : undefined;
   const [range, setRange] = useState<EquityRange>("3m");
   const equity = useRemote<EquityHistory>(`${base}/equity?${filter}&range=${range}`, 300_000);
   const points = (equity.data?.points ?? []).map(point => ({ t: point.t, value: Number(point.value) })).filter(point => Number.isFinite(point.value));
@@ -162,17 +191,22 @@ function Performance({ base, filter, positions, balances, currency, dimension }:
     return { key: `${symbol}-${index}`, label: symbol, size: Math.abs(value), change: ret, scale: 0.15, sublabel: signedPct(ret, 1),
       title: `${symbol}: ${compactMoney(value)} ${row.currency ?? ""} · unrealized ${compactMoney(pnl)} (${signedPct(ret, 1)})` };
   });
-  const bucketTiles = (buckets ?? []).map(bucket => ({
-    key: bucket.key, label: bucket.value.label, size: bucket.size, change: bucket.ret, scale: 0.15,
-    sublabel: bucket.share === null ? signedPct(bucket.ret, 1) : `${(bucket.share * 100).toFixed(1)}%`,
-    title: `${bucket.value.label}: ${bucket.holdings.length} ${bucket.holdings.length === 1 ? "position" : "positions"} · gross ${bucket.gross === null ? "unavailable" : compactMoney(bucket.gross)} ${currency} · unrealized ${compactMoney(bucket.unrealized)} (${signedPct(bucket.ret, 1)})${bucket.unconverted.length ? ` · ${bucket.unconverted.join(", ")} not converted` : ""}`,
-    onSelect: () => setSelected(selected === bucket.key ? null : bucket.key), selected: selected === bucket.key,
-  }));
+  // A tile click filters the whole page to that bucket; a second click clears it.
+  const bucketTiles = (buckets ?? []).map(bucket => {
+    const key = bucket.value.id ?? "~";
+    const only = chosen?.length === 1 && chosen[0] === key;
+    return {
+      key: bucket.key, label: bucket.value.label, size: bucket.size, change: bucket.ret, scale: 0.15,
+      sublabel: bucket.share === null ? signedPct(bucket.ret, 1) : `${(bucket.share * 100).toFixed(1)}%`,
+      title: `${bucket.value.label}: ${bucket.holdings.length} ${bucket.holdings.length === 1 ? "position" : "positions"} · gross ${bucket.gross === null ? "unavailable" : compactMoney(bucket.gross)} ${currency} · unrealized ${compactMoney(bucket.unrealized)} (${signedPct(bucket.ret, 1)})${bucket.unconverted.length ? ` · ${bucket.unconverted.join(", ")} not converted` : ""}`,
+      onSelect: () => { const filters = { ...pivot.filters }; if (only) delete filters[level!.id]; else filters[level!.id] = [key]; pivot.set({ filters }); }, selected: only,
+    };
+  });
   return <><section className="portfolio-performance-band" aria-label="Performance">
     <div className="portfolio-section portfolio-equity">
       <div className="portfolio-section-heading"><h3>Net liquidation{equity.data?.currency ? ` · ${equity.data.currency}` : ""}
         {change !== null && <span className={`portfolio-change portfolio-amount--${change >= 0 ? "positive" : "negative"}`}>{change >= 0 ? "▲" : "▼"} {signedPct(change)}</span>}</h3>
-        <Segmented label="Equity range" value={range} onChange={setRange} options={[{ id: "1m", label: "1M" }, { id: "3m", label: "3M" }, { id: "1y", label: "1Y" }, { id: "max", label: "MAX" }]} />
+        <Segmented label="Equity range" value={range} onChange={setRange} options={[{ id: "1m", label: "1M" }, { id: "3m", label: "3M" }, { id: "ytd", label: "YTD" }, { id: "1y", label: "1Y" }, { id: "max", label: "MAX" }]} />
       </div>
       {equity.error && !equity.data ? <p className="portfolio-empty-inline" role="alert">{errorMessage(equity.error, "Equity history is unavailable.")}</p>
         : equity.loading && !equity.data ? <p className="portfolio-empty-inline" role="status">Loading equity history…</p>
@@ -180,35 +214,35 @@ function Performance({ base, filter, positions, balances, currency, dimension }:
       {equity.data && <p className="portfolio-footnote">{equity.data.basis}</p>}
     </div>
     <div className="portfolio-section portfolio-allocation">
-      <div className="portfolio-section-heading"><h3>Allocation{active ? ` by ${active.label.toLowerCase()}` : ""}</h3></div>
-      {failed && dimension && <p className="portfolio-notice portfolio-notice--error" role="alert">{dimension.label} classification is unavailable right now; showing holdings.</p>}
-      {dimension && !active && !failed && positions && <p className="portfolio-empty-inline" role="status">Labelling holdings by {dimension.label.toLowerCase()}…</p>}
-      <Treemap items={buckets ? bucketTiles : tiles} label={buckets && active ? `Holdings by ${active.label.toLowerCase()}` : "Holdings by market value"} height={200} empty={positions?.snapshot_time ? "No open positions" : "Positions not reported yet"} />
-      <p className="portfolio-footnote">Size = |market value|{buckets ? `, ${currency || "base"}` : ""} · colour = unrealized return{buckets ? " · label = share of gross" : ""}</p>
+      <div className="portfolio-section-heading"><h3>Allocation{level ? ` by ${level.label.toLowerCase()}` : ""}</h3></div>
+      {view.failed.map(dimension => <p key={dimension.id} className="portfolio-notice portfolio-notice--error" role="alert">{dimension.label} classification is unavailable right now; showing holdings.</p>)}
+      {view.pending.length > 0 && positions && <p className="portfolio-empty-inline" role="status">Labelling holdings by {view.pending.map(dimension => dimension.label.toLowerCase()).join(" and ")}…</p>}
+      <Treemap items={buckets ? bucketTiles : tiles} label={buckets && level ? `Holdings by ${level.label.toLowerCase()}` : "Holdings by market value"} height={200} empty={positions?.snapshot_time ? "No open positions" : "Positions not reported yet"} />
+      <p className="portfolio-footnote">Size = |market value|{buckets ? `, ${currency || "base"}` : ""} · colour = unrealized return{buckets ? " · label = share of gross · click a tile to filter" : ""}</p>
     </div>
   </section>
-  {buckets && active && buckets.length > 0 && <Exposure buckets={buckets} label={active.label} currency={currency} selected={selected} onSelect={setSelected} />}
+  {holdings.length > 0 && <Exposure holdings={holdings} currency={currency} view={view} />}
   </>;
 }
 
-/** Gross, net and unrealized per pivot bucket in the base currency; a row expands to its positions. */
-function Exposure({ buckets, label, currency, selected, onSelect }: {
-  buckets: ExposureBucket[]; label: string; currency: string; selected: string | null; onSelect: (key: string | null) => void;
-}) {
-  const money = (value: number | null) => <Amount value={value === null ? null : value.toFixed(2)} />;
-  const pnl = (value: number | null) => <Amount value={value === null ? null : value.toFixed(2)} signed />;
-  return <section className="portfolio-section portfolio-exposure" aria-label={`Exposure by ${label.toLowerCase()}`}>
-    <div className="portfolio-section-heading"><div><span className="portfolio-eyebrow">Allocation</span><h3>Exposure by {label.toLowerCase()}</h3></div><span className="portfolio-footnote">{currency || "Base currency"} · converted at the broker's rates</span></div>
-    <div className="portfolio-table-scroll" role="region" aria-label={`Exposure by ${label.toLowerCase()} table`} tabIndex={0}><table aria-label={`Exposure by ${label.toLowerCase()}`}>
-      <thead><tr><th scope="col">{label}</th><th scope="col" className="portfolio-numeric">Positions</th><th scope="col" className="portfolio-numeric">Gross</th><th scope="col" className="portfolio-numeric">Share of gross</th><th scope="col" className="portfolio-numeric">Net</th><th scope="col" className="portfolio-numeric">Unrealized</th></tr></thead>
-      <tbody>{buckets.map(bucket => {
-        const open = selected === bucket.key;
-        return <Fragment key={bucket.key}><tr className={open ? "is-expanded" : ""}><th scope="row"><button type="button" className="portfolio-exposure-toggle" aria-expanded={open} onClick={() => onSelect(open ? null : bucket.key)}><PortfolioIcon name="chevron" />{bucket.value.label}</button>
-          {bucket.unconverted.length > 0 && <small className="portfolio-cell-note">{bucket.unconverted.join(", ")}: no FX rate to {currency || "base"}</small>}</th>
-          <td className="portfolio-numeric">{bucket.holdings.length}</td><td className="portfolio-numeric">{money(bucket.gross)}</td><td className="portfolio-numeric">{bucket.share === null ? "—" : `${(bucket.share * 100).toFixed(1)}%`}</td><td className="portfolio-numeric">{pnl(bucket.net)}</td><td className="portfolio-numeric">{pnl(bucket.unrealized)}</td></tr>
-          {open && bucket.holdings.map((holding, index) => <tr key={index} className="portfolio-exposure-holding"><td>{holding.symbol}<small className="portfolio-cell-note">{String(holding.row.currency ?? "")}</small></td><td className="portfolio-numeric"><Amount value={holding.row.position} quantity /></td><td className="portfolio-numeric">{money(holding.value === null ? null : Math.abs(holding.value))}</td><td /><td className="portfolio-numeric">{pnl(holding.value)}</td><td className="portfolio-numeric">{pnl(holding.unrealized)}</td></tr>)}
-        </Fragment>;
-      })}</tbody></table></div>
+/** Gross, net and unrealized of the open positions in the base currency, grouped and split any way. */
+function Exposure({ holdings, currency, view }: { holdings: ExposureHolding[]; currency: string; view: OverviewPivot }) {
+  const gross = accountGross(holdings);
+  const measures: Measure<HoldingTotals>[] = [
+    { id: "positions", label: "Positions", value: totals => totals.positions, format: "count", defaultOn: true },
+    { id: "gross", label: `Gross${currency ? ` (${currency})` : ""}`, title: "Σ |market value| in the base currency", value: totals => totals.gross, format: "money", bar: "magnitude", defaultOn: true },
+    { id: "share", label: "Share of gross", value: totals => totals.share, format: "pct", defaultOn: true },
+    { id: "net", label: "Net", title: "Long − short", value: totals => totals.net, format: "money", tone: "signed", defaultOn: true },
+    { id: "unrealized", label: "Unrealized", value: totals => totals.unrealized, format: "money", tone: "signed", defaultOn: true },
+    { id: "ret", label: "Return", title: "Unrealized ÷ |cost|", value: totals => totals.ret, format: "pct", tone: "signed" },
+  ];
+  return <section className="portfolio-section portfolio-exposure" aria-label="Exposure">
+    <div className="portfolio-section-heading"><div><span className="portfolio-eyebrow">Allocation</span><h3>Exposure{view.level ? ` by ${view.level.label.toLowerCase()}` : ""}</h3></div><span className="portfolio-footnote">{currency || "Base currency"} · converted at the broker's rates</span></div>
+    <Pivot label="Exposure" rows={holdings} fields={view.fields} measures={measures} aggregate={rows => holdingTotals(rows, gross)} pivot={view.pivot}
+      searchText={holding => `${holding.symbol} ${String(holding.row.currency ?? "")}`} unavailable={view.blocked} leafNoun="position" totalLabel="All positions"
+      nodeMeta={node => node.totals.unconverted.length ? <span className="portfolio-stale">{node.totals.unconverted.join(", ")}: no FX rate to {currency || "base"}</span> : null}
+      leaf={{ key: (holding, index) => `${holding.symbol}/${index}`, totals: holding => holdingTotals([holding], gross), sortText: holding => holding.symbol, name: holding => holding.symbol,
+        meta: holding => <><span>Qty <Amount value={holding.row.position} quantity /></span><span>{String(holding.row.currency ?? "")}</span></> }} />
   </section>;
 }
 
@@ -252,15 +286,19 @@ function FlexSync({ onSynced }: { onSynced: () => void }) {
   </>;
 }
 
-function AccountDetails({ account, userId, dimension }: { account: BrokerAccount; userId: string; dimension: Dimension | undefined }) {
+function AccountDetails({ account, userId }: { account: BrokerAccount; userId: string }) {
   const [offset, setOffset] = useState(0);
   const [tradeRevision, setTradeRevision] = useState(0);
   const base = `${API}/accounts/${encodeURIComponent(account.broker_code)}/${encodeURIComponent(account.account_id)}`;
   const filter = `user_id=${encodeURIComponent(userId)}`;
   const summary = useRemote<AccountSummary>(`${base}/summary?${filter}`, 60_000);
-  const dims = dimension ? `&dims=${encodeURIComponent(dimension.id)}` : "";
-  const positions = useRemote<SnapshotPage>(`${base}/positions?${filter}${dims}`, 60_000);
-  const grouped = labelledBy(dimension, positions.data);
+  const [positionsPage, setPositionsPage] = useState<SnapshotPage | null>(null);
+  const view = useOverviewPivot(positionsPage);
+  const positions = useRemote<SnapshotPage>(`${base}/positions?${filter}${view.request}`, 60_000);
+  useEffect(() => { setPositionsPage(positions.data); }, [positions.data]);
+  const holdings = baseHoldings(positions.data?.items ?? [], summary.data?.balances.items ?? [], account.base_currency ?? "");
+  const byRow = new Map(holdings.map(holding => [holding.row, holding]));
+  const grouped = view.level ? { label: view.level.label, order: view.level.order, valueOf: (row: BrokerRow) => view.level!.valueOf(byRow.get(row)!) } : undefined;
   const orders = useRemote<SnapshotPage>(`${base}/open-orders?${filter}`, 60_000);
   const realized = useRealizedYtd(account, userId, tradeRevision);
   const refreshAccount = () => { summary.refresh(); positions.refresh(); orders.refresh(); setOffset(0); setTradeRevision(value => value + 1); };
@@ -272,7 +310,7 @@ function AccountDetails({ account, userId, dimension }: { account: BrokerAccount
     </header>
     {[summary, positions, orders].some(remote => remote.error) && <p className="portfolio-notice portfolio-notice--error" role="alert">Account refresh failed. Showing any last successful snapshots for this account.</p>}
     <AccountMetrics account={account} summary={summary.data} positions={positions.data} orders={orders.data} realized={realized} />
-    <Performance base={base} filter={filter} positions={positions.data} balances={summary.data?.balances.items ?? []} currency={account.base_currency ?? ""} dimension={dimension} />
+    <Performance base={base} filter={filter} positions={positions.data} holdings={holdings} currency={account.base_currency ?? ""} view={view} />
     <div className="portfolio-workspace">
       <OrderTagging account={account} revision={tradeRevision} />
       <section className="portfolio-section portfolio-positions"><div className="portfolio-section-heading"><div><span className="portfolio-eyebrow">Holdings</span><h3>Open positions</h3></div><span className="portfolio-count">{positions.data?.items.length ?? "—"}</span></div>
@@ -283,7 +321,7 @@ function AccountDetails({ account, userId, dimension }: { account: BrokerAccount
         </> : <p className="portfolio-empty-inline">Positions unavailable.</p>}
       </section>
     </div>
-    <AccountTrades account={account} revision={tradeRevision} dimension={dimension} />
+    <AccountTrades account={account} revision={tradeRevision} dimension={view.dimension} />
     <details className="portfolio-section portfolio-disclosure"><summary><span>Account activity<small>Working orders, executions and balance details</small></span><PortfolioIcon name="chevron" /></summary>
       <div className="portfolio-activity">
         <section><div className="portfolio-section-heading"><h3>Open orders</h3>{orders.data && <SnapshotTime data={orders.data} />}</div>
@@ -314,10 +352,6 @@ function Executions({ base, filter, offset, setOffset, revision }: { base: strin
 
 function Accounts({ userId, selected, onSelect }: { userId: string; selected: string; onSelect: (value: string) => void }) {
   const remote = useRemote<ItemsPage<BrokerAccount>>(`${API}/accounts?user_id=${encodeURIComponent(userId)}`, 60_000);
-  // One pivot for the whole page (`pivot=sector`): allocation, exposure, open positions and the account's trades.
-  const dimensions = useDimensions();
-  const { pivot, setPivot } = usePivotParams();
-  const dimension = dimensions.find(item => item.id === pivot);
   const accounts = remote.data?.items ?? [];
   const account = accounts.find(item => JSON.stringify([item.broker_code, item.account_id]) === selected) ?? accounts[0];
   return <>
@@ -329,8 +363,8 @@ function Accounts({ userId, selected, onSelect }: { userId: string; selected: st
           {item.broker_code.toUpperCase()} · {item.account_id}{!userId ? ` · ${item.display_name}` : ""}
         </option>)}
       </select>
-    </label><PivotControl dimensions={dimensions} value={pivot} onChange={setPivot} /><span className="portfolio-footnote">Snapshots refresh every minute</span></div>}
-    {account && <AccountDetails key={JSON.stringify([userId, account.broker_code, account.account_id])} account={account} userId={userId} dimension={dimension} />}
+    </label><span className="portfolio-footnote">Snapshots refresh every minute</span></div>}
+    {account && <AccountDetails key={JSON.stringify([userId, account.broker_code, account.account_id])} account={account} userId={userId} />}
     {!remote.loading && !Boolean(remote.error) && !account && <EmptyState title="No accounts registered for this profile.">Choose another profile to view its accounts.</EmptyState>}
   </>;
 }

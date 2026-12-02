@@ -181,6 +181,8 @@ def test_daily_series_reads_bar_closes_and_max_has_no_start():
 
     series(FuturesRepository(client), ESZ, "max", NOW)
     assert client.query.call_args.kwargs["parameters"]["since"] == date(1970, 1, 1)
+    series(FuturesRepository(client), ESZ, "ytd", NOW)
+    assert client.query.call_args.kwargs["parameters"]["since"] == date(2026, 1, 1)
 
 
 def test_series_route_takes_a_range_and_rejects_an_unknown_one():

@@ -1,4 +1,4 @@
-import { Component, useLayoutEffect, useState, type ReactNode } from "react";
+import { Component, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 
 import { WEB_VERSION } from "../shared/build";
 import { useLocation } from "../shell/location";
@@ -42,10 +42,11 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { error: Erro
   }
 }
 
-/** Portfolio app chrome: its own header, tabs and light/dark theme, separate from the terminal shell. */
+/** Portfolio app chrome: its own left sidebar (pages, theme toggle, link back to the terminal) and light/dark theme, separate from the terminal shell. */
 export function PortfolioShell({ children }: { children: ReactNode }) {
   const { path, search } = useLocation();
   const [theme, setTheme] = useState<PortfolioTheme>(storedTheme);
+  const [drawer, setDrawer] = useState(false);
 
   // Theme the document too, so overscroll and native controls match the app.
   useLayoutEffect(() => {
@@ -53,6 +54,13 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
     root.dataset.pfTheme = theme;
     return () => { delete root.dataset.pfTheme; };
   }, [theme]);
+
+  useEffect(() => {
+    if (!drawer) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setDrawer(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawer]);
 
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
@@ -67,11 +75,18 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
   }
   const query = context.toString();
   const suffix = query ? `?${query}` : "";
-  return <div className="pf-app" data-pf-theme={theme}>
-    <header className="pf-bar">
+  const current = portfolioItems.find(item => item.active(path, search));
+  return <div className={`pf-app${drawer ? " pf-app--drawer" : ""}`} data-pf-theme={theme}>
+    <header className="pf-mobilebar">
+      <button type="button" className="pf-menu" onClick={() => setDrawer(open => !open)} aria-expanded={drawer} aria-controls="pf-side" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <span className="pf-mobilebar__where"><small>Portfolio</small>{current?.label ?? "Overview"}</span>
+    </header>
+    <aside id="pf-side" className="pf-side">
       <a className="pf-brand" href={`/portfolio${suffix}`} aria-label="FactorLab portfolio home">
         <span className="pf-brand__mark" aria-hidden="true">FL</span>
-        <strong>FactorLab</strong><small>Portfolio</small>
+        <span><strong>FactorLab</strong><small>Portfolio</small></span>
       </a>
       <nav className="pf-nav" aria-label="Portfolio navigation">
         {portfolioItems.map(item => {
@@ -79,17 +94,20 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
           return <a key={item.href} href={`${item.href}${suffix}`} aria-current={active ? "page" : undefined}>{item.label}</a>;
         })}
       </nav>
-      <div className="pf-bar__tools">
+      <div className="pf-side__tools">
         <button type="button" className="pf-chip-button" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title="Switch theme">
-          <ThemeIcon theme={theme} /><span className="pf-hide-s">{theme === "dark" ? "Dark" : "Light"}</span>
+          <ThemeIcon theme={theme} /><span>{theme === "dark" ? "Dark" : "Light"}</span>
         </button>
         <a className="pf-chip-button" href="/" title="Open the market data terminal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="m7 9 3 2-3 2M12 14h4" /></svg>
-          <span className="pf-hide-s">Terminal</span>
+          <span>Terminal</span>
         </a>
       </div>
-    </header>
-    <div className="pf-body"><PageErrorBoundary key={path}>{children}</PageErrorBoundary></div>
-    <footer className="pf-foot"><span>FactorLab · Private portfolio workspace</span><span>Times in Asia/Kolkata</span><span>Web {WEB_VERSION ? `v${WEB_VERSION}` : "dev"}</span></footer>
+    </aside>
+    {drawer && <button type="button" className="pf-scrim" aria-label="Close navigation" onClick={() => setDrawer(false)} />}
+    <div className="pf-main">
+      <div className="pf-body"><PageErrorBoundary key={path}>{children}</PageErrorBoundary></div>
+      <footer className="pf-foot"><span>FactorLab · Private portfolio workspace</span><span>Times in Asia/Kolkata</span><span>Web {WEB_VERSION ? `v${WEB_VERSION}` : "dev"}</span></footer>
+    </div>
   </div>;
 }

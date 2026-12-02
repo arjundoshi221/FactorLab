@@ -6,7 +6,6 @@ import argparse
 import base64
 import json
 import os
-import re
 import socket
 import subprocess
 import sys
@@ -18,6 +17,8 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from dotenv import dotenv_values
+
+from factorlab.clickhouse.readonly import UnsafeQueryError, validate_select
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ROWS = 30
@@ -77,81 +78,14 @@ def config() -> dict[str, str]:
 def validate_sql(sql: str) -> str:
     """Conservatively accept a single SELECT/WITH statement.
 
-    The server's readonly setting is the actual write barrier. This scan also
-    keeps accidental multi-statement or format/settings overrides out of the CLI.
+    The server's readonly setting is the actual write barrier. The shared scan in
+    ``factorlab.clickhouse.readonly`` keeps accidental multi-statement or
+    format/settings overrides out of the CLI.
     """
-    if not sql.strip() or len(sql.encode("utf-8")) > 64 * 1024:
-        raise ReaderError("SQL must be nonempty and at most 64 KB")
-    masked = []
-    i = 0
-    while i < len(sql):
-        char = sql[i]
-        if char in ("'", '"', "`"):
-            quote = char
-            masked.append(" ")
-            i += 1
-            while i < len(sql):
-                if sql[i] == "\\":
-                    i += 2
-                elif sql[i] == quote:
-                    if i + 1 < len(sql) and sql[i + 1] == quote:
-                        i += 2
-                    else:
-                        i += 1
-                        break
-                else:
-                    i += 1
-            else:
-                raise ReaderError("Unterminated SQL string or identifier")
-        elif sql.startswith("--", i) or sql.startswith("#", i):
-            end = sql.find("\n", i)
-            i = len(sql) if end < 0 else end
-            masked.append(" ")
-        elif sql.startswith("/*", i):
-            end = sql.find("*/", i + 2)
-            if end < 0:
-                raise ReaderError("Unterminated SQL comment")
-            i = end + 2
-            masked.append(" ")
-        else:
-            masked.append(char)
-            i += 1
-    visible = "".join(masked).strip()
-    if visible.endswith(";") and sql.rstrip().endswith(";"):
-        visible = visible[:-1].strip()
-        sql = sql.rstrip()[:-1].rstrip()
-    if ";" in visible or not re.match(r"^(SELECT|WITH)\b", visible, re.IGNORECASE):
-        raise ReaderError("Only one SELECT or WITH query is allowed")
-    if re.match(r"^WITH\b", visible, re.IGNORECASE) and not re.search(
-        r"\bSELECT\b", visible, re.IGNORECASE
-    ):
-        raise ReaderError("WITH query must contain SELECT")
-    forbidden = (
-        "INSERT",
-        "UPDATE",
-        "DELETE",
-        "ALTER",
-        "DROP",
-        "CREATE",
-        "TRUNCATE",
-        "OPTIMIZE",
-        "SYSTEM",
-        "GRANT",
-        "REVOKE",
-        "ATTACH",
-        "DETACH",
-        "RENAME",
-        "SET",
-        "SETTINGS",
-        "FORMAT",
-        "INTO",
-        "OUTFILE",
-        "KILL",
-        "EXPLAIN",
-    )
-    if re.search(r"\b(?:" + "|".join(forbidden) + r")\b", visible, re.IGNORECASE):
-        raise ReaderError("Query contains a disallowed SQL keyword")
-    return sql
+    try:
+        return validate_select(sql)
+    except UnsafeQueryError as exc:
+        raise ReaderError(str(exc)) from exc
 
 
 @contextmanager

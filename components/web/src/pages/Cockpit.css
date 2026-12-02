@@ -44,6 +44,8 @@
 .ck-kpis--stack dd { margin: 0; font-size: var(--fs-m); }
 
 .ck-portfolio__charts { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+.ck-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.ck-sub-row .ck-sub { margin: 0; }
 .ck-sub { margin: 0 0 4px; color: var(--muted); font: 500 var(--fs-2xs) var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .ck-foot { margin: 6px 0 0; color: var(--faint); font: 400 var(--fs-2xs) var(--mono); }
 .ck-foot.is-stale { color: var(--warn); }

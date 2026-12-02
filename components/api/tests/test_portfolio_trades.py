@@ -274,3 +274,23 @@ def test_trades_pivot_by_sector_counts_every_status_and_filters_one_bucket(trade
     # The bucket narrows counts and items; the pivot still lists every bucket.
     assert only["counts"] == {"open": 0, "closed": 1} and only["items"] == []
     assert len(only["pivots"]["sector"]) == 2
+
+
+def test_trades_cube_groups_every_trade_and_filter_narrows_only_the_list(trades_api):
+    url = "/hub/api/v1/portfolio/trades"
+    body = trades_api.get(url, params={"user_id": USER, "cube": "true"}).json()
+    cells = {cell["theme_id"]: cell for cell in body["cells"]}
+    closed, opened = cells[THEME], cells[None]
+    assert (closed["closed"], closed["wins"], closed["open"]) == (1, 1, 0)
+    assert Decimal(closed["realized"]) == 10 and closed["unrealized"] is None
+    assert (opened["open"], Decimal(opened["unrealized"])) == (1, 10)
+    assert closed["direction"] == "long" and closed["holding"] == "lt1w"
+    # Untagged only: the list, counts and summary narrow; the cells still cover both.
+    only = trades_api.get(
+        url, params={"user_id": USER, "cube": "true", "filter": "theme:~;side:long,short"}
+    ).json()
+    assert [row["trading_symbol"] for row in only["items"]] == ["AMD"]
+    assert only["counts"] == {"open": 1, "closed": 0} and len(only["cells"]) == 2
+    tagged = trades_api.get(url, params={"user_id": USER, "filter": f"theme:{THEME}"}).json()
+    assert [row["trading_symbol"] for row in tagged["items"]] == ["NVDA"]
+    assert tagged["cells"] == []

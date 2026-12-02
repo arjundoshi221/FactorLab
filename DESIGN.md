@@ -145,7 +145,7 @@ components:
 
 The hub is an operator's desk at the start of a trading session. The room is dark, the screens are dense, and one warm light marks where to look. Surfaces are stacked near-blacks separated by hairlines. Type is small, numbers are monospaced and tabular, and the amber accent marks only the active thing: the current section, the command prompt, a page code, the selected segment. Everything else is grey until data gives it a colour.
 
-Density is the point. Rows are 26px, controls 28px, and labels are 9–10px mono uppercase with wide tracking. Chrome is a stack of fixed bars: section bar, sub-tabs, quote tape, and a status line pinned to the bottom. Pages are grids of square panels with no gaps wasted. Colour means something. Green and red mean market direction or status, and they always travel with ▲/▼, a sign or a written label. A grey em dash means the value is unavailable.
+Density is the point. Rows are 26px, controls 28px, and labels are 9–10px mono uppercase with wide tracking. Chrome is a left sidebar listing every page by section, a quote tape across the top of the content, and a status line pinned to the bottom. Pages are grids of square panels with no gaps wasted. Colour means something. Green and red mean market direction or status, and they always travel with ▲/▼, a sign or a written label. A grey em dash means the value is unavailable.
 
 The Portfolio app (`/portfolio*`) is a deliberate variant of this system, not a separate one. It redefines the same role tokens under `[data-pf-theme]` (navy dark and a light mode, periwinkle/blue accent, serif headings, rounded cards, roomier rows). Shared rules and charts re-theme through roles alone. See **Portfolio variant** under Components.
 
@@ -155,7 +155,7 @@ The Portfolio app (`/portfolio*`) is a deliberate variant of this system, not a 
 - Mono uppercase micro-labels over tabular mono figures; Inter for prose and page titles.
 - Square corners everywhere; the only round shapes are status dots.
 - Colour carries meaning (direction, status, series) and is never the only signal.
-- Fixed chrome: 36px section bar, 30px sub-tabs, 26px tape, 22px status line.
+- Fixed chrome: 208px left sidebar (a drawer under a 36px top bar below 900px), 26px tape, 22px status line.
 
 ## Colors
 
@@ -193,7 +193,7 @@ Cool near-blacks and greys, one warm amber, and a reserved set of meaning colour
 - **Display** (mono 600, 20px, −0.02em, tabular): KPI values on metric cards. 13px mono 600 is the header-stat size.
 - **Headline** (Inter 600, 15px, −0.005em): the one page title in the header strip, beside its amber page code. There is no larger type in the terminal.
 - **Title** (mono 600, 10px, 0.08em, uppercase): panel headings and chrome section tabs (11px, 0.12em).
-- **Body** (Inter 400, 12px/1.45): base text, sub-tabs (11px 500), page descriptions (11px, muted, max ~900px).
+- **Body** (Inter 400, 12px/1.45): base text, sidebar page rows (11px 500), page descriptions (11px, muted, max ~900px).
 - **Data** (mono 500, 11px, tabular): table values and codes. Table cells use Inter 11px with mono for figures (`.t-num`).
 - **Label** (mono 500–600, 9px, 0.06–0.08em, uppercase): column headers, stat labels, chips, status pills and the status line.
 
@@ -206,11 +206,11 @@ Cool near-blacks and greys, one warm amber, and a reserved set of meaning colour
 
 ## Layout
 
-Full-bleed and dense. Content sits in `main`, up to 2200px wide, with 16px side gutters (12px under 620px). The terminal owns the gutters. The chrome is sticky: the section bar (36px) and sub-tabs (30px) stick together, and page toolbars stick below them at `--sticky`. The quote tape (26px) scrolls with the page and pauses on hover. The status line (22px) is fixed to the bottom, and the body reserves room for it.
+Full-bleed and dense. Content sits in `main`, up to 2200px wide, with 16px side gutters (12px under 620px). The terminal owns the gutters. Navigation is a 208px left sidebar (`--side`) that stays in place while the page scrolls, so nothing sticks to the top on wide screens (`--sticky` is 0). Page toolbars stick at `--sticky`. The quote tape (26px) scrolls with the page and pauses on hover. The status line (22px) is fixed to the bottom, and the body reserves room for it.
 
 Pages are grids of panels with an 8px gap (`t-grid`, `t-grid--2` for halves). The page header strip is at least 44px tall, carries a bottom hairline and is laid out as: code + title + ⓘ, then stats separated by left hairlines, then tools pushed right. Rows are 26px and controls 28px. Table cells are padded 6px × 10px. Tables keep a 960px minimum width and scroll inside their panel instead of squeezing.
 
-Responsive steps: at 1100px the second exchange clock goes. At 900px panel halves stack, clocks hide and the command bar shrinks to an icon. At 620px the gutters tighten, the brand word hides and section tabs compact. Under `prefers-reduced-motion` the tape stops animating and becomes a scrollable strip.
+Responsive steps: at 900px panel halves stack and the sidebar becomes a drawer, opened from a slim 36px bar (menu, current page, search) that sticks to the top and sets `--sticky`. At 620px the gutters tighten. Under `prefers-reduced-motion` the tape stops animating and becomes a scrollable strip.
 
 ## Elevation & Depth
 
@@ -256,8 +256,7 @@ Quiet, recessed and square. A button should read as a key, not a call to action.
 - **Labels:** 9px mono uppercase in `muted`, inline beside the field in toolbars.
 
 ### Navigation
-- **Section bar:** HOME · DATA · PORTFOLIO · OPS, 11px mono 600 uppercase with 0.12em tracking, split by hairlines. Inactive tabs are `muted` (`ink` on a `hover` fill when hovered). The active tab is amber text on `panel` with a 2px amber inset underline.
-- **Sub-tabs:** 11px Inter 500 in `ink-3`, each with a small mono code. Active is `ink` text with an amber underline and an amber code. The row scrolls horizontally with the scrollbar hidden.
+- **Sidebar:** `panel-soft` with a right hairline: brand, command bar, then Cockpit and the DATA · PORTFOLIO · OPS groups, exchange clocks and the health light at the foot. Group headings are 9px mono 600 uppercase in `muted` (amber for the current group), split by hairlines. Page rows are 26px, 11px Inter 500 in `ink-3` with a small mono code; active is `ink` on `panel` with a 2px amber inset left bar and an amber code. The page list scrolls on short screens and keeps the active row in view.
 - **Command bar:** a `bg` well with an amber `>` prompt, a hint in `muted` and `kbd` keycaps. Ctrl+K or `/` opens the palette.
 - **Status line:** fixed bottom strip, 9px mono uppercase, segments split by hairlines, values bold amber.
 
@@ -274,7 +273,7 @@ Hand-rolled SVG that measures its own width, so text renders at 1:1. Lines are 1
 `[data-pf-theme="dark" | "light"]` keeps every role name and changes the values and the shape of the system:
 - **Palette:** navy dark (`bg #0a0f1a`, `panel #111a2a`, accent periwinkle `#8ea8ff`) or a light mode (`bg #f3f5f9`, `panel #fff`, accent `#3b5bdb`, darker up/down/warn for contrast). Chart slots use the reference palette's light steps in light mode.
 - **Type:** headings use a serif (Iowan Old Style, Palatino, Georgia). The page title is 30px serif 600 with an accent uppercase eyebrow. Figures switch from mono to Inter with tabular digits, and Portfolio-only CSS sets its own larger sizes (13px base). Portfolio does not redefine the `--fs-*` scale, so shared terminal components (tables, pills, notices) keep terminal sizes inside it.
-- **Shape and depth:** cards are rounded (10px, 6px for small parts), and segmented controls and chip buttons are pills (999px). Cards may take the soft `--shadow` and a faint top glow in dark mode. The header bar is 60px with a translucent blur.
+- **Shape and depth:** cards are rounded (10px, 6px for small parts), and segmented controls and chip buttons are pills (999px). Cards may take the soft `--shadow` and a faint top glow in dark mode. Navigation is a 232px left sidebar (`panel-soft`, rounded page rows; the active row has an accent tint and a 3px accent left bar) with the theme toggle and Terminal link at its foot. Under 900px it becomes a drawer opened from a 56px top bar with a translucent blur.
 - **Focus:** 2px accent outline, 2px offset.
 - The terminal's colour-meaning rules (Never-Alone, Tabular, unavailable shown as an em dash) apply unchanged.
 

@@ -17,6 +17,8 @@ when anything here is stale or invalid. The `feature` skill
 |---|---|---|---|---|---|
 | [F-001](F-001-data-health.md) | Data health | in-progress | P1 | — | api, web |
 | [F-041](F-041-schwab-account-pool.md) | Pool several Schwab developer apps so US collection gets their combined rate budget | in-progress | P1 | — | ingest-us, secrets-agent, upstox-auth-worker, upstox-oauth-callback-worker |
+| [F-050](F-050-clickhouse-mcp.md) | Remote ClickHouse MCP server so Claude clients can query the v2 data | in-progress | P1 | — | api, secrets-agent, platform |
+| [F-051](F-051-unified-portfolio-pivot.md) | One shared pivot on every portfolio page, with more attributes | in-progress | P1 | — | api, web |
 | [F-043](F-043-us-futures-quotes.md) | Record US futures quotes and daily contract bars from Schwab REST | in-progress | P2 | — | ingest-us, schema-migrator, storage |
 | [F-035](F-035-udp-service-monitoring.md) | Heartbeat, warning and error monitoring over UDP | review | P1 | — | runtime, ingest, schema, platform, api, web |
 | [F-037](F-037-instrument-explorer.md) | Canonical instrument data explorer | review | P1 | — | api, web |

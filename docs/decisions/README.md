@@ -75,4 +75,5 @@ list.
 | [ADR-0015](0015-host-deployer-and-rollback-classes.md) | Host deployer with per-component rollback classes | accepted (unconfirmed) | 2026-09-29 |
 | [ADR-0016](0016-edge-routing-and-access.md) | Single hub hostname behind Cloudflare Tunnel and one Access application | accepted (unconfirmed) | 2026-09-29 |
 | [ADR-0017](0017-sector-index-methodology.md) | Track official US indexes from Schwab and construct GICS sector indexes over an IWV-based Russell 3000 proxy | proposed (unconfirmed) | 2026-10-21 |
+| [ADR-0018](0018-remote-mcp-over-access.md) | Remote ClickHouse MCP server on its own hostname behind a Cloudflare Access app with Managed OAuth | accepted (unconfirmed) | 2026-12-02 |
 <!-- END GENERATED: decisions index -->

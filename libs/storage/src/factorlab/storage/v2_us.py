@@ -46,6 +46,23 @@ REWRITE_DAYS = 7
 _GLOBEX_SESSIONS = {"regular": {"open": "18:00", "close": "17:00"}}
 
 
+MEDIAN_DOLLAR_VOLUME_SQL = "median(toFloat64(close) * toFloat64(volume))"
+
+
+def recent_daily_bars_sql(*, table: str, where: str, sessions: int, days: int) -> str:
+    """Each listing's latest ``sessions`` daily bars within ``days`` calendar days.
+
+    Selects ``listing_id, trade_date, close, volume``. ``where`` must narrow the listings
+    (and the source, for raw ``market.bars``); the ``bar_time`` bound prunes old monthly
+    partitions so FINAL does not scan the full history.
+    """
+    return (
+        f"SELECT listing_id, trade_date, close, volume FROM {table} "
+        f"WHERE resolution = 'daily' AND bar_time >= now() - INTERVAL {int(days)} DAY "
+        f"AND {where} ORDER BY listing_id, trade_date DESC LIMIT {int(sessions)} BY listing_id"
+    )
+
+
 def _utc(value: datetime) -> datetime:
     return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
 
@@ -326,19 +343,20 @@ class V2USStorage(V2IndiaStorage):
     def liquid_candidates(self, limit=400):
         return rows(
             self.client.query(
-                "WITH recent AS (SELECT listing_id, trade_date, close, volume "
-                "FROM market.bars FINAL WHERE country_code = 'US' "
-                "AND resolution = 'daily' AND source = 'schwab' "
-                # 20 sessions fit in 60 days; the bar_time bound prunes old monthly
-                # partitions so FINAL does not scan the full history.
-                "AND bar_time >= now() - INTERVAL 60 DAY "
-                "AND listing_id IN (SELECT listing_id FROM meta.expected_series FINAL "
-                "WHERE country_code = 'US' AND source = 'schwab' "
-                "AND resolution = 'daily' AND active) "
-                "ORDER BY listing_id, trade_date DESC LIMIT 20 BY listing_id) "
-                "SELECT recent.listing_id AS instrument_id, "
+                "WITH recent AS ("
+                # 20 sessions fit in 60 days.
+                + recent_daily_bars_sql(
+                    table="market.bars FINAL",
+                    where="country_code = 'US' AND source = 'schwab' "
+                    "AND listing_id IN (SELECT listing_id FROM meta.expected_series FINAL "
+                    "WHERE country_code = 'US' AND source = 'schwab' "
+                    "AND resolution = 'daily' AND active)",
+                    sessions=20,
+                    days=60,
+                )
+                + ") SELECT recent.listing_id AS instrument_id, "
                 "any(l.trading_symbol) AS symbol, "
-                "median(toFloat64(close) * toFloat64(volume)) AS dollar_volume, "
+                f"{MEDIAN_DOLLAR_VOLUME_SQL} AS dollar_volume, "
                 "count() AS observations FROM recent "
                 "INNER JOIN ref.listings AS l FINAL ON l.listing_id = recent.listing_id "
                 "GROUP BY recent.listing_id ORDER BY "

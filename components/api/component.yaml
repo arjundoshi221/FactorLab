@@ -9,12 +9,18 @@ image: ghcr.io/arjundoshi221/factorlab-api
 dockerfile: components/api/Dockerfile
 entrypoint: factorlab-api
 providers: []
-secrets: [CLICKHOUSE_PASSWORD, FACTORLAB_API_KEY]
+secrets: [CLICKHOUSE_PASSWORD, FACTORLAB_API_KEY, CLICKHOUSE_MCP_PASSWORD]
 services:
   - name: api
     monitor: {interval_s: 30}
     command: []
     mode: daemon
+  # Read-only MCP server for Claude clients (mcp.arjundoshi221.com via Access Managed OAuth).
+  - name: mcp
+    monitor: {interval_s: 30}
+    command: []
+    mode: daemon
+    profile: mcp
 health: {kind: http, url: http://127.0.0.1:8000/health}
 platform:
   image_var: FACTORLAB_API_IMAGE

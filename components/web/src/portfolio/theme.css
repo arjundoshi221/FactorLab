@@ -12,8 +12,10 @@
   --radius-s: 6px;
   --row: 34px;
   --control: 34px;
-  --sticky: 60px;
-  --pf-bar: 60px;
+  /* The sidebar holds the navigation, so nothing sticks to the top on wide screens. */
+  --sticky: 0px;
+  --pf-bar: 56px;
+  --pf-side: 232px;
   --pf-width: 1480px;
 }
 
@@ -102,22 +104,37 @@ html[data-pf-theme], html[data-pf-theme] body { background: var(--bg); color: va
 /* App chrome */
 .pf-app { min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 13px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
 .pf-app h1, .pf-app h2, .pf-app h3 { color: var(--ink); }
-.pf-bar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: 24px; height: var(--pf-bar); padding: 0 max(20px, calc((100vw - var(--pf-width)) / 2)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
-.pf-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; flex: 0 0 auto; }
-.pf-brand__mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--series-3))); color: var(--accent-ink); font: 700 12px var(--sans); letter-spacing: -.02em; }
+.pf-app { display: grid; grid-template-columns: var(--pf-side) minmax(0, 1fr); }
+.pf-main { min-width: 0; display: flex; flex-direction: column; }
+
+/* Left sidebar: brand, pages, then the theme toggle and the way back to the terminal. */
+.pf-side { position: sticky; top: 0; z-index: var(--z-sticky); height: 100vh; display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 18px 14px 16px; border-right: 1px solid var(--line); background: var(--panel-soft); }
+.pf-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; color: var(--ink); text-decoration: none; }
+.pf-brand > span:last-child { display: flex; flex-direction: column; line-height: 1.15; }
+.pf-brand__mark { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--series-3))); color: var(--accent-ink); font: 700 12px var(--sans); letter-spacing: -.02em; }
 .pf-brand strong { font: 600 17px var(--serif); letter-spacing: -.01em; }
 .pf-brand small { color: var(--muted); font-size: 12px; font-weight: 500; }
-.pf-nav { display: flex; align-items: stretch; gap: 4px; flex: 1 1 auto; min-width: 0; height: 100%; overflow-x: auto; scrollbar-width: none; }
-.pf-nav a { display: flex; align-items: center; padding: 0 12px; color: var(--muted); border-bottom: 2px solid transparent; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-.pf-nav a:hover { color: var(--ink); }
-.pf-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
-.pf-bar__tools { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
+.pf-nav { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; scrollbar-width: thin; }
+.pf-nav a { display: flex; align-items: center; flex: none; min-height: 36px; padding: 0 12px; border-radius: var(--radius-s); color: var(--muted); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.pf-nav a:hover { color: var(--ink); background: var(--hover); }
+.pf-nav a[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.pf-side__tools { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .pf-app .pf-chip-button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); color: var(--ink-2); box-shadow: none; font: 500 12px var(--sans); text-decoration: none; cursor: pointer; }
 .pf-app .pf-chip-button:hover:not(:disabled) { background: var(--hover); color: var(--ink); box-shadow: none; }
 .pf-app .pf-chip-button svg { width: 15px; height: 15px; }
-.pf-body { width: 100%; min-width: 0; max-width: var(--pf-width); margin: 0 auto; padding: 0 20px 48px; overflow-wrap: anywhere; }
+
+/* Under 900px the sidebar becomes a drawer opened from this bar. */
+.pf-mobilebar { display: none; position: sticky; top: 0; z-index: var(--z-sticky); height: var(--pf-bar); align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
+.pf-app .pf-menu { display: grid; place-items: center; width: 36px; min-height: 36px; padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius-s); background: var(--panel); color: var(--ink-2); box-shadow: none; }
+.pf-app .pf-menu:hover:not(:disabled) { background: var(--hover); color: var(--ink); box-shadow: none; }
+.pf-menu svg { width: 18px; height: 18px; }
+.pf-mobilebar__where { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; color: var(--ink); font: 600 16px var(--serif); white-space: nowrap; text-overflow: ellipsis; }
+.pf-mobilebar__where small { color: var(--muted); font: 500 12px var(--sans); }
+.pf-scrim { display: none; }
+
+.pf-body { width: 100%; min-width: 0; max-width: var(--pf-width); margin: 0 auto; padding: 0 28px 48px; overflow-wrap: anywhere; }
 .pf-body > main { max-width: none; padding: 0; }
-.pf-foot { display: flex; flex-wrap: wrap; gap: 16px; max-width: var(--pf-width); margin: 0 auto; padding: 16px 20px 28px; color: var(--faint); border-top: 1px solid var(--line); font-size: 11px; }
+.pf-foot { display: flex; flex-wrap: wrap; gap: 16px; width: 100%; max-width: var(--pf-width); margin: 0 auto; padding: 16px 28px 28px; color: var(--faint); border-top: 1px solid var(--line); font-size: 11px; }
 
 /* Page header */
 .pf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 28px 0 8px; flex-wrap: wrap; }
@@ -135,10 +152,19 @@ html[data-pf-theme], html[data-pf-theme] body { background: var(--bg); color: va
 .pf-app .t-treemap { border-radius: var(--radius-s); overflow: hidden; }
 .pf-app .t-treemap__tile strong { font-family: var(--sans); }
 
+@media (max-width: 900px) {
+  [data-pf-theme] { --sticky: var(--pf-bar); }
+  .pf-app { display: block; }
+  .pf-mobilebar { display: flex; }
+  .pf-side { position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-overlay); width: min(var(--pf-side), 85vw); height: auto; transform: translateX(-100%); visibility: hidden; transition: transform .18s ease-out, visibility 0s linear .18s; }
+  .pf-app--drawer .pf-side { transform: none; visibility: visible; box-shadow: 0 16px 40px rgba(0, 0, 0, .35); transition: transform .18s ease-out; }
+  .pf-app .pf-scrim, .pf-app .pf-scrim:hover:not(:disabled) { display: block; position: fixed; inset: 0; z-index: calc(var(--z-overlay) - 1); padding: 0; border: 0; background: rgba(5, 8, 15, .55); box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-side { transition: none !important; }
+}
 @media (max-width: 760px) {
-  .pf-bar { flex-wrap: wrap; row-gap: 0; gap: 12px; height: auto; padding: 10px 16px 0; }
-  .pf-nav { order: 3; flex-basis: 100%; height: 44px; margin: 0 -12px; }
-  .pf-brand small, .pf-chip-button .pf-hide-s { display: none; }
-  .pf-body { padding: 0 16px 40px; }
+  .pf-body, .pf-foot { padding-left: 16px; padding-right: 16px; }
+  .pf-body { padding-bottom: 40px; }
   .pf-app .pf-head h1 { font-size: 24px; }
 }

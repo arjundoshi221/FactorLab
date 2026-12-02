@@ -8,7 +8,7 @@ import type {
 import "./Indexes.css";
 
 const PERIOD_LABELS: Record<Period, string> = { "1d": "1D", "1w": "1W", "1m": "1M", "3m": "3M", ytd: "YTD", "1y": "1Y" };
-const RANGES = { "1Y": 365, "3Y": 365 * 3, "5Y": 365 * 5, Max: 365 * 11 } as const;
+const RANGES = { YTD: null, "1Y": 365, "3Y": 365 * 3, "5Y": 365 * 5, Max: 365 * 11 } as const;
 type Range = keyof typeof RANGES;
 // Categorical slots 1-4 from the theme tokens (validated against the terminal panel); ETFs are dashed.
 const LINES = [
@@ -62,7 +62,9 @@ export function Indexes({ embedded = false }: { embedded?: boolean }) {
     if (!sector) return;
     const controller = new AbortController();
     const end = performance?.as_of ?? new Date().toISOString().slice(0, 10);
-    const start = new Date(Date.parse(end) - RANGES[range] * 86400000).toISOString().slice(0, 10);
+    const days = RANGES[range];
+    // YTD starts at 1 January of the as-of year.
+    const start = days === null ? `${end.slice(0, 4)}-01-01` : new Date(Date.parse(end) - days * 86400000).toISOString().slice(0, 10);
     const codes = [`us_gics_${sector.sector_id}_ew`, `us_gics_${sector.sector_id}_cw`, sector.cw_etf, sector.ew_etf];
     const params = new URLSearchParams({ date_from: start, date_to: end });
     codes.forEach(code => params.append("codes", code));

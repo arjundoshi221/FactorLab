@@ -74,7 +74,7 @@ describe("Cockpit", () => {
     expect(screen.getByText("No broker accounts registered")).toBeInTheDocument();
     expect(await screen.findByRole("img", { name: "India 1-min: 97.5%, target 95%" })).toBeInTheDocument();
     expect(screen.getByText("3/4")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("active");
+    expect(screen.getByRole("link", { name: "Cockpit" })).toHaveClass("active");
   });
 
   it("keeps the other panels working when one feed is down", async () => {

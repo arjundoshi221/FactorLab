@@ -3,6 +3,7 @@ import importlib.util
 import os
 import stat
 from datetime import UTC, datetime, timedelta
+from xml.etree import ElementTree
 
 import pytest
 
@@ -256,3 +257,109 @@ def test_expired_pooled_schwab_token_is_removed_locally(tmp_path, monkeypatch):
     (us / "SCHWAB_ACCESS_TOKEN_ACCT2.expires_at").write_text("2026-01-01T00:00:00+00:00")
     agent._expire_local_token()
     assert not list(us.glob("SCHWAB_ACCESS_TOKEN_*"))
+
+
+MCP_GRANTED_DATABASES = (
+    "ref",
+    "market",
+    "fundamentals",
+    "alt",
+    "derived",
+    "broker",
+    "book",
+    "risk",
+    "meta",
+    "research",
+)
+
+
+def _mcp_payload(mcp_password):
+    return {
+        "version": 1,
+        "generated_at": datetime.now(UTC).isoformat(),
+        "secrets": {
+            "CLICKHOUSE_PASSWORD": "database-password",
+            "CLICKHOUSE_PASSWORD_SHA256": hashlib.sha256(b"database-password").hexdigest(),
+            "CLICKHOUSE_MCP_PASSWORD": mcp_password,
+            "FACTORLAB_API_KEY": "factorlab-api-key",
+        },
+        "upstox": {"status": "missing"},
+        "schwab": {"status": "missing"},
+    }
+
+
+def _render_with_mcp(agent, tmp_path, monkeypatch, mcp_password):
+    clickhouse, *_ = _configure_paths(agent, tmp_path, monkeypatch)
+    mcp = tmp_path / "mcp"
+    mcp.mkdir()
+    monkeypatch.setattr(agent, "MCP_DIR", mcp)
+    agent._render_bundle(_mcp_payload(mcp_password))
+    root = ElementTree.fromstring((clickhouse / "runtime-users.xml").read_text())
+    return root, mcp
+
+
+def test_mcp_reader_user_profile_constraints_quota_and_grants(tmp_path, monkeypatch):
+    agent = _load_agent_module()
+    root, mcp = _render_with_mcp(agent, tmp_path, monkeypatch, "mcp-password")
+
+    user = root.find("users/mcp_reader")
+    assert user is not None
+    assert user.findtext("password_sha256_hex") == hashlib.sha256(b"mcp-password").hexdigest()
+    assert user.findtext("profile") == "mcp_reader"
+    assert user.findtext("quota") == "mcp_reader"
+    assert user.find("access_management") is None
+    grants = [query.text for query in user.findall("grants/query")]
+    assert grants == [f"GRANT SELECT ON {database}.*" for database in MCP_GRANTED_DATABASES]
+
+    profile = root.find("profiles/mcp_reader")
+    assert profile is not None
+    assert {child.tag: child.text for child in profile if child.tag != "constraints"} == {
+        "readonly": "2",
+        "max_execution_time": "30",
+        "max_memory_usage": "500000000",
+        "max_threads": "4",
+        "max_rows_to_read": "500000000",
+        "max_bytes_to_read": "4000000000",
+        "read_overflow_mode": "throw",
+        "max_result_rows": "10000",
+        "result_overflow_mode": "break",
+        "max_concurrent_queries_for_user": "2",
+    }
+    constraints = profile.find("constraints")
+    assert constraints is not None
+    assert constraints.find("readonly/const") is not None
+    assert {
+        child.tag: child.findtext("max") for child in constraints if child.tag != "readonly"
+    } == {
+        "max_memory_usage": "1000000000",
+        "max_execution_time": "30",
+        "max_rows_to_read": "500000000",
+        "max_bytes_to_read": "4000000000",
+        "max_threads": "4",
+    }
+    # The api repositories reused by the MCP server set their own result limits per query.
+    for unconstrained in ("max_result_rows", "max_result_bytes", "result_overflow_mode"):
+        assert constraints.find(unconstrained) is None
+
+    interval = root.find("quotas/mcp_reader/interval")
+    assert interval is not None
+    assert interval.findtext("duration") == "3600"
+    assert interval.findtext("queries") == "2000"
+    assert interval.findtext("read_rows") == "20000000000"
+
+    assert (mcp / "CLICKHOUSE_PASSWORD").read_text() == "mcp-password"
+    # The existing users are unchanged.
+    assert root.find("users/factorlab") is not None
+    assert root.find("users/monitor") is not None
+
+
+@pytest.mark.parametrize("mcp_password", [None, "", "   "])
+def test_mcp_reader_is_omitted_without_its_secret(tmp_path, monkeypatch, mcp_password):
+    agent = _load_agent_module()
+    root, mcp = _render_with_mcp(agent, tmp_path, monkeypatch, mcp_password)
+
+    assert root.find("users/mcp_reader") is None
+    assert root.find("profiles/mcp_reader") is None
+    assert root.find("quotas") is None
+    assert root.find("users/factorlab") is not None
+    assert not (mcp / "CLICKHOUSE_PASSWORD").exists()

@@ -32,6 +32,7 @@ services:
       - ibkr_paper_runtime:/run/secrets/ibkr-paper
       - ibkr_live_runtime:/run/secrets/ibkr-live
       - ibkr_client_runtime:/run/secrets/ibkr-client
+      - mcp_runtime:/run/secrets/mcp
       - /var/log/factorlab/secrets-agent:/var/log/factorlab/secrets-agent
     read_only: true
     tmpfs:

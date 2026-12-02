@@ -43,7 +43,9 @@ it("renders the risk board in the portfolio shell with limits, concentration and
   expect(within(single).getByText("70.0%")).toBeInTheDocument();
   expect(within(single).getByText("Hard limit breached")).toBeInTheDocument();
   expect(within(screen.getByRole("region", { name: "Risk status" })).getByText("Red")).toBeInTheDocument();
-  expect(within(screen.getByRole("table", { name: "Positions and concentration" })).getByText("Cash equivalent")).toBeInTheDocument();
+  const grid = await screen.findByRole("treegrid", { name: "Exposure" });
+  fireEvent.click(screen.getByRole("button", { name: "Expand all" }));
+  expect(within(grid).getAllByText("Cash equivalent")).not.toHaveLength(0);
   expect(screen.getByText("Additional investment permitted")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Risk" })).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/portfolio?user_id=u1");
@@ -72,8 +74,9 @@ it("shows net and beta-adjusted leverage with betas measured against SPY", async
   await waitFor(() => expect(within(leverage).getByText("Beta-adjusted leverage").nextSibling).toHaveTextContent("0.85×"));
   expect(within(leverage).getByText(/measured for LLY 0.50/)).toBeInTheDocument();
   expect(within(leverage).getByText(/No usable price history for CSPX; assumed 1.0/)).toBeInTheDocument();
-  const concentration = within(screen.getByRole("table", { name: "Positions and concentration" }));
-  expect(within(concentration.getByRole("row", { name: /CSPX/ })).getByText("assumed")).toBeInTheDocument();
+  const grid = within(screen.getByRole("treegrid", { name: "Exposure" }));
+  fireEvent.click(screen.getByRole("button", { name: "Expand all" }));
+  expect(within(grid.getByRole("row", { name: /CSPX/ })).getByText("β assumed")).toBeInTheDocument();
 });
 
 it("saves edited limits per account and rejects a target looser than the hard limit", async () => {
@@ -119,9 +122,10 @@ it("splits unrealized and realized PnL and shows the exact calculation behind a 
   const snapshotCard = await screen.findByRole("region", { name: "Account snapshot" });
   expect(within(snapshotCard).getByText(/Unrealized PnL/).closest("div")).toHaveTextContent("+SGD 1,100");
   expect(within(snapshotCard).getByText(/Realized PnL · YTD/).closest("div")).toHaveTextContent("−SGD 250");
-  const lly = within(screen.getByRole("table", { name: "Positions and concentration" })).getByRole("row", { name: /LLY/ });
-  expect(within(lly).getByText("+1,500")).toHaveClass("is-positive");
-  expect(within(lly).getByText("−250")).toHaveClass("is-negative");
+  fireEvent.click(await screen.findByRole("button", { name: "Expand all" }));
+  const lly = within(screen.getByRole("treegrid", { name: "Exposure" })).getByRole("row", { name: /LLY/ });
+  expect(within(lly).getByText("1,500.00")).toHaveClass("pv-num--up");
+  expect(within(lly).getByText("−250.00")).toHaveClass("pv-num--down");
 
   const leverage = screen.getByRole("region", { name: "Leverage" });
   const info = within(leverage).getByRole("button", { name: "How gross leverage is calculated" });
@@ -157,24 +161,26 @@ it("groups exposure by theme and sector, splitting a position across its tags", 
     return { ok: true, json: async () => api(url) };
   }));
   render(<PortfolioApp path="/portfolio/risk" />);
-  const table = await screen.findByRole("treegrid", { name: "Exposure by theme and sector" });
+  const table = await screen.findByRole("treegrid", { name: "Exposure" });
+  await waitFor(() => expect(within(table).getByRole("columnheader", { name: "Theme › Sector" })).toBeInTheDocument());
   expect(requests.some(request => request.includes("/pnl/themes") && request.includes("account_id=U1"))).toBe(true);
   // Half of LLY (70k) is tagged GLP-1; the other half, BOXX and CSPX are Untagged. Untagged sorts last.
   const top = () => within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "1");
-  expect(top().map(row => row.querySelector("strong")!.textContent)).toEqual(["GLP-1", "Untagged"]);
+  expect(top().map(row => row.querySelector(".pv-name__label")!.textContent)).toEqual(["GLP-1", "Untagged"]);
   expect(top()[0]).toHaveTextContent("35,000");
   expect(top()[0]).toHaveTextContent("35.0%");
   expect(top()[1]).toHaveTextContent("165,000");
   // Theme › Sector opens on the first level.
-  expect(within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "2").map(row => row.querySelector("strong")!.textContent)).toEqual(["Health Care", "Health Care", "Unclassified"]);
+  expect(within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "2").map(row => row.querySelector(".pv-name__label")!.textContent)).toEqual(["Health Care", "Health Care", "Unclassified"]);
   fireEvent.click(within(table).getByRole("button", { name: "Expand GLP-1 › Health Care" }));
-  expect(within(table).getByText("50% of the position")).toBeInTheDocument();
+  expect(within(table).getByText(/50% of the position/)).toBeInTheDocument();
   // Limits are breached here, so their fold opens; the stress fold opens on a red verdict too.
   expect(screen.getByText("Limits & operating envelope").closest("details")).toHaveAttribute("open");
 });
 
-it("pivots positions and composition by sector with subtotals per sector", async () => {
+it("opens an older by=sector link as a sector pivot, with the composition following it", async () => {
   const health = { id: "35", label: "Health Care" };
+  window.history.replaceState(null, "", "/portfolio/risk?user_id=u1&by=sector");
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     const path = new URL(url, "http://hub.test");
     if (path.pathname.endsWith("/dimensions")) return { ok: true, json: async () => ({ items: [{ id: "sector", label: "Sector", buckets: [health, { id: null, label: "Unclassified" }] }] }) };
@@ -185,17 +191,19 @@ it("pivots positions and composition by sector with subtotals per sector", async
     return { ok: true, json: async () => api(url) };
   }));
   render(<PortfolioApp path="/portfolio/risk" />);
-  await screen.findByRole("table", { name: "Positions and concentration" });
-  fireEvent.change(within(screen.getByRole("region", { name: "Positions & concentration" })).getByLabelText("Pivot by"), { target: { value: "sector" } });
-  expect(window.location.search).toContain("by=sector");
-  const table = await screen.findByRole("table", { name: "Positions and concentration by sector" });
-  const health_ = within(table).getByRole("rowgroup", { name: "Health Care" });
-  expect(within(health_).getAllByRole("row")[0]).toHaveTextContent("70,000");
-  expect(within(health_).getAllByRole("row")[0]).toHaveTextContent("70.0%");
-  const other = within(table).getByRole("rowgroup", { name: "Unclassified" });
-  expect(within(other).getAllByRole("row")[0]).toHaveTextContent("130,000");
-  expect(within(other).getByText("BOXX")).toBeInTheDocument();
+  const table = await screen.findByRole("treegrid", { name: "Exposure" });
+  await waitFor(() => expect(within(table).getByRole("columnheader", { name: "Sector" })).toBeInTheDocument());
+  const top = () => within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "1");
+  expect(top()[0]).toHaveTextContent("Health Care");
+  expect(top()[0]).toHaveTextContent("70,000");
+  expect(top()[0]).toHaveTextContent("70.0%");
+  expect(top()[1]).toHaveTextContent("130,000");
+  fireEvent.click(within(table).getByRole("button", { name: "Expand Unclassified" }));
+  expect(within(table).getByText("BOXX")).toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Composition by sector" })).toHaveTextContent("Health Care");
-  // The exposure tree keeps its own grouping.
-  expect(window.location.search).not.toContain("group=");
+  // The first change rewrites the older link into the shared layout keys.
+  fireEvent.click(screen.getByRole("button", { name: "Add row level" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Theme/ }));
+  expect(window.location.search).toContain("group=sector%2Ctheme");
+  expect(window.location.search).not.toContain("by=");
 });

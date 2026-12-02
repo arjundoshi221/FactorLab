@@ -16,6 +16,9 @@ ingest-political:
   max_silence_s: 93600.0
 ingest-us:
   interval_s: 30.0
+mcp:
+  interval_s: 30.0
+  profile: mcp
 monitor:
   interval_s: 5.0
 universe-us:

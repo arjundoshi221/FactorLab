@@ -18,10 +18,13 @@ dependencies = [
     "pydantic-settings>=2.1",
     "exchange-calendars>=4.5",
     "tzdata>=2024.1",   # zoneinfo keys on hosts without a system tz database
+    "mcp>=2.3,<3",
+    "pyjwt[crypto]>=2.10",
 ]
 
 [project.scripts]
 factorlab-api = "factorlab.components.api.__main__:main"
+factorlab-mcp = "factorlab.components.api.mcp_server.cli:main"
 
 [tool.uv.sources]
 factorlab-core = { workspace = true }

@@ -90,12 +90,14 @@
   --row: 26px;
   --control: 28px;
   --bar: 36px;
-  --subbar: 30px;
+  --side: 208px;
   --tape: 26px;
   --status: 22px;
-  --chrome: calc(var(--bar) + var(--subbar) + var(--tape));
-  /* Height of the sticky chrome (bar + sub-tabs): sticky page toolbars sit below it. */
-  --sticky: calc(var(--bar) + var(--subbar));
+  /* Navigation lives in the left sidebar, so nothing sticks to the top on wide screens;
+     under 900px the slim mobile bar (--bar) does, and terminal.css redefines both. */
+  --chrome: var(--tape);
+  /* Height of the sticky top chrome: sticky page toolbars sit below it. */
+  --sticky: 0px;
   --shadow: 0 16px 40px rgba(0, 0, 0, .55);
   --z-sticky: 10;
   --z-menu: 30;

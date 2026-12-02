@@ -122,19 +122,31 @@ describe("FactorLab Hub", () => {
     expect(pageCalls()).toEqual([]);
   });
 
-  it("groups navigation into Data, Portfolio and Ops", () => {
+  it("groups navigation into Data, Portfolio and Ops in the sidebar", () => {
     window.history.replaceState({}, "", "/docker-images");
     render(<App />);
     const primary = within(screen.getByRole("navigation", { name: "Primary navigation" }));
-    expect(primary.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Data", "Portfolio", "Ops"]);
-    expect(primary.getByRole("link", { name: "Ops" })).toHaveClass("active");
-    expect(primary.getByRole("link", { name: "Data" })).toHaveAttribute("href", "/market-data");
-    expect(primary.getByRole("link", { name: "Portfolio" })).toHaveAttribute("href", "/portfolio");
-    const section = within(screen.getByRole("navigation", { name: "Section navigation" }));
-    expect(section.getByRole("link", { name: "Pipelines" })).toHaveAttribute("href", "/data/pipelines");
-    expect(section.getByRole("link", { name: "Monitoring" })).toHaveAttribute("href", "/monitoring");
-    expect(section.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/ops");
+    expect(primary.getAllByRole("heading").map((heading) => heading.textContent)).toEqual(["Data", "Portfolio", "Ops"]);
+    expect(primary.getByRole("link", { name: "Cockpit" })).toHaveAttribute("href", "/");
+    const ops = within(primary.getByRole("region", { name: "Ops" }));
+    expect(ops.getByRole("link", { name: "Images" })).toHaveAttribute("aria-current", "page");
+    expect(ops.getByRole("link", { name: "Pipelines" })).toHaveAttribute("href", "/data/pipelines");
+    expect(ops.getByRole("link", { name: "Monitoring" })).toHaveAttribute("href", "/monitoring");
+    expect(ops.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/ops");
+    expect(within(primary.getByRole("region", { name: "Data" })).getByRole("link", { name: "Markets" })).toHaveAttribute("href", "/market-data");
+    expect(within(primary.getByRole("region", { name: "Portfolio" })).getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/portfolio");
     expect(screen.getByRole("link", { name: "FactorLab home" })).toHaveAttribute("href", "/");
+  });
+
+  it("opens the sidebar as a drawer from the mobile bar", () => {
+    window.history.replaceState({}, "", "/monitoring");
+    render(<App />);
+    const toggle = screen.getByRole("button", { name: "Open navigation" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Close navigation" }));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   it("opens the portfolio as its own app without the terminal chrome", async () => {
@@ -153,10 +165,9 @@ describe("FactorLab Hub", () => {
   it("lists the catalog and schema under Data", () => {
     window.history.replaceState({}, "", "/schema");
     render(<App />);
-    const section = within(screen.getByRole("navigation", { name: "Section navigation" }));
-    expect(section.getByRole("link", { name: "Catalog" })).toHaveAttribute("href", "/data");
-    expect(section.getByRole("link", { name: "Schema" })).toHaveClass("active");
-    expect(within(screen.getByRole("navigation", { name: "Primary navigation" })).getByRole("link", { name: "Data" })).toHaveClass("active");
+    const data = within(screen.getByRole("region", { name: "Data" }));
+    expect(data.getByRole("link", { name: "Catalog" })).toHaveAttribute("href", "/data");
+    expect(data.getByRole("link", { name: "Schema" })).toHaveClass("active");
   });
 
   it("redirects the old indexes page into Market Data", () => {

@@ -15,7 +15,8 @@ readiness checks) use it directly; the v2 writers in `factorlab-storage` extend 
 - Owns: `ClickHouseSettings` ([settings.py](src/factorlab/clickhouse/settings.py)),
   `ClickHouse` and `open_ssh_tunnel` ([connection.py](src/factorlab/clickhouse/connection.py)),
   `rows()` ([results.py](src/factorlab/clickhouse/results.py)), `version()` and
-  `decoded_text()` ([values.py](src/factorlab/clickhouse/values.py)).
+  `decoded_text()` ([values.py](src/factorlab/clickhouse/values.py)), and the read-only
+  SQL guard `validate_select()` ([readonly.py](src/factorlab/clickhouse/readonly.py)).
 - Does not own: DDL and migrations (`factorlab-schema`; note `migrate.py` builds its
   own client), ingestion-run lifecycle and table writers (`factorlab-storage`),
   query endpoints (`api` component).
@@ -31,6 +32,11 @@ None (library). Public API re-exported from `factorlab.clickhouse`:
 - `rows(result)`: query result to dicts, naive datetimes marked UTC.
 - `version(timestamp)`: monotonic nanosecond `ReplacingMergeTree` version.
 - `decoded_text(value)`: FixedString bytes to `str`, NULs stripped.
+- `validate_select(sql)`: accepts one SELECT/WITH query (no `SETTINGS`, `FORMAT`,
+  `INTO`, `EXPLAIN` or write keywords outside literals/comments) and strips one trailing
+  semicolon; raises `UnsafeQueryError` with a message safe to show. Used by
+  `scripts/read_clickhouse.py` and the api's MCP server. It is a guard, not the barrier:
+  callers must also run with server-side `readonly`.
 
 ## Configuration and secrets
 

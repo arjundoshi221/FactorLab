@@ -64,6 +64,7 @@ PROFILE_FLAGS = {
     "FACTORLAB_IBKR_ENABLED": "ibkr",
     "FACTORLAB_IBKR_VPS_GATEWAYS": "ibkr-gateway",
     "FACTORLAB_WEB_ENABLED": "web",
+    "FACTORLAB_MCP_ENABLED": "mcp",
 }
 
 

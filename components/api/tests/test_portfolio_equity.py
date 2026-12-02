@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from factorlab.components.api.app import app
-from factorlab.components.api.portfolio import PortfolioRepository, repository
+from factorlab.components.api.portfolio import PortfolioRepository, repository, year_start_new_york
 
 USER = "d677331a-a04f-454a-8a1e-02425be2c101"
 
@@ -109,3 +109,22 @@ def test_account_decodes_fixed_string_base_currency():
     # YTD PnL group unconvertible on the Overview (no FX rate quotes "SGD" in base "b'SGD'").
     account = PortfolioRepository(Client(base_currency=b"SGD")).account("ibkr", "U1", USER)
     assert account["base_currency"] == "SGD"
+
+
+def test_equity_ytd_starts_at_new_york_new_year(make_api):
+    client, db = make_api()
+    response = client.get(f"/hub/api/v1/portfolio/accounts/ibkr/U1/equity?user_id={USER}&range=ytd")
+    assert response.status_code == 200
+    assert response.json()["range"] == "ytd" and response.json()["resolution"] == "day"
+    _sql, params = next(call for call in db.calls if "argMax(value_num" in call[0])
+    assert params["since"] == year_start_new_york()
+
+
+def test_year_start_new_york_is_midnight_eastern_in_utc():
+    # 00:30 UTC on 1 January is still 31 December in New York.
+    assert year_start_new_york(datetime(2027, 1, 1, 0, 30, tzinfo=UTC)) == datetime(
+        2026, 1, 1, 5, tzinfo=UTC
+    )
+    assert year_start_new_york(datetime(2026, 12, 2, tzinfo=UTC)) == datetime(
+        2026, 1, 1, 5, tzinfo=UTC
+    )

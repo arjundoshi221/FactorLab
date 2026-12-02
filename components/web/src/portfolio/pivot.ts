@@ -3,7 +3,6 @@
  * Nothing here knows what a sector is: a new dimension needs only a backend resolver.
  */
 import { useRemote } from "../shared/api";
-import { useUrlParams } from "../shared/urlState";
 import type { AttrValue, Dimension, ItemsPage } from "./types";
 
 export const UNCLASSIFIED: AttrValue = { id: null, label: "Unclassified" };
@@ -77,19 +76,6 @@ export function useDimensions(): Dimension[] {
   return useRemote<ItemsPage<Dimension>>("/hub/api/v1/portfolio/dimensions").data?.items ?? [];
 }
 
-export type PivotRows = "group" | "attr";
-
-/** URL-backed pivot state: `pivot=<dimension>` and, on grouped pages, `rows=attr`. */
-export function usePivotParams(): { pivot: string; rows: PivotRows; setPivot: (dim: string) => void; setRows: (rows: PivotRows) => void } {
-  const [params, update] = useUrlParams();
-  return {
-    pivot: params.get("pivot") ?? "",
-    rows: params.get("rows") === "attr" ? "attr" : "group",
-    setPivot: dim => update(next => { if (dim) next.set("pivot", dim); else { next.delete("pivot"); next.delete("rows"); } }),
-    setRows: rows => update(next => { if (rows === "attr") next.set("rows", "attr"); else next.delete("rows"); }),
-  };
-}
-
 /** One grouping level: how a row maps to a bucket, and the buckets' display order. */
 export interface Level<T> { id: string; label: string; valueOf: (row: T) => AttrValue; order?: AttrValue[] }
 
@@ -115,27 +101,3 @@ export function treeKeys<T, A>(nodes: TreeNode<T, A>[]): string[] {
   return nodes.flatMap(node => [node.key, ...treeKeys(node.children)]);
 }
 
-/** Parse `group=` (comma-separated level ids), honouring the older `pivot=` / `rows=attr` links. */
-export function parseGroupBy(params: URLSearchParams, defaults: string[]): string[] {
-  const group = params.get("group");
-  if (group !== null) {
-    const ids = [...new Set(group.split(",").map(item => item.trim()).filter(Boolean))];
-    if (ids.length) return ids;
-  }
-  const pivot = params.get("pivot"), first = defaults[0];
-  if (!pivot || pivot === first) return defaults;
-  return params.get("rows") === "attr" ? [pivot, first] : [first, pivot];
-}
-
-/**
- * URL-backed grouping order for tag pages and the risk exposure tree: `group=theme,sector`.
- * Writing it drops the older `pivot` / `rows` parameters.
- */
-export function useGroupBy(defaults: string[]): [string[], (levels: string[]) => void] {
-  const [params, update] = useUrlParams();
-  const levels = parseGroupBy(params, defaults);
-  return [levels, next => update(url => {
-    url.delete("pivot"); url.delete("rows");
-    if (next.join(",") === defaults.join(",")) url.delete("group"); else url.set("group", next.join(","));
-  })];
-}

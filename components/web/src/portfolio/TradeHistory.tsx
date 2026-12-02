@@ -1,6 +1,6 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 
-import type { BrokerAccount, CatalogEntry, CatalogKind, Dimension, ItemsPage, Profile, TradeBucket, TradeRow, TradeStatus, TradesPage, TradeSummary } from "./types";
+import type { BrokerAccount, CatalogEntry, CatalogKind, Dimension, ItemsPage, Profile, TradeRow, TradeStatus, TradesPage, TradeSummary } from "./types";
 import { Segmented } from "../components/ui";
 import { errorMessage, useRemote } from "../shared/api";
 import { formatTime } from "../shared/format";
@@ -9,14 +9,14 @@ import { tickerHref, useUrlParams } from "../shared/urlState";
 import { issueLabels, kinds, singular } from "./PortfolioBook";
 import { Amount, EmptyState, PortfolioHeader, PortfolioIcon, ProfileSelect, usePortfolioRefresh } from "./PortfolioUI";
 import { TradeLedger } from "./TradeLedger";
-import { BucketLabel, BucketTable, TradePivotControl, useTradePivot } from "./tradePivot";
+import { BucketLabel, TRADE_DEFAULTS, TradePivotGrid, tradeRowFields, tagNames, useCubePivot } from "./tradePivot";
 import "./Portfolio.css";
 import "./TradeLedger.css";
 import "./TradeHistory.css";
 
 const API = "/hub/api/v1/portfolio";
 const PAGE = 50;
-const filterKeys = ["account", "symbol", "theme_id", "strategy_id", "trade_name_id", "start", "end", "bucket"] as const;
+const filterKeys = ["account", "symbol", "theme_id", "strategy_id", "trade_name_id", "start", "end", "filter"] as const;
 const roleLabel = { open: "Open", add: "Add", reduce: "Reduce", close: "Close" };
 type View = "orders" | "positions";
 
@@ -125,29 +125,6 @@ export function Summary({ rows }: { rows: TradeSummary[] }) {
   })}</dl>;
 }
 
-/** Per-currency figures, one line each; never added across currencies. */
-function PerCurrency({ items }: { items: { key: string; currency: string; value: string | null; note?: string }[] }) {
-  if (!items.length) return <span className="portfolio-footnote">—</span>;
-  return <>{items.map(item => <div key={item.key}><Amount value={item.value} signed /> <small>{item.currency}{item.note}</small></div>)}</>;
-}
-
-const where = (row: { currency: string; account_mode: string; simulated: boolean }) => ({
-  key: JSON.stringify([row.currency, row.account_mode, row.simulated]), currency: row.currency,
-  note: `${row.account_mode && row.account_mode !== "live" ? ` · ${row.account_mode}` : ""}${row.simulated ? " · sim" : ""}`,
-});
-
-function tradeBucketCells(bucket: TradeBucket) {
-  const valued = bucket.summary.reduce((total, row) => total + row.valued, 0);
-  const wins = bucket.summary.reduce((total, row) => total + row.wins, 0);
-  return <>
-    <td className="portfolio-numeric">{bucket.counts.open}</td>
-    <td className="portfolio-numeric">{bucket.counts.closed}</td>
-    <td className="portfolio-numeric"><PerCurrency items={bucket.open.map(row => ({ ...where(row), value: row.unrealized }))} /></td>
-    <td className="portfolio-numeric"><PerCurrency items={bucket.summary.map(row => ({ ...where(row), value: row.net ?? row.realized, note: `${where(row).note}${row.net === null ? " · fees unknown" : ""}` }))} /></td>
-    <td className="portfolio-numeric">{valued ? `${Math.round((wins / valued) * 100)}%` : "—"}</td>
-  </>;
-}
-
 /** The Trades page's open/closed view: every trade across the profile's accounts. */
 export function OpenClosedTrades({ views }: { views?: ReactNode }) {
   const [params, update] = useUrlParams();
@@ -166,14 +143,18 @@ export function OpenClosedTrades({ views }: { views?: ReactNode }) {
   for (const key of ["symbol", "theme_id", "strategy_id", "trade_name_id"] as const) if (params.get(key)) query.set(key, params.get(key)!);
   if (params.get("start")) query.set("start", `${params.get("start")}T00:00:00Z`);
   if (params.get("end")) query.set("end", `${params.get("end")}T23:59:59Z`);
-  const pivot = useTradePivot();
-  for (const [key, value] of Object.entries(pivot.query)) query.set(key, value);
   const suffix = `?user_id=${encodeURIComponent(userId)}`;
-  const trades = useRemote<TradesPage>(userId ? `${API}/trades?${query}` : null, 60_000);
   const themes = useRemote<ItemsPage<CatalogEntry>>(userId ? `${API}/catalogs/themes${suffix}` : null, 60_000);
   const strategies = useRemote<ItemsPage<CatalogEntry>>(userId ? `${API}/catalogs/strategies${suffix}` : null, 60_000);
   const names = useRemote<ItemsPage<CatalogEntry>>(userId ? `${API}/catalogs/trade-names${suffix}` : null, 60_000);
   const catalogs: Record<CatalogKind, CatalogEntry[]> = { themes: themes.data?.items ?? [], strategies: strategies.data?.items ?? [], "trade-names": names.data?.items ?? [] };
+  // The pivot's own filters narrow the list on the server; its cells cover every matching trade.
+  const [failed, setFailed] = useState<string[]>([]);
+  const view = useCubePivot(tradeRowFields, TRADE_DEFAULTS, tagNames(catalogs, Boolean(themes.data && strategies.data && names.data)), failed);
+  for (const [key, value] of Object.entries(view.query)) query.set(key, value);
+  const trades = useRemote<TradesPage>(userId ? `${API}/trades?${query}` : null, 60_000);
+  const unavailable = trades.data?.unavailable_dimensions ?? [];
+  useEffect(() => { setFailed(previous => previous.join(",") === unavailable.join(",") ? previous : unavailable); }, [unavailable.join(",")]);
   const set = (values: Record<string, string>) => update(p => {
     for (const [k, v] of Object.entries(values)) { if (v) p.set(k, v); else p.delete(k); }
     if (!("offset" in values)) p.delete("offset");
@@ -203,17 +184,14 @@ export function OpenClosedTrades({ views }: { views?: ReactNode }) {
           <select value={params.get(field) ?? ""} onChange={e => set({ [field]: e.target.value })}><option value="">Any {singular[kind]}</option>{catalogs[kind].map(entry => <option key={entry.id} value={entry.id}>{entry.name}{entry.active ? "" : " (archived)"}</option>)}</select></label>; })}
         <label className="portfolio-selector"><span>Active from</span><input type="date" value={params.get("start") ?? ""} onChange={e => set({ start: e.target.value })} /></label>
         <label className="portfolio-selector"><span>Through</span><input type="date" value={params.get("end") ?? ""} onChange={e => set({ end: e.target.value })} /></label>
-        <TradePivotControl pivot={pivot} />
         {filtering && <button type="button" className="portfolio-button portfolio-button--ghost" onClick={() => set(Object.fromEntries(filterKeys.map(k => [k, ""])))}>Clear filters</button>}
       </div>
-      {trades.data && pivot.dimension && <BucketTable pivot={pivot} caption="Trades" buckets={trades.data.pivots?.[pivot.dimension.id]}
-        failed={Boolean(trades.data.unavailable_dimensions?.includes(pivot.dimension.id))}
-        headers={["Open", "Closed", "Unrealized (open)", "Closed result", "Win rate"]} cells={tradeBucketCells} />}
+      {trades.data && <TradePivotGrid view={view} cells={trades.data.cells ?? []} failed={failed} />}
       {Boolean(trades.error) && <p className="portfolio-notice portfolio-notice--error" role="alert">{errorMessage(trades.error, "Trades could not be loaded.")}</p>}
       {trades.loading && !trades.data && <p className="portfolio-empty-inline" role="status">Loading trades…</p>}
       {trades.data && <>
-        <p className="portfolio-list-meta">{trades.data.total.toLocaleString()} {status || ""} trades{pivot.dimension && pivot.bucket !== undefined ? ` in ${trades.data.pivots?.[pivot.dimension.id]?.find(bucket => bucket.id === pivot.bucket)?.label ?? "the chosen " + pivot.dimension.label.toLowerCase()}` : ""}{filtering ? " match these filters" : ""} · latest activity first</p>
-        {rows.length > 0 && <TradeTable rows={rows} label="Open and closed trades" dimension={pivot.dimension} />}
+        <p className="portfolio-list-meta">{trades.data.total.toLocaleString()} {status || ""} trades{filtering ? " match these filters" : ""} · latest activity first</p>
+        {rows.length > 0 && <TradeTable rows={rows} label="Open and closed trades" dimension={view.dimension} />}
         {!rows.length && <EmptyState title={filtering || status ? "No trades match these filters" : "No trades yet"}>{filtering || status ? "Try another status, account, ticker, tag or date range." : "Trades appear here once orders fill."}</EmptyState>}
         {trades.data.total > PAGE && <div className="portfolio-pagination">
           <button className="portfolio-button portfolio-button--secondary" disabled={offset === 0} onClick={() => set({ offset: String(Math.max(0, offset - PAGE)) })}>Previous</button>
@@ -245,7 +223,7 @@ export function AccountTrades({ account, revision = 0, dimension }: { account: B
   // A response without status counts is not a trades page: show it as unavailable, never guess.
   const data = trades.data?.counts && Array.isArray(trades.data.items) ? trades.data : null;
   const counts = data?.counts;
-  const all = userId ? `/portfolio/trades?${new URLSearchParams({ user_id: userId, view: "positions", status, account: JSON.stringify([account.broker_code, account.account_id]), ...(dimension ? { pivot: dimension.id } : {}) })}` : "";
+  const all = userId ? `/portfolio/trades?${new URLSearchParams({ user_id: userId, view: "positions", status, account: JSON.stringify([account.broker_code, account.account_id]), ...(dimension ? { group: dimension.id } : {}) })}` : "";
   return <section className="portfolio-section trade-ledger account-trades" aria-label="Open and closed trades">
     <div className="portfolio-section-heading"><div><span className="portfolio-eyebrow">Trade history</span><h3>Open & closed trades</h3></div>
       <Segmented<TradeStatus> label="Trade status" value={status} onChange={setStatus}

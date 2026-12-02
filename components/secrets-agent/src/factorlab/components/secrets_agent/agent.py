@@ -26,6 +26,8 @@ INDIA_DIR = Path("/run/secrets/india")
 US_DIR = Path("/run/secrets/us")
 POLITICAL_DIR = Path("/run/secrets/political")
 MONITOR_DIR = Path("/run/secrets/monitor")
+# Optional like MONITOR_DIR: rendered only when `mcp_runtime` is mounted here.
+MCP_DIR = Path("/run/secrets/mcp")
 TOKEN_FILE = INDIA_DIR / "UPSTOX_ACCESS_TOKEN"
 TOKEN_EXPIRY_FILE = INDIA_DIR / "UPSTOX_ACCESS_TOKEN.expires_at"
 SCHWAB_TOKEN_FILE = US_DIR / "SCHWAB_ACCESS_TOKEN"
@@ -66,7 +68,80 @@ def _remove(path: Path) -> None:
     path.unlink(missing_ok=True)
 
 
-def _clickhouse_users_xml(password_hash: str) -> str:
+# Databases the MCP server's LLM-written SQL may read. Not `raw` (unvalidated landing
+# tables) and not `factorlab` (legacy); no writes and no access management.
+MCP_READER_DATABASES = (
+    "ref",
+    "market",
+    "fundamentals",
+    "alt",
+    "derived",
+    "broker",
+    "book",
+    "risk",
+    "meta",
+    "research",
+)
+
+# Defaults for LLM-written SQL. ClickHouse has a 4.5 GiB server cap and an OOM history.
+_MCP_READER_PROFILE = """    <mcp_reader>
+      <readonly>2</readonly>
+      <max_execution_time>30</max_execution_time>
+      <max_memory_usage>500000000</max_memory_usage>
+      <max_threads>4</max_threads>
+      <max_rows_to_read>500000000</max_rows_to_read>
+      <max_bytes_to_read>4000000000</max_bytes_to_read>
+      <read_overflow_mode>throw</read_overflow_mode>
+      <max_result_rows>10000</max_result_rows>
+      <result_overflow_mode>break</result_overflow_mode>
+      <max_concurrent_queries_for_user>2</max_concurrent_queries_for_user>
+      <constraints>
+        <readonly><const/></readonly>
+        <max_memory_usage><max>1000000000</max></max_memory_usage>
+        <max_execution_time><max>30</max></max_execution_time>
+        <max_rows_to_read><max>500000000</max></max_rows_to_read>
+        <max_bytes_to_read><max>4000000000</max></max_bytes_to_read>
+        <max_threads><max>4</max></max_threads>
+      </constraints>
+    </mcp_reader>
+"""
+# No constraint on max_result_rows, max_result_bytes or result_overflow_mode: the api
+# repositories the MCP server reuses set their own per-query values (up to 20,000 rows).
+
+_MCP_READER_QUOTA = """  <quotas>
+    <mcp_reader>
+      <interval>
+        <duration>3600</duration>
+        <queries>2000</queries>
+        <read_rows>20000000000</read_rows>
+      </interval>
+    </mcp_reader>
+  </quotas>
+"""
+
+
+def _mcp_reader_user_xml(password_hash: str) -> str:
+    grants = "".join(
+        f"        <query>GRANT SELECT ON {database}.*</query>\n"
+        for database in MCP_READER_DATABASES
+    )
+    return f"""    <mcp_reader>
+      <password_sha256_hex>{password_hash}</password_sha256_hex>
+      <networks><ip>::/0</ip></networks>
+      <profile>mcp_reader</profile>
+      <quota>mcp_reader</quota>
+      <grants>
+{grants}      </grants>
+    </mcp_reader>
+"""
+
+
+def _clickhouse_users_xml(password_hash: str, mcp_password: str | None = None) -> str:
+    """Render ``users.d/runtime-users.xml``.
+
+    The ``mcp_reader`` user, profile and quota are rendered only when ``mcp_password``
+    (secret ``CLICKHOUSE_MCP_PASSWORD``) is set; it is stored as its SHA-256.
+    """
     normalized = password_hash.strip().lower()
     if len(normalized) != 64 or any(
         character not in "0123456789abcdef" for character in normalized
@@ -74,13 +149,19 @@ def _clickhouse_users_xml(password_hash: str) -> str:
         raise ValueError(
             "CLICKHOUSE_PASSWORD_SHA256 must contain exactly 64 hexadecimal characters"
         )
+    mcp_profile = mcp_user = mcp_quota = ""
+    if mcp_password:
+        mcp_hash = hashlib.sha256(mcp_password.encode("utf-8")).hexdigest()
+        mcp_profile = _MCP_READER_PROFILE
+        mcp_user = _mcp_reader_user_xml(mcp_hash)
+        mcp_quota = _MCP_READER_QUOTA
     return f"""<clickhouse>
   <profiles>
     <default>
       <query_profiler_cpu_time_period_ns>0</query_profiler_cpu_time_period_ns>
       <query_profiler_real_time_period_ns>0</query_profiler_real_time_period_ns>
     </default>
-  </profiles>
+{mcp_profile}  </profiles>
   <users>
     <factorlab>
       <password_sha256_hex>{normalized}</password_sha256_hex>
@@ -101,8 +182,8 @@ def _clickhouse_users_xml(password_hash: str) -> str:
         <query>GRANT SELECT ON system.server_settings</query>
       </grants>
     </monitor>
-  </users>
-</clickhouse>
+{mcp_user}  </users>
+{mcp_quota}</clickhouse>
 """
 
 
@@ -125,11 +206,19 @@ def _render_bundle(payload: dict[str, Any]) -> str:
     if not hmac.compare_digest(calculated_hash, clickhouse_hash.lower()):
         raise ValueError("CLICKHOUSE_PASSWORD_SHA256 does not match CLICKHOUSE_PASSWORD")
 
+    mcp_password = _optional_secret(secrets, "CLICKHOUSE_MCP_PASSWORD")
     _atomic_write(
-        CLICKHOUSE_DIR / "runtime-users.xml", _clickhouse_users_xml(clickhouse_hash), 0o444
+        CLICKHOUSE_DIR / "runtime-users.xml",
+        _clickhouse_users_xml(clickhouse_hash, mcp_password),
+        0o444,
     )
     if MONITOR_DIR.is_dir():
         _atomic_write(MONITOR_DIR / "CLICKHOUSE_PASSWORD", clickhouse_password)
+    if MCP_DIR.is_dir():
+        if mcp_password is None:
+            _remove(MCP_DIR / "CLICKHOUSE_PASSWORD")
+        else:
+            _atomic_write(MCP_DIR / "CLICKHOUSE_PASSWORD", mcp_password)
     for directory in (INDIA_DIR, US_DIR, POLITICAL_DIR):
         _atomic_write(directory / "CLICKHOUSE_PASSWORD", clickhouse_password)
     eodhd_api_key = secrets.get("EODHD_API_KEY")

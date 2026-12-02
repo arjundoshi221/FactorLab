@@ -121,7 +121,7 @@ services:
     - backend
     security_opt:
     - no-new-privileges:true
-    logging:
+    logging: &id005
       driver: json-file
       options:
         max-size: 20m
@@ -158,6 +158,56 @@ services:
     tmpfs:
     - /tmp:size=8m,mode=0700
     mem_limit: 512m
+  mcp:
+    image: ${FACTORLAB_API_IMAGE:-${FACTORLAB_IMAGE:-factorlab:latest}}
+    entrypoint:
+    - factorlab-mcp
+    profiles:
+    - mcp
+    restart: unless-stopped
+    networks:
+    - backend
+    security_opt:
+    - no-new-privileges:true
+    logging: *id005
+    read_only: true
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: '8123'
+      CLICKHOUSE_DATABASE: default
+      CLICKHOUSE_USERNAME: mcp_reader
+      FACTORLAB_PERSIST_SECRETS: 'false'
+      FACTORLAB_SECRETS_DIR: /run/secrets/app
+      FACTORLAB_MONITOR_ADDR: ${FACTORLAB_MONITOR_ADDR:-}
+      FACTORLAB_COMPONENT: api
+      FACTORLAB_SERVICE: mcp
+      FACTORLAB_LOG_DIR: /var/log/factorlab/api
+      FACTORLAB_MCP_PORT: '8300'
+      FACTORLAB_MCP_ACCESS_TEAM_DOMAIN: ${FACTORLAB_MCP_ACCESS_TEAM_DOMAIN:-}
+      FACTORLAB_MCP_ACCESS_AUD: ${FACTORLAB_MCP_ACCESS_AUD:-}
+      FACTORLAB_MCP_ALLOWED_HOSTS: ${FACTORLAB_MCP_ALLOWED_HOSTS:-mcp.arjundoshi221.com,127.0.0.1:*,localhost:*}
+      IBKR_SNAPSHOT_TIMES: ${IBKR_SNAPSHOT_TIMES:-06:00,16:30}
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    volumes:
+    - ${FACTORLAB_MONITOR_REGISTRY:-/etc/factorlab/monitor-services.yaml}:/app/monitor-services.yaml:ro
+    - mcp_runtime:/run/secrets/app:ro
+    - /var/log/factorlab/api:/var/log/factorlab/api
+    ports:
+    - 127.0.0.1:8300:8300
+    healthcheck:
+      test:
+      - CMD
+      - factorlab-healthcheck
+      - http
+      - http://127.0.0.1:8300/health
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    tmpfs:
+    - /tmp:size=8m,mode=0700
+    mem_limit: 384m
   ibkr-snapshot:
     image: ${FACTORLAB_INGEST_BROKER_IMAGE:-${FACTORLAB_IMAGE:-factorlab:latest}}
     entrypoint:
@@ -173,7 +223,7 @@ services:
     - backend
     security_opt:
     - no-new-privileges:true
-    logging: &id005
+    logging: &id006
       driver: json-file
       options:
         max-size: 20m
@@ -227,7 +277,7 @@ services:
     - '8091'
     security_opt:
     - no-new-privileges:true
-    logging: *id005
+    logging: *id006
     healthcheck:
       test:
       - CMD
@@ -351,7 +401,7 @@ services:
     - backend
     security_opt:
     - no-new-privileges:true
-    logging: &id006
+    logging: &id007
       driver: json-file
       options:
         max-size: 20m
@@ -391,7 +441,7 @@ services:
     - backend
     security_opt:
     - no-new-privileges:true
-    logging: *id006
+    logging: *id007
     mem_limit: 1g
     stop_grace_period: 120s
     environment:
@@ -426,7 +476,7 @@ services:
     - backend
     security_opt:
     - no-new-privileges:true
-    logging: *id006
+    logging: *id007
     mem_limit: 1g
     environment:
       CLICKHOUSE_HOST: clickhouse
@@ -456,7 +506,7 @@ services:
     - backend
     security_opt:
     - no-new-privileges:true
-    logging: *id006
+    logging: *id007
     mem_limit: 256m
     environment:
       CLICKHOUSE_HOST: clickhouse
@@ -603,6 +653,7 @@ services:
     - ibkr_paper_runtime:/run/secrets/ibkr-paper
     - ibkr_live_runtime:/run/secrets/ibkr-live
     - ibkr_client_runtime:/run/secrets/ibkr-client
+    - mcp_runtime:/run/secrets/mcp
     - /var/log/factorlab/secrets-agent:/var/log/factorlab/secrets-agent
     read_only: true
     tmpfs:
@@ -648,28 +699,31 @@ networks:
 volumes:
   clickhouse_runtime:
     driver: local
-    driver_opts: &id007
+    driver_opts: &id008
       type: tmpfs
       device: tmpfs
       o: size=2m,mode=0755
   monitor_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
   india_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
   us_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
   political_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
   ibkr_paper_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
   ibkr_live_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
   ibkr_client_runtime:
     driver: local
-    driver_opts: *id007
+    driver_opts: *id008
+  mcp_runtime:
+    driver: local
+    driver_opts: *id008

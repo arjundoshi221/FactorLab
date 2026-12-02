@@ -33,7 +33,7 @@ export interface FuturesResponse {
 }
 
 // Response model of /hub/api/v1/us/futures/{contract_id}/series.
-export type FuturesRange = "1d" | "5d" | "1m" | "3m" | "1y" | "max";
+export type FuturesRange = "1d" | "5d" | "1m" | "3m" | "ytd" | "1y" | "max";
 
 export interface FuturesPoint {
   t: string; // ISO datetime (intraday) or date (daily)

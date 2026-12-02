@@ -6,7 +6,7 @@ import { WEB_VERSION } from "../shared/build";
 import { CommandPalette } from "./CommandPalette";
 import { useLocation } from "./location";
 import { MarketClocks } from "./MarketClocks";
-import { COCKPIT, locate, sections, type SectionId } from "./nav";
+import { COCKPIT, locate, sections, type NavItem, type SectionId } from "./nav";
 import { TickerTape } from "./TickerTape";
 
 const verdictLabel: Record<StatusSummary["verdict"], string> = {
@@ -37,11 +37,12 @@ function isTyping(target: EventTarget | null): boolean {
   return Boolean(element && (element.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(element.tagName)));
 }
 
-/** Terminal chrome: section bar, sub-tabs, quote tape, status line and the command bar. */
+/** Terminal chrome: left sidebar (brand, command bar, grouped pages, clocks, health), quote tape and status line. */
 export function TerminalShell({ children }: { children: ReactNode }) {
   const { path, search } = useLocation();
   const { section, item } = locate(path, search);
   const [palette, setPalette] = useState(false);
+  const [drawer, setDrawer] = useState(false);
   const pendingGo = useRef(0);
 
   useEffect(() => {
@@ -51,6 +52,7 @@ export function TerminalShell({ children }: { children: ReactNode }) {
         setPalette((open) => !open);
         return;
       }
+      if (event.key === "Escape") setDrawer(false);
       if (isTyping(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === "/") {
         event.preventDefault();
@@ -66,39 +68,58 @@ export function TerminalShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // On short screens the nav scrolls: keep the current page's link in view.
+  useEffect(() => {
+    document.querySelector<HTMLElement>(".term-nav a.active")?.scrollIntoView?.({ block: "nearest" });
+  }, [item]);
+
   const activeSection: SectionId | null = section?.id ?? null;
+  const openPalette = () => { setDrawer(false); setPalette(true); };
+  const link = (entry: NavItem) => (
+    <a href={entry.href} className={entry === item ? "active" : ""} aria-current={entry === item ? "page" : undefined}>
+      <code aria-hidden="true">{entry.code}</code>{entry.label}
+    </a>
+  );
   return (
-    <div className="term">
-      <header className="term-bar">
+    <div className={`term${drawer ? " term--drawer" : ""}`}>
+      <header className="term-mobilebar">
+        <button type="button" className="term-menu" onClick={() => setDrawer((open) => !open)} aria-expanded={drawer} aria-controls="term-side" aria-label="Open navigation">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+        </button>
+        <span className="term-mobilebar__where">{item ? <><code>{item.code}</code>{item.label}</> : "FactorLab"}</span>
+        <button type="button" className="term-command term-command--icon" onClick={openPalette} aria-label="Search pages and tickers">
+          <span aria-hidden="true">&gt;</span>
+        </button>
+      </header>
+      <aside id="term-side" className="term-side">
         <a className="term-brand" href="/" aria-label="FactorLab home">
           <span className="term-brand__mark" aria-hidden="true">FL</span>
           <strong>FactorLab</strong>
         </a>
-        <nav className="term-sections" aria-label="Primary navigation">
-          <a href="/" className={item === COCKPIT ? "active" : ""} aria-current={item === COCKPIT ? "page" : undefined}>Home</a>
-          {sections.map((entry) => (
-            <a key={entry.id} href={entry.items[0].href} className={activeSection === entry.id ? "active" : ""}
-              aria-current={activeSection === entry.id ? "true" : undefined}>{entry.label}</a>
-          ))}
-        </nav>
-        <button type="button" className="term-command" onClick={() => setPalette(true)} aria-label="Open command bar" aria-keyshortcuts="Control+K">
+        <button type="button" className="term-command" onClick={openPalette} aria-label="Open command bar" aria-keyshortcuts="Control+K">
           <span aria-hidden="true">&gt;</span>
-          <span className="term-command__hint">Go to page or ticker</span>
+          <span className="term-command__hint">Page or ticker</span>
           <kbd>Ctrl K</kbd>
         </button>
-        <MarketClocks />
-        <HealthLight />
-      </header>
-      <nav className="term-subnav" aria-label="Section navigation">
-        {(section?.items ?? []).map((entry) => (
-          <a key={entry.href} href={entry.href} className={entry === item ? "active" : ""} aria-current={entry === item ? "page" : undefined}>
-            <code aria-hidden="true">{entry.code}</code>{entry.label}
-          </a>
-        ))}
-        {!section && <span className="term-subnav__home"><code>HOME</code>Cross-asset cockpit</span>}
-      </nav>
-      <TickerTape />
-      <div className="term-body">{children}</div>
+        <nav className="term-nav" aria-label="Primary navigation">
+          <ul className="term-nav__home"><li>{link(COCKPIT)}</li></ul>
+          {sections.map((entry) => (
+            <section key={entry.id} className={activeSection === entry.id ? "active" : ""} aria-labelledby={`term-nav-${entry.id}`}>
+              <h2 id={`term-nav-${entry.id}`}>{entry.label}</h2>
+              <ul>{entry.items.map((sub) => <li key={sub.href}>{link(sub)}</li>)}</ul>
+            </section>
+          ))}
+        </nav>
+        <div className="term-side__foot">
+          <MarketClocks />
+          <HealthLight />
+        </div>
+      </aside>
+      {drawer && <button type="button" className="term-scrim" aria-label="Close navigation" onClick={() => setDrawer(false)} />}
+      <div className="term-main">
+        <TickerTape />
+        <div className="term-body">{children}</div>
+      </div>
       <footer className="term-status" aria-label="Status line">
         <span><b>FACTORLAB</b> Private system</span>
         <span>{item ? `${item.code} · ${item.label}` : path}</span>

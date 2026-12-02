@@ -78,6 +78,14 @@ secret_name = "FACTORLAB_API_KEY"
 # store_id = "REPLACE_WITH_SECRETS_STORE_ID"
 # secret_name = "IBKR_FLEX_TOKEN"
 
+# Optional password of ClickHouse user mcp_reader, used by the read-only MCP server
+# (components/api `mcp` service). Create it in the store, then uncomment. Missing
+# binding renders as null and the agent omits the user.
+# [[secrets_store_secrets]]
+# binding = "CLICKHOUSE_MCP_PASSWORD"
+# store_id = "REPLACE_WITH_SECRETS_STORE_ID"
+# secret_name = "CLICKHOUSE_MCP_PASSWORD"
+
 # Extra pooled Schwab accounts (one developer app each), optional. For account id
 # `acct2`, create SCHWAB_APP_KEY_ACCT2 / SCHWAB_APP_SECRET_ACCT2 in the store, uncomment,
 # and list the id in SCHWAB_ACCOUNTS (in both Workers). An id without bindings shows

@@ -220,18 +220,21 @@ it("pivots the allocation by sector in the base currency, rows expanding to posi
     return { ok: true, json: async () => response(url) };
   }));
   render(<Portfolio />);
-  fireEvent.change(await screen.findByLabelText("Pivot by"), { target: { value: "sector" } });
-  expect(window.location.search).toContain("pivot=sector");
-  const table = await screen.findByRole("table", { name: "Exposure by sector" });
-  const rows = within(table).getAllByRole("row").slice(1);
+  fireEvent.click(await screen.findByRole("button", { name: "Add row level" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Sector/ }));
+  expect(window.location.search).toContain("group=sector");
+  const table = await screen.findByRole("treegrid", { name: "Exposure" });
+  await waitFor(() => expect(within(table).getByRole("columnheader", { name: "Sector" })).toBeInTheDocument());
+  const rows = within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "1");
   // EUR 50 converts at 2 → USD 100, so tech gross is 400 of 600.
-  expect(rows[0]).toHaveTextContent("Energy");
-  expect(rows[0]).toHaveTextContent("200.00");
-  expect(rows[1]).toHaveTextContent("Information Technology");
-  expect(rows[1]).toHaveTextContent("400.00");
-  expect(rows[1]).toHaveTextContent("66.7%");
-  expect(rows[1]).toHaveTextContent("80.00");
-  fireEvent.click(within(rows[1]).getByRole("button", { name: /Information Technology/ }));
+  // Largest gross first.
+  expect(rows[0]).toHaveTextContent("Information Technology");
+  expect(rows[0]).toHaveTextContent("400.00");
+  expect(rows[0]).toHaveTextContent("66.7%");
+  expect(rows[0]).toHaveTextContent("80.00");
+  expect(rows[1]).toHaveTextContent("Energy");
+  expect(rows[1]).toHaveTextContent("200.00");
+  fireEvent.click(within(rows[0]).getByRole("button", { name: "Expand Information Technology" }));
   expect(within(table).getByText("SAP")).toBeInTheDocument();
   // The same pivot groups the open positions table and labels the account's trades.
   const positions = screen.getByRole("table", { name: "Positions by sector" });

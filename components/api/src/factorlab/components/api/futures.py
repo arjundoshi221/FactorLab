@@ -32,13 +32,13 @@ STALE_AFTER = timedelta(minutes=15)  # the recorder quotes every minute while Gl
 ENERGY_ROOTS = frozenset({"/CL", "/NG", "/RB", "/HO", "/BZ"})
 
 Group = Literal["index", "energy", "metals", "rates", "fx", "other"]
-Range = Literal["1d", "5d", "1m", "3m", "1y", "max"]
+Range = Literal["1d", "5d", "1m", "3m", "ytd", "1y", "max"]
 # Intraday ranges: (sessions, bucket minutes, lookback that bounds the partitions read).
 INTRADAY: dict[str, tuple[int, int, timedelta]] = {
     "1d": (1, 1, timedelta(days=7)),
     "5d": (5, 15, timedelta(days=12)),
 }
-DAILY_DAYS = {"1m": 31, "3m": 92, "1y": 366, "max": None}
+DAILY_DAYS = {"1m": 31, "3m": 92, "ytd": None, "1y": 366, "max": None}
 
 
 class Contract(BaseModel):
@@ -301,8 +301,15 @@ def series(
                 Point(t=t if t.tzinfo else t.replace(tzinfo=UTC), price=float(row["price"]))
             )
     else:
+        today = now.astimezone(NY).date()
         days = DAILY_DAYS[range_]
-        since = None if days is None else now.astimezone(NY).date() - timedelta(days=days)
+        since = (
+            date(today.year, 1, 1)
+            if range_ == "ytd"
+            else None
+            if days is None
+            else today - timedelta(days=days)
+        )
         resolution = "daily"
         points = [
             Point(t=row["t"], price=float(row["price"])) for row in repo.daily(contract_id, since)

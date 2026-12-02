@@ -22,7 +22,7 @@ const GROUPS: { id: FuturesGroup; label: string }[] = [
 ];
 const RANGES: { id: FuturesRange; label: string }[] = [
   { id: "1d", label: "1D" }, { id: "5d", label: "5D" }, { id: "1m", label: "1M" },
-  { id: "3m", label: "3M" }, { id: "1y", label: "1Y" }, { id: "max", label: "Max" },
+  { id: "3m", label: "3M" }, { id: "ytd", label: "YTD" }, { id: "1y", label: "1Y" }, { id: "max", label: "Max" },
 ];
 const RESOLUTION: Record<FuturesSeries["resolution"], string> = {
   "1min": "last trade per minute", "15min": "last trade per 15 minutes", daily: "daily close",

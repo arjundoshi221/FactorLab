@@ -8,7 +8,14 @@ export interface ItemsPage<T> { items: T[] }
 /** One row's bucket for a pivot dimension; `id` null is Unclassified. */
 export interface AttrValue { id: string | null; label: string }
 /** A pivot dimension (`/portfolio/dimensions`) with its buckets in display order. */
-export interface Dimension { id: string; label: string; buckets: AttrValue[] }
+export interface Dimension {
+  id: string; label: string; buckets: AttrValue[];
+  /** Field-list category ("Instrument", "Classification", "Size & style"); older APIs omit it. */
+  group?: string;
+  description?: string;
+  /** Buckets are ordered sizes (market cap, volatility), not names to sort alphabetically. */
+  ordinal?: boolean;
+}
 /** Present when the request asked for `dims=`. */
 export interface Attributed { attributes?: Record<string, AttrValue> }
 export type BrokerRow = Record<string, string | number | null>;
@@ -93,6 +100,13 @@ export interface LedgerPage extends ItemsPage<LedgerRow> {
   generated_at: string;
   /** `dims=sector`: buckets per dimension; a failed dimension is in `unavailable_dimensions`. */
   pivots?: Record<string, LedgerBucket[]>; unavailable_dimensions?: string[];
+  /** `cube=true`: every filtered order grouped by all pivot fields, before `filter=`. */
+  cells?: OrderCell[];
+}
+/** Orders sharing every pivot field value (`side` is buy, sell or mixed). */
+export interface OrderCell extends OrderAssignment, Attributed {
+  attributes: Record<string, AttrValue>; side: string; broker_code: string; account_id: string; product_type: string; currency: string;
+  account_mode: string; simulated: boolean; orders: number; tagged: number; untagged: number; not_taggable: number;
 }
 
 export type TradeStatus = "open" | "closed";
@@ -127,6 +141,16 @@ export interface TradesPage extends ItemsPage<TradeRow> {
   accounts: { broker_code: string; account_id: string; account_mode: string | null; simulated: boolean }[];
   generated_at: string;
   pivots?: Record<string, TradeBucket[]>; unavailable_dimensions?: string[];
+  /** `cube=true`: every filtered trade grouped by all pivot fields, before `filter=`. */
+  cells?: TradeCell[];
+}
+/** Trades sharing every pivot field value; money in `currency` only. */
+export interface TradeCell extends OrderAssignment, Attributed {
+  attributes: Record<string, AttrValue>; direction: "long" | "short"; broker_code: string; account_id: string; holding: string;
+  product_type: string; currency: string; account_mode: string; simulated: boolean;
+  open: number; closed: number; valued: number; wins: number; losses: number;
+  /** Σ realized of the valued closed trades; `net` and `unrealized` are null when any is unknown or none apply. */
+  realized: string; net: string | null; unrealized: string | null;
 }
 
 /** `GET /accounts/{broker}/{account}/performance?since=` — base currency, New York dates. */

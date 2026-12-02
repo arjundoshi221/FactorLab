@@ -1,25 +1,28 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { errorMessage, useRemote } from "../shared/api";
 import { formatTime } from "../shared/format";
 import {
-  DEFAULT_CASH_LIKE, DEFAULT_LIMITS, DEFAULT_STRESS, LIMIT_SPECS, assetClassAllocation, computeRisk, concentrationStats, contributionToReach, currencyExposure, deployableCapacity, explainMetric, grossShare, hasReconciliationGap,
+  DEFAULT_CASH_LIKE, DEFAULT_LIMITS, DEFAULT_STRESS, LIMIT_SPECS, assetClassAllocation, computeRisk, concentrationStats, contributionToReach, currencyExposure, deployableCapacity, explainMetric, hasReconciliationGap,
   overallStatus, statusOf, stressTests, type CalcTerm, type StressConfig, type Calculation, type Limit, type LimitKey, type LimitSpec, type Limits, type RiskState, type Status,
 } from "./riskModel";
 import { BENCHMARK, useBetas, type BetaResult } from "./betas";
 import { RiskStatsCard, performanceUrl, sinceFor } from "./Performance";
 import type { PerformanceReport } from "./types";
-import type { AccountSummary, Attributed, BrokerAccount, CatalogEntry, CatalogKind, Dimension, ItemsPage, PnlReport, Profile, SnapshotPage } from "./types";
-import { useUrlParams } from "../shared/urlState";
-import type { Holding } from "./riskModel";
-import { EmptyState, GroupByChips, PivotControl, PortfolioHeader, PortfolioIcon, ProfileSelect, setPortfolioQuery } from "./PortfolioUI";
-import { attributeOf, pivotRows, pivotTree, treeKeys, useDimensions, useGroupBy, type Level, type TreeNode } from "./pivot";
-import { attributeLevel, tagLevel, TAG_LEVELS } from "./pnlPivot";
+import type { AccountSummary, AttrValue, Attributed, BrokerAccount, CatalogEntry, CatalogKind, Dimension, ItemsPage, PnlReport, Profile, SnapshotPage } from "./types";
+import { EmptyState, PortfolioHeader, PortfolioIcon, ProfileSelect, portfolioNumber, setPortfolioQuery } from "./PortfolioUI";
+import { pivotRows, useDimensions } from "./pivot";
+import { TAG_LEVELS } from "./pnlPivot";
 import { aggregateExposure, splitPositions, type ExposureSlice, type ExposureTotals } from "./riskExposure";
+import { formatMeasure, type Field, type Measure } from "./pivot/engine";
+import { BETA_BUCKETS, betaBucket, dimensionField, LONG, plainValue, productValue, rowField, SHORT, sideOf, tagFields } from "./pivot/fields";
+import { Pivot, pivotLevels } from "./pivot/Pivot";
+import { usePivotState, type PivotController } from "./pivot/state";
 import "./Portfolio.css";
 import "./Risk.css";
 
 const API = "/hub/api/v1/portfolio";
+const EMPTY_SNAPSHOT: SnapshotPage = { items: [], snapshot_time: null, age_seconds: null, source_channel: null, simulated: false, freshness: "not_reported" };
 
 /* ---------- formatting ---------- */
 
@@ -233,24 +236,24 @@ function KeyMetrics({ state, limits }: { state: RiskState; limits: Limits }) {
   </Card>;
 }
 
-function Composition({ state, pivot }: { state: RiskState; pivot: Dimension | undefined }) {
+function Composition({ state, slices, level }: { state: RiskState; slices: ExposureSlice[]; level: Field<ExposureSlice> | undefined }) {
   const priced = state.holdings.filter(holding => holding.value !== null && holding.value !== 0);
-  // By a pivot dimension: one slice per bucket (Σ |value| of its priced positions), largest first.
-  const items = pivot
-    ? pivotRows(priced, holding => attributeOf(holding, pivot.id), pivot.buckets)
-      .map(bucket => ({ key: bucket.key, label: bucket.value.label, value: bucket.rows.reduce((sum, holding) => sum + Math.abs(holding.value as number), 0) }))
+  // By the pivot's first level: one slice per bucket (Σ |value| of its priced slices), largest first.
+  const items = level
+    ? pivotRows(slices.filter(slice => slice.value !== null && slice.value !== 0), level.valueOf, level.order)
+      .map(bucket => ({ key: bucket.key, label: bucket.value.label, value: bucket.rows.reduce((sum, slice) => sum + Math.abs(slice.value as number), 0) }))
       .sort((a, b) => b.value - a.value)
     : priced.map((holding, index) => ({ key: holding.symbol + index, label: holding.symbol, value: Math.abs(holding.value as number) }));
   const top = items.slice(0, 6);
   const rest = items.slice(6).reduce((sum, item) => sum + item.value, 0);
-  const slices: Slice[] = top.map((item, index) => ({ ...item, tone: `var(--series-${index + 1})` }));
-  if (rest > 0) slices.push({ key: "other", label: pivot ? `Other ${pivot.label.toLowerCase()}s` : "Other positions", value: rest, tone: "var(--series-7)" });
-  if (state.unreconciled !== null && state.unreconciled > 0 && hasReconciliationGap(state)) slices.push({ key: "gap", label: "Unreconciled", value: state.unreconciled, tone: "var(--faint)", note: "Broker gross not explained by listed positions" });
-  const total = slices.reduce((sum, slice) => sum + slice.value, 0);
-  return <Card title={pivot ? `Composition by ${pivot.label.toLowerCase()}` : "Composition"} aside={<span className="pf-muted">{money(total, state.base, true)}</span>}>
+  const slicesShown: Slice[] = top.map((item, index) => ({ ...item, tone: `var(--series-${index + 1})` }));
+  if (rest > 0) slicesShown.push({ key: "other", label: level ? `Other ${level.label.toLowerCase()} buckets` : "Other positions", value: rest, tone: "var(--series-7)" });
+  if (state.unreconciled !== null && state.unreconciled > 0 && hasReconciliationGap(state)) slicesShown.push({ key: "gap", label: "Unreconciled", value: state.unreconciled, tone: "var(--faint)", note: "Broker gross not explained by listed positions" });
+  const total = slicesShown.reduce((sum, slice) => sum + slice.value, 0);
+  return <Card title={level ? `Composition by ${level.label.toLowerCase()}` : "Composition"} aside={<span className="pf-muted">{money(total, state.base, true)}</span>}>
     {total > 0 ? <div className="pf-composition">
-      <Donut slices={slices} total={total} center={money(total, undefined, true)} sub={state.metrics.grossLeverage !== null ? `${times(state.metrics.grossLeverage)} NAV` : state.base} />
-      <ul className="pf-legend">{slices.map(slice => <li key={slice.key} title={slice.note}>
+      <Donut slices={slicesShown} total={total} center={money(total, undefined, true)} sub={state.metrics.grossLeverage !== null ? `${times(state.metrics.grossLeverage)} NAV` : state.base} />
+      <ul className="pf-legend">{slicesShown.map(slice => <li key={slice.key} title={slice.note}>
         <i style={{ background: slice.tone }} aria-hidden="true" /><span>{slice.label}</span>
         <b>{money(slice.value, undefined, true)}</b><em>{pct(slice.value / total)}</em>
       </li>)}</ul>
@@ -328,60 +331,94 @@ function LimitsTable({ state, settings, onSave, onReset }: {
   </Card>;
 }
 
-/** Σ of the values, or null if any is unavailable (never a partial sum). */
-const total = (values: (number | null)[]) => values.some(value => value === null) ? null : values.reduce<number>((sum, value) => sum + (value as number), 0);
+const CASH: AttrValue = { id: "cash", label: "Cash equivalent" };
+const ASSUMED: AttrValue = { id: "assumed", label: "β assumed 1.0" };
+/** Fields read from the positions themselves. */
+const riskRowFields: Field<ExposureSlice>[] = [
+  rowField("side", "Side", "Position", slice => slice.cashLike ? CASH : sideOf(slice.value), { order: [LONG, SHORT, CASH], description: "Long or short (cash equivalents apart)" }),
+  rowField("currency", "Currency", "Position", slice => plainValue(slice.currency), { description: "Currency the position trades in" }),
+  rowField("asset_type", "Product type", "Instrument", slice => slice.cashLike ? CASH : productValue(slice.productType), { description: "Broker product type: stock, ETF, option, future…" }),
+  rowField("beta", "Beta bucket", "Size & style", slice => slice.cashLike ? CASH : slice.betaMeasured ? betaBucket(slice.beta) : slice.beta === null ? { id: null, label: "Unclassified" } : ASSUMED,
+    { order: [...BETA_BUCKETS, ASSUMED, CASH], ordinal: true, description: `One-year daily beta to ${BENCHMARK}` }),
+];
 
-/** The "Pivot by" choice for positions and composition, read from `by=` (the exposure tree owns `group=`). */
-interface HoldingPivot { dimensions: Dimension[]; value: string; onChange: (value: string) => void; active: Dimension | undefined; failed: Dimension | undefined; pending: boolean }
+const EXPOSURE_VALUES = ["gross", "nav", "net", "beta_adj", "unrealized", "realized"];
+export const EXPOSURE_DEFAULTS = { rows: ["theme", "sector"], vals: EXPOSURE_VALUES, sort: { by: "gross", desc: true }, minRows: 1 };
+const byLink = (params: URLSearchParams) => params.get("by") ? [params.get("by")!] : null;
 
-function Concentration({ state, limits, pivot }: { state: RiskState; limits: Limits; pivot: HoldingPivot }) {
+interface ExposureModel {
+  owner: string; slices: ExposureSlice[]; fields: Field<ExposureSlice>[]; blocked: string[];
+  failed: Dimension[]; pending: string[]; tagsError: unknown;
+}
+
+/** Positions split by order tags, with the fields the pivot and the composition donut use. */
+function useExposure(account: BrokerAccount, userId: string, state: RiskState, labelled: SnapshotPage, dimensions: Dimension[], requested: Dimension[]): ExposureModel {
+  const owner = account.user_id ?? (userId && userId !== "unassigned" ? userId : "");
+  const scope = `user_id=${encodeURIComponent(owner)}&broker_code=${encodeURIComponent(account.broker_code)}&account_id=${encodeURIComponent(account.account_id)}`;
+  const pnl = useRemote<PnlReport>(owner ? `${API}/pnl/themes?${scope}` : null, 60_000);
+  const catalog = (kind: CatalogKind) => owner ? `${API}/catalogs/${kind}?user_id=${encodeURIComponent(owner)}` : null;
+  const catalogs = { themes: useRemote<ItemsPage<CatalogEntry>>(catalog("themes"), 60_000), strategies: useRemote<ItemsPage<CatalogEntry>>(catalog("strategies"), 60_000), "trade-names": useRemote<ItemsPage<CatalogEntry>>(catalog("trade-names"), 60_000) };
+  const tagsReady = !owner || pnl.data !== null;
+  const rows = labelled.items;
+  const failed = requested.filter(dimension => labelled.unavailable_dimensions?.includes(dimension.id));
+  const notReady = requested.filter(dimension => !failed.includes(dimension) && !rows.every(row => (row as Attributed).attributes?.[dimension.id]));
+  const slices = splitPositions(state.holdings, rows, pnl.data?.items.flatMap(group => group.details) ?? [], account.account_id);
+  const names = Object.fromEntries(TAG_LEVELS.map(tag => {
+    const entries = catalogs[tag.kind].data?.items;
+    return [tag.id, entries ? new Map(entries.map(entry => [entry.id, entry.name])) : null];
+  }));
+  const fields = [...tagFields<ExposureSlice>(names), ...riskRowFields, ...dimensions.map(dimension => dimensionField<ExposureSlice>(dimension))];
+  return {
+    owner, slices, fields, failed, tagsError: pnl.data ? null : pnl.error,
+    blocked: [...(tagsReady ? [] : TAG_LEVELS.map(tag => tag.id)), ...failed.map(dimension => dimension.id), ...notReady.map(dimension => dimension.id)],
+    pending: [...(owner && !tagsReady && !pnl.error ? ["tags"] : []), ...notReady.map(dimension => dimension.label.toLowerCase())],
+  };
+}
+
+/** Open exposure by any tags and attributes, positions as leaves with their single-name limits. */
+function ExposurePivot({ state, limits, model, pivot }: { state: RiskState; limits: Limits; model: ExposureModel; pivot: PivotController }) {
   const nav = state.nav;
-  const dimension = pivot.active;
-  const shareOf = (value: number | null) => value === null || nav === null || nav <= 0 ? null : Math.abs(value) / nav;
-  const groups = dimension ? pivotRows(state.holdings, holding => attributeOf(holding, dimension.id), dimension.buckets)
-    .map(bucket => ({ ...bucket, gross: total(bucket.rows.map(holding => holding.value === null ? null : Math.abs(holding.value))) }))
-    .sort((a, b) => (a.value.id === null ? 1 : 0) - (b.value.id === null ? 1 : 0) || (b.gross ?? -1) - (a.gross ?? -1)) : null;
-  const subtotal = (rows: Holding[], gross: number | null, label: string, key: string) => {
-    const priced = rows.filter(holding => holding.value !== null && !holding.cashLike);
-    const weight = priced.reduce((sum, holding) => sum + Math.abs(holding.value as number), 0);
-    const beta = priced.some(holding => holding.beta === null) || !weight ? null : priced.reduce((sum, holding) => sum + Math.abs(holding.value as number) * (holding.beta as number), 0) / weight;
-    return <tr key={key} className="pf-group-row">
-      <th scope="rowgroup"><span className="pf-limits__name">{label}</span><small>{rows.length} {rows.length === 1 ? "position" : "positions"}</small></th>
-      <td className="num">{money(gross)}</td><td className="num">{pct(gross === null || state.unconverted.length || state.positionsGross <= 0 ? null : gross / state.positionsGross)}</td><td className="num">{pct(shareOf(gross))}</td>
-      <td className="num" title="Value-weighted beta of the non-cash positions">{beta === null ? "—" : beta.toFixed(2)}</td>
-      <td className={`num ${pnlTone(total(rows.map(holding => holding.unrealized)))}`}>{signedMoney(total(rows.map(holding => holding.unrealized)))}</td>
-      <td className={`num ${pnlTone(total(rows.map(holding => holding.realized)))}`}>{signedMoney(total(rows.map(holding => holding.realized)))}</td>
-      <td /><td /></tr>;
-  };
-  const line = (holding: Holding, index: number | string, nested: boolean) => {
-        const share = shareOf(holding.value);
-        const limit = holding.cashLike ? limits.cashLike : limits.singleName;
-        const status = statusOf(share, limit, "max");
-        return <tr key={`${holding.symbol}-${index}`} className={nested ? "pf-group-member" : undefined}>
-          <th scope="row"><span className="pf-limits__name">{holding.symbol}</span><small>{holding.cashLike ? "Cash equivalent" : holding.currency}{holding.currency && holding.currency !== state.base && holding.native !== null ? ` · ${money(holding.native, holding.currency, true)}` : ""}</small></th>
-          <td className="num">{money(holding.value)}</td>
-          <td className="num">{pct(grossShare(state, holding))}</td>
-          <td className={`num pf-ink--${status}`}>{pct(share)}</td>
-          <td className="num">{holding.beta === null ? "…" : holding.beta.toFixed(2)}{holding.betaSource === "assumed" && <small>assumed</small>}</td>
-          <td className={`num ${pnlTone(holding.unrealized)}`}>{signedMoney(holding.unrealized)}</td>
-          <td className={`num ${pnlTone(holding.realized)}`}>{signedMoney(holding.realized)}</td>
-          <td className="num pf-muted">≤ {holding.cashLike ? times(limit.target) : pct(limit.target, 0)}</td>
-          <td><StatusTag status={status}>{status === "red" ? "Trim" : status === "amber" ? "Above target" : status === "unknown" ? "No FX rate" : "OK"}</StatusTag></td>
-        </tr>;
-  };
-  return <Card title={dimension ? `Positions & concentration by ${dimension.label.toLowerCase()}` : "Positions & concentration"}
-    aside={<><PivotControl dimensions={pivot.dimensions} value={pivot.value} onChange={pivot.onChange} /><span className="pf-muted">{state.base} · % of net liquidation</span></>}>
-    {pivot.failed && <p className="pf-notice pf-notice--warn pf-exposure__note" role="alert">{pivot.failed.label} classification is unavailable right now, so positions are not grouped.</p>}
-    {pivot.pending && <p className="pf-muted pf-exposure__note" role="status">Labelling positions…</p>}
-    {state.holdings.length ? <div className="pf-table-scroll"><table className="pf-table" aria-label={dimension ? `Positions and concentration by ${dimension.label.toLowerCase()}` : "Positions and concentration"}>
-      <thead><tr><th scope="col">{dimension ? `${dimension.label} › position` : "Position"}</th><th scope="col" className="num">Value ({state.base})</th><th scope="col" className="num" title="Share of gross securities value">% gross</th><th scope="col" className="num">% NAV</th><th scope="col" className="num">Beta</th><th scope="col" className="num">Unrealized</th><th scope="col" className="num">Realized YTD</th><th scope="col" className="num">Limit</th><th scope="col">Status</th></tr></thead>
-      {groups ? groups.map(group => <tbody key={group.key} aria-label={group.value.label}>
-        {subtotal(group.rows, group.gross, group.value.label, `${group.key}/total`)}
-        {group.rows.map((holding, index) => line(holding, `${group.key}#${index}`, true))}
-      </tbody>) : <tbody>{state.holdings.map((holding, index) => line(holding, index, false))}</tbody>}
-    </table></div> : <p className="pf-muted pf-pad">No open positions in the latest snapshot.</p>}
-    <p className="pf-foot-note">% gross is the share of gross securities value; % NAV is exposure relative to your own capital, so with leverage a position can exceed 100% of NAV.</p>
-    {dimension && <p className="pf-foot-note">Group rows sum |value| in {state.base}; a position without an FX rate makes its group's total unavailable. Single-name limits still apply per position.</p>}
+  const ofNav = (value: number | null) => value === null || nav === null || nav <= 0 ? null : Math.abs(value) / nav;
+  const ofGross = (value: number | null) => value === null || state.unconverted.length || state.positionsGross <= 0 ? null : Math.abs(value) / state.positionsGross;
+  const loadingBeta = state.betaExposure === null && !state.unconverted.length;
+  const measures: Measure<ExposureTotals>[] = [
+    { id: "gross", label: `Gross (${state.base})`, title: "Σ |value| in the base currency", value: totals => totals.gross, format: "money", bar: "magnitude", defaultOn: true },
+    { id: "gross_share", label: "% gross", title: "Share of gross securities value", value: totals => ofGross(totals.gross), format: "pct" },
+    { id: "nav", label: "% NAV", title: "Gross ÷ net liquidation", value: totals => ofNav(totals.gross), format: "pct", defaultOn: true },
+    { id: "net", label: "Net", title: "Long − short", value: totals => totals.net, format: "money", tone: "signed", defaultOn: true },
+    { id: "beta_adj", label: "β-adjusted", title: `Value × one-year beta to ${BENCHMARK}; cash equivalents 0`, value: totals => totals.beta, format: "money", tone: "signed", defaultOn: true,
+      render: (totals, ctx) => totals.beta === null && loadingBeta ? <span className="pv-num pv-num--none" title="Measuring betas">…</span>
+        : <span className={`pv-num pv-num--${totals.beta === null ? "plain" : totals.beta < 0 ? "down" : totals.beta > 0 ? "up" : "flat"}`}>{formatMeasure(totals.beta, "money", ctx.compact, value => portfolioNumber(value))}</span> },
+    { id: "beta_w", label: "Beta", title: "Value-weighted beta of the non-cash positions", value: totals => totals.betaWeighted, format: "beta" },
+    { id: "unrealized", label: "Unrealized", value: totals => totals.unrealized, format: "money", tone: "signed", defaultOn: true },
+    { id: "realized", label: "Realized YTD", value: totals => totals.realized, format: "money", tone: "signed", defaultOn: true },
+  ];
+  return <Card title="Exposure & concentration" className="pf-card--exposure" aside={<span className="pf-muted">{state.base} · % of net liquidation</span>}>
+    {!state.holdings.length ? <p className="pf-muted pf-pad">No open positions in the latest snapshot.</p>
+      : <Pivot label="Exposure" rows={model.slices} fields={model.fields} measures={measures} aggregate={aggregateExposure} pivot={pivot}
+        searchText={slice => `${slice.symbol} ${slice.currency}`} unavailable={model.blocked} options={{ minRows: 1 }} leafNoun="position" totalLabel="All positions"
+        notices={<>
+          {!model.owner && <p className="pf-notice pf-notice--warn pf-exposure__note">This account has no profile, so it has no order tags: every position is Untagged.</p>}
+          {Boolean(model.tagsError) && <p className="pf-notice pf-notice--warn pf-exposure__note" role="alert">Order tags are unavailable right now ({errorMessage(model.tagsError)}), so tag levels are hidden.</p>}
+          {model.failed.map(dimension => <p key={dimension.id} className="pf-notice pf-notice--warn pf-exposure__note" role="alert">{dimension.label} classification is unavailable right now, so that level is hidden.</p>)}
+          {model.pending.length > 0 && <p className="pf-muted pf-exposure__note" role="status">Loading {model.pending.join(" and ")}…</p>}
+        </>}
+        nodeMeta={node => node.totals.unconverted.length ? <span className="portfolio-stale">No FX rate for {node.totals.unconverted.join(", ")}</span> : null}
+        leaf={{
+          key: slice => slice.key, totals: slice => aggregateExposure([slice]), sortText: slice => slice.symbol, name: slice => slice.symbol,
+          meta: slice => {
+            const share = ofNav(slice.positionValue);
+            const limit = slice.cashLike ? limits.cashLike : limits.singleName;
+            const status = statusOf(share, limit, "max");
+            return <>
+              <span>{slice.cashLike ? "Cash equivalent" : slice.currency}{slice.share < 0.9999 ? ` · ${pct(slice.share, 0)} of the position` : ""}</span>
+              {!slice.betaMeasured && !slice.cashLike && slice.beta !== null && <span>β assumed</span>}
+              <span title={`Position ${pct(share)} of NAV; ${slice.cashLike ? "cash-equivalent" : "single-name"} limit ≤ ${slice.cashLike ? times(limit.target) : pct(limit.target, 0)}`}>
+                <StatusTag status={status}>{status === "red" ? "Trim" : status === "amber" ? "Above target" : status === "unknown" ? "No FX rate" : `${pct(share)} NAV`}</StatusTag></span>
+            </>;
+          },
+        }}
+        footnote={<>Positions are split across tags by the open quantity of each tagged holding; quantity no tag explains is Untagged. % NAV is gross ÷ net liquidation, so with leverage a position can exceed 100%. Single-name limits apply to whole positions.</>} />}
   </Card>;
 }
 
@@ -559,98 +596,6 @@ function Triggers({ state, limits }: { state: RiskState; limits: Limits }) {
   </Card>;
 }
 
-/* ---------- exposure by theme / sector ---------- */
-
-type ExposureNode = TreeNode<ExposureSlice, ExposureTotals>;
-type ExposureSort = "gross" | "net" | "beta" | "unrealized";
-
-/** Open exposure grouped by any order of tags and attributes (theme › sector by default). */
-function ExposureByGroup({ account, userId, state }: { account: BrokerAccount; userId: string; state: RiskState }) {
-  const owner = account.user_id ?? (userId && userId !== "unassigned" ? userId : "");
-  const dimensions = useDimensions();
-  const [groupBy, setGroupBy] = useGroupBy(["theme", "sector"]);
-  const requested = dimensions.filter(dimension => groupBy.includes(dimension.id));
-  const dims = requested.map(dimension => dimension.id).join(",");
-  const where = `${API}/accounts/${encodeURIComponent(account.broker_code)}/${encodeURIComponent(account.account_id)}`;
-  const labelled = useRemote<SnapshotPage>(dims ? `${where}/positions?user_id=${encodeURIComponent(userId)}&dims=${encodeURIComponent(dims)}` : null, 60_000);
-  const scope = `user_id=${encodeURIComponent(owner)}&broker_code=${encodeURIComponent(account.broker_code)}&account_id=${encodeURIComponent(account.account_id)}`;
-  const pnl = useRemote<PnlReport>(owner ? `${API}/pnl/themes?${scope}` : null, 60_000);
-  const catalog = (kind: CatalogKind) => owner ? `${API}/catalogs/${kind}?user_id=${encodeURIComponent(owner)}` : null;
-  const catalogs = { themes: useRemote<ItemsPage<CatalogEntry>>(catalog("themes"), 60_000), strategies: useRemote<ItemsPage<CatalogEntry>>(catalog("strategies"), 60_000), "trade-names": useRemote<ItemsPage<CatalogEntry>>(catalog("trade-names"), 60_000) };
-  const [open, setOpen] = useState<Set<string> | null>(null);
-  const [sort, setSort] = useState<{ key: ExposureSort; desc: boolean }>({ key: "gross", desc: true });
-
-  const failed = requested.filter(dimension => labelled.data?.unavailable_dimensions?.includes(dimension.id));
-  const rows = labelled.data?.items ?? [];
-  const ready = (dimension: Dimension) => !failed.includes(dimension) && labelled.data !== null && rows.every(row => (row as Attributed).attributes?.[dimension.id]);
-  const tagsReady = !owner || pnl.data !== null;
-  const levels = groupBy.flatMap((id): Level<ExposureSlice>[] => {
-    const tag = TAG_LEVELS.find(item => item.id === id);
-    if (tag) {
-      if (!tagsReady) return [];
-      const entries = catalogs[tag.kind].data?.items;
-      return [tagLevel(tag, entries ? new Map(entries.map(entry => [entry.id, entry.name])) : null)];
-    }
-    const dimension = requested.find(item => item.id === id);
-    return dimension && ready(dimension) ? [attributeLevel(dimension)] : [];
-  });
-  const slices = splitPositions(state.holdings, rows, pnl.data?.items.flatMap(group => group.details) ?? [], account.account_id);
-  const nodes = levels.length ? pivotTree(slices, levels, aggregateExposure) : [];
-  const total = aggregateExposure(slices);
-  const scale = total.gross ?? 0;
-  const opened = open ?? new Set(levels.length > 1 ? nodes.map(node => node.key) : []);
-  const toggle = (key: string) => { const next = new Set(opened); if (next.has(key)) next.delete(key); else next.add(key); setOpen(next); };
-  const compare = (a: number | null, b: number | null) => a === null ? (b === null ? 0 : 1) : b === null ? -1 : sort.desc ? b - a : a - b;
-  const ordered = (list: ExposureNode[]) => [...list].sort((a, b) => (a.value.id === null ? 1 : 0) - (b.value.id === null ? 1 : 0) || compare(a.totals[sort.key], b.totals[sort.key]));
-  const sliceValue = (slice: ExposureSlice, key: ExposureSort) => key === "gross" ? (slice.value === null ? null : Math.abs(slice.value)) : key === "net" ? slice.value
-    : key === "beta" ? (slice.cashLike ? 0 : slice.value === null || slice.beta === null ? null : slice.value * slice.beta) : slice.unrealized;
-  const share = (gross: number | null) => gross === null || state.nav === null || state.nav <= 0 ? null : gross / state.nav;
-  const columns: [ExposureSort, string][] = [["gross", `Gross (${state.base})`], ["net", "Net"], ["beta", "β-adjusted"], ["unrealized", "Unrealized"]];
-  const available = [...TAG_LEVELS.map(tag => ({ id: tag.id, label: tag.label })), ...dimensions.map(dimension => ({ id: dimension.id, label: dimension.label }))];
-  const pending = [...(owner && !tagsReady && !pnl.error ? ["tags"] : []), ...requested.filter(dimension => !failed.includes(dimension) && !ready(dimension)).map(dimension => dimension.label.toLowerCase())];
-
-  const figures = (gross: number | null, net: number | null, beta: number | null, unrealized: number | null) => <>
-    <td className="num">{money(gross)}{gross !== null && scale > 0 && <span className="pf-share" aria-hidden="true"><i style={{ width: `${Math.min(100, (gross / scale) * 100)}%` }} /></span>}</td>
-    <td className="num">{pct(share(gross))}</td>
-    <td className="num">{money(net)}</td>
-    <td className="num">{beta === null ? state.betaExposure === null && !state.unconverted.length ? "…" : "—" : money(beta)}</td>
-    <td className={`num ${pnlTone(unrealized)}`}>{signedMoney(unrealized)}</td></>;
-  const row = (node: ExposureNode, path: string[]): ReactNode[] => {
-    const isOpen = opened.has(node.key);
-    const name = [...path, node.value.label];
-    const next = levels[node.depth + 1]?.label.toLowerCase();
-    return [<tr key={node.key} aria-level={node.depth + 1} aria-expanded={isOpen} className={`portfolio-tree-row portfolio-tree-row--d${Math.min(node.depth, 3)}${isOpen ? " is-expanded" : ""}`}>
-      <th scope="row" style={{ paddingLeft: `${12 + node.depth * 20}px` }}><div className="portfolio-tree-name">
-        <button type="button" className="portfolio-expand" aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${name.join(" › ")}`} onClick={() => toggle(node.key)}><PortfolioIcon name="chevron" /></button>
-        <div><strong>{node.value.label}</strong><small>{node.children.length && next ? `${node.children.length} ${next}${node.children.length === 1 ? "" : "s"} · ` : ""}{node.totals.positions} {node.totals.positions === 1 ? "position" : "positions"}{node.totals.unconverted.length ? ` · no FX rate for ${node.totals.unconverted.join(", ")}` : ""}</small></div></div></th>
-      {figures(node.totals.gross, node.totals.net, node.totals.beta, node.totals.unrealized)}</tr>,
-      ...(!isOpen ? [] : node.children.length ? ordered(node.children).flatMap(child => row(child, name))
-        : [...node.rows].sort((a, b) => compare(sliceValue(a, sort.key), sliceValue(b, sort.key))).map(slice => <tr key={`${node.key}#${slice.key}`} aria-level={node.depth + 2} className="portfolio-tree-leaf">
-          <th scope="row" style={{ paddingLeft: `${12 + (node.depth + 1) * 20}px` }}><div className="portfolio-tree-name"><span className="portfolio-tree-spacer" /><div><strong>{slice.symbol}</strong>
-            <small>{slice.cashLike ? "Cash equivalent · " : ""}{slice.share < 0.9999 ? `${pct(slice.share, 0)} of the position` : slice.currency}</small></div></div></th>
-          {figures(slice.value === null ? null : Math.abs(slice.value), slice.value, sliceValue(slice, "beta"), slice.unrealized)}</tr>))];
-  };
-
-  return <Card title="Exposure by group" className="pf-card--exposure" aside={<span className="pf-muted">{state.base} · % of net liquidation</span>}>
-    <div className="pf-exposure__tools"><GroupByChips available={available} value={groupBy} onChange={levels => { setGroupBy(levels); setOpen(null); }} />
-      {nodes.length > 0 && <span className="portfolio-tree-tools__buttons"><button type="button" className="portfolio-button portfolio-button--ghost" onClick={() => setOpen(new Set(treeKeys(nodes)))}>Expand all</button>
-        <button type="button" className="portfolio-button portfolio-button--ghost" disabled={opened.size === 0} onClick={() => setOpen(new Set())}>Collapse all</button></span>}</div>
-    {!owner && <p className="pf-notice pf-notice--warn pf-exposure__note">This account has no profile, so it has no order tags: every position is Untagged.</p>}
-    {Boolean(pnl.error) && !pnl.data && <p className="pf-notice pf-notice--warn pf-exposure__note" role="alert">Order tags are unavailable right now ({errorMessage(pnl.error)}), so tag levels are hidden.</p>}
-    {failed.map(dimension => <p key={dimension.id} className="pf-notice pf-notice--warn pf-exposure__note" role="alert">{dimension.label} classification is unavailable right now, so that level is hidden.</p>)}
-    {pending.length > 0 && <p className="pf-muted pf-exposure__note" role="status">Loading {pending.join(" and ")}…</p>}
-    {!state.holdings.length ? <p className="pf-muted pf-pad">No open positions in the latest snapshot.</p> : nodes.length > 0 && <div className="pf-table-scroll"><table className="pf-table portfolio-tree" role="treegrid" aria-label={`Exposure by ${levels.map(level => level.label.toLowerCase()).join(" and ")}`}>
-      <thead><tr><th scope="col">{levels.map(level => level.label).join(" › ")}</th>
-        {columns.map(([key, label], index) => <Fragment key={key}><th scope="col" className="num" aria-sort={sort.key === key ? sort.desc ? "descending" : "ascending" : undefined}>
-          <button type="button" className="portfolio-sort" onClick={() => setSort(sort.key === key ? { key, desc: !sort.desc } : { key, desc: true })}>{label}<span aria-hidden="true">{sort.key === key ? sort.desc ? " ↓" : " ↑" : ""}</span></button></th>
-          {index === 0 && <th scope="col" className="num">% NAV</th>}</Fragment>)}</tr></thead>
-      <tbody>{ordered(nodes).flatMap(node => row(node, []))}</tbody>
-      <tfoot><tr><th scope="row">All positions</th>{figures(total.gross, total.net, total.beta, total.unrealized)}</tr></tfoot>
-    </table></div>}
-    <p className="pf-foot-note">Positions are split across tags by the open quantity of each tagged holding; quantity no tag explains is Untagged. Gross ÷ net liquidation is the share of NAV.</p>
-  </Card>;
-}
-
 /** A folded group of cards; the summary carries the key fact so a closed fold still informs. */
 function Fold({ title, summary, open, children }: { title: string; summary: ReactNode; open: boolean; children: ReactNode }) {
   // Opened once from the data; afterwards the reader decides (saving limits never snaps it shut).
@@ -674,18 +619,12 @@ function RiskBoard({ account, userId }: { account: BrokerAccount; userId: string
   const filter = `user_id=${encodeURIComponent(userId)}`;
   const summary = useRemote<AccountSummary>(`${base}/summary?${filter}`, 60_000);
   const dimensions = useDimensions();
-  const [params, update] = useUrlParams();
-  const chosen = dimensions.find(item => item.id === params.get("by"));
+  const pivot = usePivotState(EXPOSURE_DEFAULTS, { legacy: byLink, extraLegacy: ["by"] });
+  const used = [...pivot.rows, ...(pivot.cols ? [pivot.cols] : []), ...Object.keys(pivot.filters)];
+  const requested = dimensions.filter(dimension => used.includes(dimension.id));
   // Sector labels are always requested: the sector stress scenario needs them.
-  const dims = [...new Set([chosen?.id, dimensions.some(item => item.id === "sector") ? "sector" : undefined].filter((id): id is string => Boolean(id)))].join(",");
+  const dims = [...new Set([...requested.map(dimension => dimension.id), ...(dimensions.some(item => item.id === "sector") ? ["sector"] : [])])].join(",");
   const positions = useRemote<SnapshotPage>(`${base}/positions?${filter}${dims ? `&dims=${encodeURIComponent(dims)}` : ""}`, 60_000);
-  const failedPivot = chosen && positions.data?.unavailable_dimensions?.includes(chosen.id) ? chosen : undefined;
-  // Group only once every position carries the label, so an unlabelled one is never shown as Unclassified.
-  const activePivot = chosen && !failedPivot && positions.data?.items.every(row => (row as Attributed).attributes?.[chosen.id]) ? chosen : undefined;
-  const holdingPivot: HoldingPivot = {
-    dimensions, value: chosen?.id ?? "", active: activePivot, failed: failedPivot, pending: Boolean(chosen && !failedPivot && !activePivot),
-    onChange: value => update(next => { if (value) next.set("by", value); else next.delete("by"); }),
-  };
   const [settings, setSettings] = useState<RiskSettings>(() => loadSettings(account));
   const currency = account.base_currency ?? "";
   const balances = summary.data?.balances;
@@ -693,6 +632,8 @@ function RiskBoard({ account, userId }: { account: BrokerAccount; userId: string
   const beta = useBetas(listingIds);
   const state = useMemo(() => computeRisk(currency, balances?.items ?? [], positions.data?.items ?? [], settings.cashLike, beta.betas),
     [currency, balances, positions.data, settings.cashLike, beta.betas]);
+  const model = useExposure(account, userId, state, positions.data ?? EMPTY_SNAPSHOT, dimensions, requested);
+  const { levels } = pivotLevels(pivot, model.fields, model.blocked);
 
   if ((summary.loading && !summary.data) || (positions.loading && !positions.data)) return <p className="pf-muted pf-pad" role="status">Loading risk snapshot…</p>;
   if (!summary.data || !positions.data) return <p className="portfolio-notice portfolio-notice--error" role="alert">{errorMessage(summary.error ?? positions.error, "The broker snapshot is unavailable.")}</p>;
@@ -726,12 +667,11 @@ function RiskBoard({ account, userId }: { account: BrokerAccount; userId: string
         capacity, positions, composition. */}
     <div className="pf-grid pf-grid--wide pf-board">
       <div className="pf-stack pf-board__main">
-        <ExposureByGroup account={account} userId={userId} state={state} />
-        <Concentration state={state} limits={settings.limits} pivot={holdingPivot} />
+        <ExposurePivot state={state} limits={settings.limits} model={model} pivot={pivot} />
       </div>
       <div className="pf-stack pf-board__side">
         <Snapshot state={state} /><CapacityCard state={state} limits={settings.limits} />
-        <Composition state={state} pivot={activePivot} />
+        <Composition state={state} slices={model.slices} level={levels[0]} />
         <Allocation state={state} />
       </div>
     </div>

@@ -1,4 +1,4 @@
-/** The single route table: drives the terminal header tabs, sub-tabs and command bar, and the portfolio app's tabs. */
+/** The single route table: drives the terminal sidebar and command bar, and the portfolio app's tabs. */
 
 export type SectionId = "data" | "portfolio" | "ops";
 

@@ -1,6 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
-import { Panel } from "../components/ui";
+import { Panel, Segmented } from "../components/ui";
 import type { FuturesResponse, FuturesRoot } from "../futuresTypes";
 import type { IndexOverview, Mover, Period, PerformanceResponse, Series } from "../indexTypes";
 import type { PoliticalMetricsSeries, PoliticalTradesPage } from "../politicalTypes";
@@ -173,8 +173,10 @@ function FuturesPanel() {
 /* ── Portfolio ───────────────────────────────────────────────────────────── */
 
 const PORTFOLIO = "/hub/api/v1/portfolio";
+const BOOK_RANGES: { id: "3m" | "ytd"; label: string }[] = [{ id: "3m", label: "3M" }, { id: "ytd", label: "YTD" }];
 
 function PortfolioPanel() {
+  const [bookRange, setBookRange] = useState<"3m" | "ytd">("3m");
   const profiles = useRemote<ItemsPage<Profile>>(`${PORTFOLIO}/profiles`, 300_000);
   const profile = profiles.data?.items.find((item) => item.active) ?? profiles.data?.items[0] ?? null;
   const accounts = useRemote<ItemsPage<BrokerAccount>>(profile ? `${PORTFOLIO}/accounts?user_id=${encodeURIComponent(profile.user_id)}` : null, 300_000);
@@ -185,7 +187,7 @@ function PortfolioPanel() {
   const filter = profile ? `user_id=${encodeURIComponent(profile.user_id)}` : "";
   const summary = useRemote<AccountSummary>(base && `${base}/summary?${filter}`, 60_000);
   const positions = useRemote<SnapshotPage>(base && `${base}/positions?${filter}`, 60_000);
-  const equity = useRemote<{ currency: string | null; points: { t: string; value: string }[] }>(base && `${base}/equity?${filter}&range=3m`, 300_000);
+  const equity = useRemote<{ currency: string | null; points: { t: string; value: string }[] }>(base && `${base}/equity?${filter}&range=${bookRange}`, 300_000);
 
   const currency = account?.base_currency ?? "";
   const find = (tag: string, unit: string) => toNumber(summary.data?.balances.items.find((row) => row.metric === tag && !row.segment && row.currency === unit)?.value_num);
@@ -226,9 +228,10 @@ function PortfolioPanel() {
         </dl>
         <div className="ck-portfolio__charts">
           <div>
-            <h3 className="ck-sub">Net liquidation · 3M</h3>
+            <div className="ck-sub-row"><h3 className="ck-sub">Net liquidation</h3>
+              <Segmented label="Net liquidation range" value={bookRange} onChange={setBookRange} options={BOOK_RANGES} /></div>
             {equity.error && !equity.data ? <p className="ck-state">Equity history unavailable</p>
-              : <AreaChart points={points} label="Net liquidation, three months" height={170}
+              : <AreaChart points={points} label={`Net liquidation, ${bookRange === "ytd" ? "year to date" : "three months"}`} height={170}
                 format={(value) => compactMoney(value)} formatTime={(t) => formatDate(t)} />}
           </div>
           <div>

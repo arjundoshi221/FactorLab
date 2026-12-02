@@ -138,13 +138,13 @@ it("shows every currency in the display currency and expands holdings inline wit
   render(<PortfolioGroups kind="themes" />);
   const table = await screen.findByRole("treegrid", { name: "PnL by theme" });
   // One section: the EUR group merges into the same theme; with no EUR rate it is flagged, never guessed.
-  const sections = within(table).getAllByRole("rowgroup").slice(1);
-  expect(sections.map(section => section.getAttribute("aria-label"))).toEqual(["USD, paper, simulated"]);
+  const sections = within(table).getAllByRole("rowgroup").filter(section => section.tagName === "TBODY");
+  expect(sections.map(section => section.getAttribute("aria-label"))).toEqual(["USD · paper · simulated"]);
   expect(within(sections[0]).getAllByText("447.00")).not.toHaveLength(0);
   expect(within(sections[0]).getAllByText("No FX rate")).not.toHaveLength(0);
   expect(screen.getByLabelText("Display currency")).toHaveValue("USD");
   expect(within(table).queryByText("AAPL")).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Expand AI (USD, paper, simulated)" }));
+  fireEvent.click(screen.getByRole("button", { name: "Expand AI" }));
   expect(within(table).getByText("AAPL")).toBeInTheDocument();
   const link = new URL(screen.getByRole("link", { name: "1 contributing order" }).getAttribute("href")!, "http://localhost");
   expect(link.searchParams.get("user_id")).toBe(A);
@@ -220,7 +220,7 @@ it("shortens a long excluded list to a count and sorts by any column", async () 
   const table = await screen.findByRole("treegrid", { name: "PnL by theme" });
   const note = within(table).getByText("Excludes 5 instruments (fees included)");
   expect(note).toHaveAttribute("title", expect.stringContaining("META"));
-  const names = () => within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "1").map(row => row.querySelector("strong")!.textContent);
+  const names = () => within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "1").map(row => row.querySelector(".pv-name__label")!.textContent);
   expect(names()).toEqual(["AI", "Loser"]);
   fireEvent.click(within(table).getByRole("button", { name: "Realized" }));
   expect(names()).toEqual(["Loser", "AI"]);
@@ -282,16 +282,15 @@ it("pivots tagged PnL by sector both ways, keeping the choice in the URL", async
     return { ok: true, json: async () => result };
   }));
   render(<PortfolioGroups kind="themes" />);
-  const add = await screen.findByLabelText("Add grouping level");
-  await waitFor(() => expect(within(add).getByRole("option", { name: "Sector" })).toBeInTheDocument());
-  fireEvent.change(add, { target: { value: "sector" } });
+  fireEvent.click(await screen.findByRole("button", { name: "Add row level" }));
+  fireEvent.click(await screen.findByRole("button", { name: /^Sector/ }));
   expect(new URLSearchParams(window.location.search).get("group")).toBe("theme,sector");
   await waitFor(() => expect(requests.some(request => request.includes("/pnl/themes") && request.includes("dims=sector"))).toBe(true));
 
   // Theme › Sector: each theme opens into sector subtotals.
   const table = await screen.findByRole("treegrid", { name: "PnL by theme" });
   await waitFor(() => expect(within(table).getByRole("columnheader", { name: "Theme › Sector" })).toBeInTheDocument());
-  const level2 = () => within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "2").map(row => row.querySelector("strong")!.textContent);
+  const level2 = () => within(table).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "2").map(row => row.querySelector(".pv-name__label")!.textContent);
   expect(level2()).toEqual(["Energy", "Information Technology", "Information Technology"]);
 
   // Sector › Theme: sectors become the rows, combining both themes' tech holdings.
@@ -300,10 +299,11 @@ it("pivots tagged PnL by sector both ways, keeping the choice in the URL", async
   const bySector = await screen.findByRole("treegrid", { name: "PnL by sector" });
   const techRow = within(bySector).getAllByRole("row").find(row => row.getAttribute("aria-level") === "1" && row.textContent?.startsWith("Information Technology"))!;
   expect(techRow).toHaveTextContent("15.00");
-  expect(within(bySector).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "2").map(row => row.querySelector("strong")!.textContent)).toEqual(["AI", "AI", "Value"]);
+  expect(within(bySector).getAllByRole("row").filter(row => row.getAttribute("aria-level") === "2").map(row => row.querySelector(".pv-name__label")!.textContent)).toEqual(["AI", "AI", "Value"]);
 
   // Strategy as a third level; then remove Sector to return to the default (no group= in the URL).
-  fireEvent.change(screen.getByLabelText("Add grouping level"), { target: { value: "strategy" } });
+  fireEvent.click(screen.getByRole("button", { name: "Add row level" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Strategy/ }));
   expect(new URLSearchParams(window.location.search).get("group")).toBe("sector,theme,strategy");
   fireEvent.click(screen.getByRole("button", { name: "Remove Strategy" }));
   fireEvent.click(screen.getByRole("button", { name: "Remove Sector" }));

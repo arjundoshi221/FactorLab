@@ -19,6 +19,8 @@ interface Env {
   IBKR_VNC_PASSWORD?: SecretBinding;
   // Optional IBKR Flex Web Service token (statement history for ingest-broker).
   IBKR_FLEX_TOKEN?: SecretBinding;
+  // Optional password of ClickHouse user mcp_reader (the read-only MCP server).
+  CLICKHOUSE_MCP_PASSWORD?: SecretBinding;
   UPSTOX_REDIRECT_URL: string;
   SCHWAB_CALLBACK_URL: string;
   // Comma-separated pooled Schwab accounts; `primary` is always included.
@@ -470,7 +472,7 @@ async function runtimeSecrets(request: Request, env: Env): Promise<Response> {
   const accounts = schwabAccounts(env);
   const [
     clickhousePassword, clickhouseHash, eodhdKey, factorlabApiKey, schwabPool,
-    ibkrPaperPassword, ibkrLivePassword, ibkrVncPassword, ibkrFlexToken,
+    ibkrPaperPassword, ibkrLivePassword, ibkrVncPassword, ibkrFlexToken, clickhouseMcpPassword,
   ] = await Promise.all([
     env.CLICKHOUSE_PASSWORD.get(),
     env.CLICKHOUSE_PASSWORD_SHA256.get(),
@@ -481,6 +483,7 @@ async function runtimeSecrets(request: Request, env: Env): Promise<Response> {
     optionalSecret(env.IBKR_LIVE_PASSWORD),
     optionalSecret(env.IBKR_VNC_PASSWORD),
     optionalSecret(env.IBKR_FLEX_TOKEN),
+    optionalSecret(env.CLICKHOUSE_MCP_PASSWORD),
   ]);
   const accessToken = valid && record ? await decryptAccessToken(env, record) : null;
   const schwab = schwabPool[0];  // primary keeps the legacy fields below
@@ -501,6 +504,7 @@ async function runtimeSecrets(request: Request, env: Env): Promise<Response> {
       IBKR_LIVE_PASSWORD: ibkrLivePassword,
       IBKR_VNC_PASSWORD: ibkrVncPassword,
       IBKR_FLEX_TOKEN: ibkrFlexToken,
+      CLICKHOUSE_MCP_PASSWORD: clickhouseMcpPassword,
       ...pooledTokens,
     },
     upstox: record ? {
