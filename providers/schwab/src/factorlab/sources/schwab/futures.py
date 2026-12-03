@@ -272,10 +272,12 @@ def _contract_rows(
             dated.append((expiry, symbol, item))
     dated.sort()
     if root.horizon_months:
-        # Every live contract to the horizon; no active contract needed, so a root's
+        # Every live contract whose contract month falls within the horizon (the months
+        # discovery quotes): a Dec 2031 contract is in a five-year horizon from Dec 2026
+        # even though it expires after Dec 2. No active contract needed, so a root's
         # candidates may span several captures.
-        limit = add_months(today, root.horizon_months)
-        kept = [row for row in dated if row[0] <= limit]
+        end = add_months(today, root.horizon_months)
+        kept = [row for row in dated if _contract_month(row[1]) <= (end.year, end.month)]
     else:
         kept = _from_active(dated, active)[: root.depth]
     for expiry, symbol, item in kept:
@@ -290,6 +292,11 @@ def _contract_rows(
             multiplier=multiplier or 1,
             tick_size=_price(quote.get("tick")) or None,
         )
+
+
+def _contract_month(symbol: str) -> tuple[int, int]:
+    parsed = parse_contract(symbol)
+    return (parsed[1], parsed[2]) if parsed else (9999, 12)
 
 
 def _from_active(

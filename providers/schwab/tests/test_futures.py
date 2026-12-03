@@ -202,17 +202,38 @@ def test_horizon_candidates_cover_every_cycle_month_to_the_horizon() -> None:
 
 
 def test_horizon_discovery_keeps_every_live_contract_to_the_horizon() -> None:
-    # FETCHED is 2026-09-14, so the horizon ends 2031-09-14. The expiring September
-    # contract is kept even though December is active: the whole curve is recorded.
+    # FETCHED is 2026-09-14, so the horizon's last contract month is September 2031. The
+    # expiring October 2026 contract is kept even though November is active: the whole
+    # curve is recorded.
     payload = {
         "/CLV26": future("/CLV26", date(2026, 9, 22)),
         "/CLX26": future("/CLX26", date(2026, 10, 20), active=True),
         "/CLU31": future("/CLU31", date(2031, 8, 20)),
-        "/CLV31": future("/CLV31", date(2031, 9, 22)),  # past the horizon
+        "/CLV31": future("/CLV31", date(2031, 9, 22)),  # October 2031: past the horizon
         "/CLQ26": future("/CLQ26", date(2026, 8, 20)),  # expired
     }
     rows = normalize_futures_contracts(capture(payload, roots=[CL5.to_mapping()]))
     assert [r.ref.alias_value for r in rows] == ["/CLV26", "/CLX26", "/CLU31"]
+
+
+def test_horizon_keeps_the_last_month_even_when_it_expires_after_the_day() -> None:
+    # 2026-12-03: /NQZ31 is the fifth year's December contract but expires 2031-12-19.
+    nq = FuturesRoot("/NQ", "XCME", "index_future", "HMUZ", horizon_months=60)
+    payload = {
+        "/NQZ26": future("/NQZ26", date(2026, 12, 18), active=True),
+        "/NQZ30": future("/NQZ30", date(2030, 12, 20)),
+        "/NQZ31": future("/NQZ31", date(2031, 12, 19)),
+    }
+    raw = RawCapture(
+        body=json.dumps(payload).encode(),
+        request_key="test",
+        transport="http",
+        fetched_at=datetime(2026, 12, 3, 18, 0, tzinfo=UTC),
+        metadata={"roots": [nq.to_mapping()]},
+    )
+    rows = normalize_futures_contracts(raw)
+    assert [r.ref.alias_value for r in rows] == ["/NQZ26", "/NQZ30", "/NQZ31"]
+    assert candidate_symbols(nq, date(2026, 12, 3))[-1] == "/NQZ31"
 
 
 def test_contract_plan_splits_a_horizon_root_too_long_for_one_request() -> None:
