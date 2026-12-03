@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { Futures, structure } from "./Futures";
+import { Futures, markPrice, structure } from "./Futures";
 import type { FuturesContract, FuturesResponse } from "../futuresTypes";
 
 const contract = (symbol: string, expiry: string, last: number | null, extra: Partial<FuturesContract> = {}): FuturesContract => ({
@@ -48,6 +48,19 @@ function stub(body: unknown, points = 3) {
     }) };
   }));
 }
+
+it("marks a contract inside its market, falling back to the previous settlement", () => {
+  // /NQZ27 on 2026-12-03: a stale 31,488.75 print against a 28,759.75 / 29,155.25 market.
+  expect(markPrice(contract("/NQZ27", "2027-12-17", 31488.75, { bid: 28759.75, ask: 29155.25, settlement_prev: 28794.75 }))).toBe(28957.5);
+  expect(markPrice(contract("/NQZ26", "2026-12-18", 27619.75, { bid: 27619.5, ask: 27620 }))).toBe(27619.75);
+  // An untraded back month with a one-sided quote is valued at its settlement.
+  expect(markPrice(contract("/NQZ28", "2028-12-15", null, { bid: 34400, settlement_prev: 30583.25 }))).toBe(30583.25);
+  expect(markPrice(contract("/NQZ30", "2030-12-20", null))).toBeNull();
+  expect(structure([
+    contract("/NQZ26", "2026-12-18", 27619.75, { bid: 27619.5, ask: 27620 }),
+    contract("/NQZ27", "2027-12-17", 31488.75, { bid: 28759.75, ask: 29155.25 }),
+  ])?.spread).toBeCloseTo(28957.5 / 27619.75 - 1, 9);
+});
 
 it("labels contango and backwardation from front to back", () => {
   expect(structure(snapshot.items[1].contracts)?.label).toBe("Contango");

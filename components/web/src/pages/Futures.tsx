@@ -45,8 +45,18 @@ const pct = (value: number | null) =>
 const monthLabel = (expiry: string) => `${MONTHS[Number(expiry.slice(5, 7)) - 1]} ${expiry.slice(2, 4)}`;
 const pointLabel = (t: string, daily: boolean) => daily ? t : `${NY_TIME.format(new Date(t))} ET`;
 
-/** The price a contract is valued at: the last trade, else the previous settlement. */
-const markPrice = (contract: FuturesContract) => contract.last ?? contract.settlement_prev;
+/**
+ * The price a contract is valued at. With a two-sided quote: the last trade while it sits
+ * inside the bid/ask, else the mid (a back month's last can be a stale odd print far from
+ * the market). Without one: the last trade, else the previous settlement, which the
+ * exchange publishes for every listed month, traded or not.
+ */
+export const markPrice = ({ last, bid, ask, settlement_prev }: FuturesContract): number | null => {
+  if (bid !== null && ask !== null && ask >= bid) {
+    return last !== null && last >= bid && last <= ask ? last : (bid + ask) / 2;
+  }
+  return last ?? settlement_prev;
+};
 
 export function structure(contracts: FuturesContract[]): { label: string; spread: number } | null {
   const priced = contracts.filter((c) => markPrice(c) !== null);
@@ -195,9 +205,12 @@ function SeriesChart({ contract, range }: { contract: FuturesContract; range: Fu
 }
 
 function TermCurve({ root }: { root: FuturesRoot }) {
-  const points = root.contracts.filter((c) => c.last !== null).map((c) => ({ t: c.expiry, value: c.last as number }));
+  const points = root.contracts.flatMap((c) => {
+    const value = markPrice(c);
+    return value === null ? [] : [{ t: c.expiry, value }];
+  });
   return <figure className="futures-term">
-    <figcaption>Term structure · last by expiry</figcaption>
+    <figcaption>Term structure · mark by expiry (last inside bid/ask, else mid, else previous settle)</figcaption>
     <AreaChart points={points} label={`${root.root} term structure`} height={240} format={(value) => price(Number(value.toPrecision(8)))} formatTime={monthLabel} />
   </figure>;
 }
