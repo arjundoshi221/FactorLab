@@ -42,20 +42,25 @@ const signed = (value: number | null, digits = 2) =>
   value === null ? "—" : `${value > 0 ? "+" : ""}${value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: 6 })}`;
 const pct = (value: number | null) =>
   value === null ? "—" : `${value > 0 ? "+" : ""}${(value * 100).toFixed(2)}%`;
-const monthLabel = (expiry: string) => `${MONTHS[Number(expiry.slice(5, 7)) - 1]} ${expiry.slice(2, 4)}`;
+/** "Dec 2026": a two-digit year reads as a day of the month. */
+const monthLabel = (expiry: string) => `${MONTHS[Number(expiry.slice(5, 7)) - 1]} ${expiry.slice(0, 4)}`;
 const pointLabel = (t: string, daily: boolean) => daily ? t : `${NY_TIME.format(new Date(t))} ET`;
 
+/** A two-sided quote wider than this (of its mid) is not a market: far months often show 0.01 / 64.80. */
+const MAX_SPREAD = 0.01;
+
 /**
- * The price a contract is valued at. With a two-sided quote: the last trade while it sits
- * inside the bid/ask, else the mid (a back month's last can be a stale odd print far from
- * the market). Without one: the last trade, else the previous settlement, which the
- * exchange publishes for every listed month, traded or not.
+ * The price a contract is valued at. With a tight two-sided quote, the live market: the last
+ * trade while it sits inside the bid/ask, else the mid. Otherwise the previous settlement,
+ * the exchange's official mark for every listed month, traded or not (a thin month's last
+ * can be a stale odd print, and its quote junk). Only without a settlement the last trade.
  */
 export const markPrice = ({ last, bid, ask, settlement_prev }: FuturesContract): number | null => {
-  if (bid !== null && ask !== null && ask >= bid) {
-    return last !== null && last >= bid && last <= ask ? last : (bid + ask) / 2;
+  if (bid !== null && ask !== null && bid > 0 && ask >= bid) {
+    const mid = (bid + ask) / 2;
+    if ((ask - bid) / mid <= MAX_SPREAD) return last !== null && last >= bid && last <= ask ? last : mid;
   }
-  return last ?? settlement_prev;
+  return settlement_prev ?? last;
 };
 
 export function structure(contracts: FuturesContract[]): { label: string; spread: number } | null {
@@ -210,7 +215,7 @@ function TermCurve({ root }: { root: FuturesRoot }) {
     return value === null ? [] : [{ t: c.expiry, value }];
   });
   return <figure className="futures-term">
-    <figcaption>Term structure · mark by expiry (last inside bid/ask, else mid, else previous settle)</figcaption>
+    <figcaption>Term structure · mark by expiry (live price in a tight market, else previous settlement)</figcaption>
     <AreaChart points={points} label={`${root.root} term structure`} height={240} format={(value) => price(Number(value.toPrecision(8)))} formatTime={monthLabel} />
   </figure>;
 }

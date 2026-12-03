@@ -49,17 +49,20 @@ function stub(body: unknown, points = 3) {
   }));
 }
 
-it("marks a contract inside its market, falling back to the previous settlement", () => {
-  // /NQZ27 on 2026-12-03: a stale 31,488.75 print against a 28,759.75 / 29,155.25 market.
-  expect(markPrice(contract("/NQZ27", "2027-12-17", 31488.75, { bid: 28759.75, ask: 29155.25, settlement_prev: 28794.75 }))).toBe(28957.5);
-  expect(markPrice(contract("/NQZ26", "2026-12-18", 27619.75, { bid: 27619.5, ask: 27620 }))).toBe(27619.75);
-  // An untraded back month with a one-sided quote is valued at its settlement.
-  expect(markPrice(contract("/NQZ28", "2028-12-15", null, { bid: 34400, settlement_prev: 30583.25 }))).toBe(30583.25);
+it("marks a contract at its live market only when the quote is tight, else at its settlement", () => {
+  // Live /NQ and /CL quotes, 2026-12-03.
+  expect(markPrice(contract("/NQZ26", "2026-12-18", 27619.75, { bid: 27619.5, ask: 27620, settlement_prev: 27415 }))).toBe(27619.75);
+  expect(markPrice(contract("/CLH29", "2029-02-20", 72.57, { bid: 67.01, ask: 67.49, settlement_prev: 67.95 }))).toBeCloseTo(67.25, 9);
+  // A stale print against a 1.4%-wide market, and a junk 0.01 / 64.80 quote: the settlement.
+  expect(markPrice(contract("/NQZ27", "2027-12-17", 31488.75, { bid: 28759.75, ask: 29155.25, settlement_prev: 28794.75 }))).toBe(28794.75);
+  expect(markPrice(contract("/CLF31", "2030-12-17", 63.9, { bid: 0.01, ask: 64.8, settlement_prev: 62.8 }))).toBe(62.8);
+  expect(markPrice(contract("/CLQ29", "2029-07-20", 67, { bid: 54.76, settlement_prev: 66.71 }))).toBe(66.71);
+  expect(markPrice(contract("/X", "2030-12-20", 61, { bid: 0.01, ask: 64.8 }))).toBe(61);
   expect(markPrice(contract("/NQZ30", "2030-12-20", null))).toBeNull();
   expect(structure([
     contract("/NQZ26", "2026-12-18", 27619.75, { bid: 27619.5, ask: 27620 }),
-    contract("/NQZ27", "2027-12-17", 31488.75, { bid: 28759.75, ask: 29155.25 }),
-  ])?.spread).toBeCloseTo(28957.5 / 27619.75 - 1, 9);
+    contract("/NQZ27", "2027-12-17", 31488.75, { bid: 28759.75, ask: 29155.25, settlement_prev: 28794.75 }),
+  ])?.spread).toBeCloseTo(28794.75 / 27619.75 - 1, 9);
 });
 
 it("labels contango and backwardation from front to back", () => {
@@ -78,7 +81,7 @@ it("charts the front contract's own history with the contract table", async () =
   expect(await screen.findByTestId("series-line")).toBeInTheDocument();
   expect(screen.getByText(/\/ESZ26 · expires 2026-12-18 · last trade per 15 minutes/)).toBeInTheDocument();
   expect(seriesCalls).toEqual(["/hub/api/v1/us/futures/%2FESZ26/series?range=5d"]);
-  expect(within(screen.getByRole("group", { name: "Expiry" })).getByRole("button", { name: "Dec 26" }))
+  expect(within(screen.getByRole("group", { name: "Expiry" })).getByRole("button", { name: "Dec 2026" }))
     .toHaveAttribute("aria-pressed", "true");
   const rows = within(screen.getByRole("table", { name: "Contracts" })).getAllByRole("row");
   expect(rows).toHaveLength(4);
@@ -90,7 +93,7 @@ it("charts the front contract's own history with the contract table", async () =
 it("selects an expiry and range through the URL", async () => {
   stub(snapshot);
   render(<Futures />);
-  fireEvent.click(await screen.findByRole("button", { name: "Mar 27" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Mar 2027" }));
   expect(new URLSearchParams(window.location.search).get("contract")).toBe("/ESH27");
   expect(await screen.findByText(/\/ESH27 · expires 2027-03-19/)).toBeInTheDocument();
 

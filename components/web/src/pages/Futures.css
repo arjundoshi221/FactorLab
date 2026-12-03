@@ -19,9 +19,10 @@
 .futures-shape strong { color: var(--ink); margin-right: 6px; }
 
 .futures-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin: 0 0 9px; }
-/* Up to 12 expiries: wrap instead of pushing the page sideways on phones. */
-.futures-controls .index-toggle { flex-wrap: wrap; }
-.futures-controls .index-toggle button { padding: 0 8px; font: 400 var(--fs-m) var(--mono); }
+/* Up to 60 expiries (five years of monthlies): wrap onto as many rows as needed. The shared
+   toggle has a fixed one-row height, so the group grows here and each button keeps a row's. */
+.futures-controls .index-toggle { flex-wrap: wrap; height: auto; min-height: var(--control); }
+.futures-controls .index-toggle button { height: calc(var(--control) - 6px); padding: 0 8px; font: 400 var(--fs-m) var(--mono); }
 
 .futures-charts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 8px; margin: 0 0 8px; }
 .futures-term { margin: 0; padding: 12px; border: 1px solid var(--line); background: var(--panel); }
