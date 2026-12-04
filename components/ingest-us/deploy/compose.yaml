@@ -115,6 +115,8 @@ services:
       FACTORLAB_MONITOR_ADDR: ${FACTORLAB_MONITOR_ADDR:-}
       FACTORLAB_COMPONENT: ingest-us
       FACTORLAB_SERVICE: fundamentals-us
+      # SEC fair-access contact (not a credential); from production.env.
+      EDGAR_USER_AGENT: ${EDGAR_USER_AGENT:-}
       FACTORLAB_LOG_DIR: /var/log/factorlab/ingest-us
     depends_on:
       bootstrap:

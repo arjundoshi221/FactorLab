@@ -74,8 +74,10 @@ to stand on.
 
 ## Rollout
 
-1. Add the `EDGAR_USER_AGENT` secret (for example `FactorLab admin@<domain>`) to the
-   `ingest-us` runtime secrets.
+1. Set `EDGAR_USER_AGENT` (the SEC contact string, for example `FactorLab admin@<domain>`)
+   in `/opt/factorlab/deploy/production.env`. The `fundamentals-us` fragment passes it
+   through as an environment variable; it is a contact, not a credential, so it does not
+   go through the Cloudflare secrets store. The first trial bakes it into the live model.
 2. Apply Wave 18 on the VPS, then `factorlab-db repartition apply --wave 18 --yes`
    ([runbook](../operations/clickhouse-memory.md#repartition-wave-18-fundamentals));
    deploys never migrate.
