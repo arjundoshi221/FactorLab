@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import contextlib
 from datetime import UTC
 from pathlib import Path
@@ -271,3 +272,31 @@ def test_every_wave_on_disk_is_selectable(capsys):
     assert f"wave_{newest:02d}_" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         migration.main(["plan", "--through-wave", str(newest + 1)])
+
+
+def test_apply_only_selects_named_migrations(monkeypatch, capsys):
+    monkeypatch.setattr(
+        migration,
+        "create_client",
+        lambda: pytest.fail("dry-run must not connect to ClickHouse"),
+    )
+    argv = ["apply", "--phase", "schema", "--through-wave", "1", "--dry-run"]
+    assert migration.main([*argv, "--only", "wave_01_schema"]) == 0
+    output = capsys.readouterr().out
+    assert "wave_01_schema" in output
+    assert "wave_00_schema" not in output
+
+
+def test_apply_only_rejects_unknown_migration():
+    args = argparse.Namespace(
+        phase="schema",
+        through_wave=0,
+        dry_run=True,
+        yes=False,
+        lock_timeout=10,
+        source_database="factorlab",
+        only=["m2"],
+    )
+    item = migration.Migration("m1", 0, "schema", Path("m1"), "SELECT 1", "sum")
+    with pytest.raises(migration.MigrationError, match="--only"):
+        migration.command_apply(object(), args, [item])

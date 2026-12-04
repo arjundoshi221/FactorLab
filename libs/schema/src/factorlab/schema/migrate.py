@@ -437,8 +437,24 @@ def command_status(client: Any, migrations: Sequence[Migration]) -> None:
         print(f"wave {item.wave} {item.phase:<8} {item.migration_id:<28} {state}{suffix}")
 
 
+def apply_selection(migrations: Sequence[Migration], args: argparse.Namespace) -> list[Migration]:
+    """Phase/wave selection, narrowed to `--only` IDs when given.
+
+    `--only` applies named migrations without sweeping in earlier ones held back on
+    purpose (e.g. a pending wave 16 while wave 18 goes in).
+    """
+    chosen = list(selected_migrations(migrations, args.phase, args.through_wave))
+    only: set[str] = set(getattr(args, "only", None) or [])
+    if not only:
+        return chosen
+    unknown = sorted(only - {item.migration_id for item in chosen})
+    if unknown:
+        raise MigrationError(f"--only names no migration in this selection: {unknown}")
+    return [item for item in chosen if item.migration_id in only]
+
+
 def command_apply(client: Any, args: argparse.Namespace, migrations: Sequence[Migration]) -> None:
-    chosen = selected_migrations(migrations, args.phase, args.through_wave)
+    chosen = apply_selection(migrations, args)
     if not chosen:
         raise MigrationError("no migration files match the requested phase and wave")
     if args.dry_run:
@@ -525,6 +541,12 @@ def build_parser() -> argparse.ArgumentParser:
     apply.add_argument("--yes", action="store_true", help="confirm ClickHouse mutations")
     apply.add_argument("--dry-run", action="store_true", help="print selection without connecting")
     apply.add_argument("--lock-timeout", type=int, default=3600)
+    apply.add_argument(
+        "--only",
+        action="append",
+        metavar="MIGRATION_ID",
+        help="apply only these migrations (repeatable), e.g. wave_18_schema_research_coverage",
+    )
 
     validate = subparsers.add_parser("validate", help="run preflight and data-quality gates")
     validate.add_argument("--through-wave", required=True, type=int, choices=waves)
@@ -541,7 +563,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         if args.command == "apply" and args.dry_run:
             print_plan(
-                selected_migrations(migrations, args.phase, args.through_wave),
+                apply_selection(migrations, args),
                 args.phase,
                 args.through_wave,
             )

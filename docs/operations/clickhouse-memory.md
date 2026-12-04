@@ -83,8 +83,10 @@ their sorting keys collapse a quarter and the year-to-date value ending on the s
 Wave 18 adds `*_v18` copies partitioned by year (`toYear(filing_date)`, `toYear(period_end)`)
 with the corrected keys (F-052). Do it before `fundamentals-us` first writes:
 
-1. `factorlab-db migrate apply --phase schema --through-wave 18 --yes` (also creates
-   `research.coverage`).
+1. `factorlab-db migrate apply --phase schema --through-wave 18 --only
+   wave_18_schema_fundamentals_partitions --only wave_18_schema_research_coverage --yes`
+   (also creates `research.coverage`). `--only` keeps held-back earlier waves (10, 16)
+   out of the run; without it every pending wave up to 18 is applied.
 2. Stop `fundamentals-us` if it is running (nothing else writes these tables).
 3. `factorlab-db repartition plan --wave 18`, then `repartition apply --wave 18 --yes`.
    `--wave` defaults to 16, so the bars runbook above is unchanged.

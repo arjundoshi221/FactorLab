@@ -34,7 +34,8 @@ applied by a reviewed, operator-run migration; the `schema-migrator` component's
 - `factorlab-db migrate ...` = `migrate.main`, also
   [migrate_clickhouse_v2.py](../../scripts/migrate_clickhouse_v2.py):
   `plan [--phase] [--through-wave]`, `status`,
-  `apply --phase schema|backfill|rbac --through-wave N [--yes] [--dry-run] [--lock-timeout 3600]`,
+  `apply --phase schema|backfill|rbac --through-wave N [--only MIGRATION_ID ...] [--yes] [--dry-run] [--lock-timeout 3600]`
+  (`--only` narrows the selection to named migrations, so held-back earlier waves stay pending),
   `validate --through-wave N`; global `--source-database`.
 - `factorlab-db repartition plan|apply --yes` = [repartition.py](src/factorlab/schema/repartition.py):
   copies `market.bars` and `meta.session_coverage` onto the Wave 16 yearly partitions
