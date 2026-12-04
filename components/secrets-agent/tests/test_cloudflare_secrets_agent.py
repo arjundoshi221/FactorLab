@@ -309,7 +309,12 @@ def test_mcp_reader_user_profile_constraints_quota_and_grants(tmp_path, monkeypa
     assert user.findtext("quota") == "mcp_reader"
     assert user.find("access_management") is None
     grants = [query.text for query in user.findall("grants/query")]
-    assert grants == [f"GRANT SELECT ON {database}.*" for database in MCP_GRANTED_DATABASES]
+    assert grants == [
+        *(f"GRANT SELECT ON {database}.*" for database in MCP_GRANTED_DATABASES),
+        "GRANT SELECT ON system.parts",
+        "GRANT SELECT ON system.tables",
+        "GRANT SELECT ON system.columns",
+    ]
 
     profile = root.find("profiles/mcp_reader")
     assert profile is not None

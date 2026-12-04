@@ -82,6 +82,9 @@ MCP_READER_DATABASES = (
     "meta",
     "research",
 )
+# Catalog metadata the MCP tools read (list_tables: sizes and row counts; describe_table:
+# columns). Metadata only; the data grants above still decide which tables can be read.
+MCP_READER_SYSTEM_TABLES = ("parts", "tables", "columns")
 
 # Defaults for LLM-written SQL. ClickHouse has a 4.5 GiB server cap and an OOM history.
 _MCP_READER_PROFILE = """    <mcp_reader>
@@ -124,6 +127,9 @@ def _mcp_reader_user_xml(password_hash: str) -> str:
     grants = "".join(
         f"        <query>GRANT SELECT ON {database}.*</query>\n"
         for database in MCP_READER_DATABASES
+    ) + "".join(
+        f"        <query>GRANT SELECT ON system.{table}</query>\n"
+        for table in MCP_READER_SYSTEM_TABLES
     )
     return f"""    <mcp_reader>
       <password_sha256_hex>{password_hash}</password_sha256_hex>

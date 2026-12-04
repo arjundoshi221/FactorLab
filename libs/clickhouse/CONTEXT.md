@@ -33,7 +33,8 @@ None (library). Public API re-exported from `factorlab.clickhouse`:
 - `version(timestamp)`: monotonic nanosecond `ReplacingMergeTree` version.
 - `decoded_text(value)`: FixedString bytes to `str`, NULs stripped.
 - `validate_select(sql)`: accepts one SELECT/WITH query (no `SETTINGS`, `FORMAT`,
-  `INTO`, `EXPLAIN` or write keywords outside literals/comments) and strips one trailing
+  `INTO`, `EXPLAIN` or write keywords outside literals/comments; `system.<table>` names are
+  allowed, `SYSTEM` statements are not) and strips one trailing
   semicolon; raises `UnsafeQueryError` with a message safe to show. Used by
   `scripts/read_clickhouse.py` and the api's MCP server. It is a guard, not the barrier:
   callers must also run with server-side `readonly`.

@@ -41,5 +41,12 @@ def test_accepts_literals_comments_and_one_terminal_semicolon():
     )
 
 
+def test_system_database_names_are_allowed_but_system_statements_are_not():
+    assert validate_select("SELECT name FROM system.tables WHERE database = 'market'")
+    assert validate_select("SELECT * FROM SYSTEM . columns")
+    with pytest.raises(UnsafeQueryError):
+        validate_select("SELECT 1 FROM t WHERE x IN (SYSTEM FLUSH LOGS)")
+
+
 def test_unsafe_query_error_is_a_value_error():
     assert issubclass(UnsafeQueryError, ValueError)

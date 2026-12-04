@@ -35,7 +35,14 @@ FORBIDDEN_KEYWORDS = (
     "KILL",
     "EXPLAIN",
 )
-_FORBIDDEN = re.compile(r"\b(?:" + "|".join(FORBIDDEN_KEYWORDS) + r")\b", re.IGNORECASE)
+# SYSTEM is a statement keyword, but `system.<table>` names a database: allow the latter
+# (the server's grants decide which system tables are readable).
+_FORBIDDEN = re.compile(
+    r"\b(?:"
+    + "|".join(k if k != "SYSTEM" else r"SYSTEM(?!\s*\.)" for k in FORBIDDEN_KEYWORDS)
+    + r")\b",
+    re.IGNORECASE,
+)
 
 
 class UnsafeQueryError(ValueError):
