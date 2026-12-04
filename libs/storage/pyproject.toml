@@ -8,6 +8,7 @@ dependencies = [
     "factorlab-clickhouse",
     "factorlab-ingest",
     "factorlab-calendars",
+    "factorlab-fundamentals",
     "pandas>=2.1",
     "tzdata>=2024.1",   # zoneinfo keys on hosts without a system tz database
 ]
@@ -17,6 +18,7 @@ factorlab-core = { workspace = true }
 factorlab-clickhouse = { workspace = true }
 factorlab-ingest = { workspace = true }
 factorlab-calendars = { workspace = true }
+factorlab-fundamentals = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.25"]

@@ -37,6 +37,7 @@ from factorlab.ingest.datasets.common import (
 )
 from factorlab.ingest.datasets.fundamentals import (
     CompanyRequest,
+    FinancialStatementsSource,
     FundamentalFilingRecord,
     FundamentalsSink,
     LineItemRecord,
@@ -90,6 +91,9 @@ class DatasetSpec:
     # `source` is part of every target table's sort key, so providers' rows coexist.
     # Shadow bindings of datasets without it normalize and count but never write.
     source_keyed: bool = False
+    # The abstract capability class every source of this dataset must subclass
+    # (ADR-0019); None for datasets that predate the capability layer.
+    capability: type | None = None
 
 
 DATASETS: dict[str, DatasetSpec] = {
@@ -184,6 +188,7 @@ DATASETS: dict[str, DatasetSpec] = {
             sink_protocol=FundamentalsSink,
             sink_method="write_fundamentals",
             requires_alias=False,  # issuers are EntityRefs (CIK), resolved by the DB service
+            capability=FinancialStatementsSource,
         ),
         DatasetSpec(
             id="broker.snapshot",

@@ -27,7 +27,8 @@
    "isin": null,
    "cusip": null,
    "figi": null
-  }
+  },
+  "accepted_at": null
  },
  {
   "_type": "FundamentalFilingRecord",
@@ -57,7 +58,8 @@
    "isin": null,
    "cusip": null,
    "figi": null
-  }
+  },
+  "accepted_at": null
  },
  {
   "_type": "FundamentalFilingRecord",
@@ -87,7 +89,8 @@
    "isin": null,
    "cusip": null,
    "figi": null
-  }
+  },
+  "accepted_at": null
  },
  {
   "_type": "LineItemRecord",

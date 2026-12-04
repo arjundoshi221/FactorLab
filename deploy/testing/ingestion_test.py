@@ -29,7 +29,11 @@ SERVICES = {
 ALL_SERVICES = dict(SERVICES)
 # Service-only scopes: add one new service and leave the unit's running services alone
 # (they join the protected list). The service may be absent from the live model.
-SERVICE_SCOPES = {"futures-us": "ingest-us", "indexes-us": "ingest-us"}
+SERVICE_SCOPES = {
+    "futures-us": "ingest-us",
+    "indexes-us": "ingest-us",
+    "fundamentals-us": "ingest-us",
+}
 DAEMONS = [name for name in SERVICES if name != "ingest-political"]
 PROTECTED = [
     "factorlab-api-1",

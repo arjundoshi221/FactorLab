@@ -33,7 +33,7 @@ def test_us_scope_persists_and_protects_other_writers(runner, tmp_path):
         runner.configure_scope(tmp_path, "ingest-india", planning=False)
 
 
-@pytest.mark.parametrize("service", ["futures-us", "indexes-us"])
+@pytest.mark.parametrize("service", ["futures-us", "indexes-us", "fundamentals-us"])
 def test_service_scope_adds_one_service_and_protects_its_unit(runner, tmp_path, service):
     runner.configure_scope(tmp_path, service, planning=True)
     assert {service: "ingest-us"} == runner.SERVICES

@@ -21,8 +21,32 @@ import pytest
 import requests as http
 
 from factorlab.ingest.datasets import DATASETS
+from factorlab.ingest.datasets.fundamentals import (
+    FinancialStatementsSource,
+    FundamentalFilingRecord,
+    LineItemRecord,
+)
 from factorlab.ingest.registry import load_providers, registered, source_for
 from factorlab.testkit import conformance as kit
+
+
+def _check_statements(cls: Any, name: str, records: list[Any]) -> None:
+    """FinancialStatementsSource contract (ADR-0019): what downstream mappers rely on."""
+    accessions = {r.accession_number for r in records if isinstance(r, FundamentalFilingRecord)}
+    for record in records:
+        if isinstance(record, LineItemRecord):
+            assert record.taxonomy in cls.taxonomies, f"{name}: undeclared {record.taxonomy}"
+            assert record.unit, f"{name}: {record.tag} has no unit"
+            if accessions:  # a capture that carries headers carries every item's header
+                assert record.accession_number in accessions, f"{name}: orphan line item"
+        elif isinstance(record, FundamentalFilingRecord):
+            assert record.form_type, f"{name}: {record.accession_number} has no form"
+
+
+# Capability class -> record checks every implementation must pass on its fixtures.
+CAPABILITY_CHECKS: dict[type, Callable[[Any, str, list[Any]], None]] = {
+    FinancialStatementsSource: _check_statements,
+}
 
 
 def _source(provider: str, dataset_id: str, cls: type) -> Any:
@@ -85,6 +109,19 @@ def conformance_tests(provider: str) -> dict[str, Callable[..., Any]]:
                     assert record.resolution in cls.capabilities.resolutions, name
 
     @pytest.mark.parametrize(("key", "cls"), sources, ids=ids)
+    def test_capability_contract(key: tuple[str, str], cls: type, offline: None) -> None:
+        _, dataset_id = key
+        capability = DATASETS[dataset_id].capability
+        if capability is None:
+            pytest.skip(f"{dataset_id} predates the capability layer")
+        assert issubclass(cls, capability), f"{cls.__name__} must subclass {capability.__name__}"
+        check = CAPABILITY_CHECKS.get(capability)
+        source = _source(provider, dataset_id, cls)
+        for name, capture, _ in kit.cases(provider, dataset_id):
+            if check is not None:
+                check(cls, name, list(source.normalize(capture)))
+
+    @pytest.mark.parametrize(("key", "cls"), sources, ids=ids)
     def test_plan_honours_capabilities(key: tuple[str, str], cls: type) -> None:
         _, dataset_id = key
         source = _source(provider, dataset_id, cls)
@@ -104,4 +141,5 @@ def conformance_tests(provider: str) -> dict[str, Callable[..., Any]]:
         "test_every_source_has_fixtures": test_every_source_has_fixtures,
         "test_normalize_matches_fixtures_offline_and_deterministically": test_normalize_matches_fixtures_offline_and_deterministically,
         "test_plan_honours_capabilities": test_plan_honours_capabilities,
+        "test_capability_contract": test_capability_contract,
     }

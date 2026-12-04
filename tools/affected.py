@@ -105,6 +105,12 @@ def units() -> list[Unit]:
         dockerfile = (REPO / c.dockerfile).read_text(encoding="utf-8")
         if "COPY configs " in dockerfile:
             paths.append("configs/")
+        else:  # a component that copies only part of configs/ (api: configs/research)
+            paths.extend(
+                f"{line.split()[1].rstrip('/')}/"
+                for line in dockerfile.splitlines()
+                if line.startswith("COPY configs/")
+            )
         found.append(Unit(c.name, "python", root, c.package, tuple(sorted(paths))))
     found.append(Unit("platform", "platform", "deploy/", paths=("deploy/",)))
     for package_json in sorted(REPO.glob("cloudflare/*/package.json")):

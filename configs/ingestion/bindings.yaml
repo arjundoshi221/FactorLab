@@ -56,8 +56,9 @@ bindings:
   - {dataset: ref.legislators, market: USA, provider: congress_legislators, role: primary}
   - {dataset: alt.political_filings, market: USA, provider: house_clerk, role: primary}
   - {dataset: alt.political_trades, market: USA, provider: house_clerk, role: primary}
-  # Fundamentals (P8). New dataset; no production writer exists yet.
-  - {dataset: fundamentals.filings, market: USA, provider: edgar, role: shadow}   # -> primary
+  # Fundamentals (F-052): fundamentals-us (ingest-us) fetches the coverage list through
+  # the primary binding; any FinancialStatementsSource vendor can replace edgar here.
+  - {dataset: fundamentals.filings, market: USA, provider: edgar, role: primary}
   # ishares: IWV holdings as the Russell 3000 proxy and GICS sectors. universe-us writes
   # both as the authority its mounted config selects; these bindings serve generic runs.
   - {dataset: ref.universe_membership, market: USA, provider: ishares, role: shadow, priority: 90}

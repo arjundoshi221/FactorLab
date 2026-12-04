@@ -1,0 +1,13 @@
+# Coverage list (F-052, ADR-0019): which listings fundamentals, research documents,
+# Claude jobs and valuation models run for. Read by every planner through CoverageReader.
+#
+# reasons:
+#   holding         live IBKR positions (research.owned_listings)
+#   watchlist       research.coverage rows added from the Ticker page
+#   universe:<id>   current ref.universe_membership of a universe (Phase 6:
+#                   universe:sp100, then universe:r3k_iwv). Check raw-archive disk
+#                   headroom and part counts before each step
+#                   (docs/operations/clickhouse-memory.md).
+reasons:
+  - holding
+  - watchlist

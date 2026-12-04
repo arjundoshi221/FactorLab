@@ -20,6 +20,7 @@ members = [
     "factorlab-component-schema-migrator",
     "factorlab-component-secrets-agent",
     "factorlab-core",
+    "factorlab-fundamentals",
     "factorlab-indexes",
     "factorlab-ingest",
     "factorlab-orchestration",
@@ -623,6 +624,7 @@ dependencies = [
     { name = "factorlab-calendars" },
     { name = "factorlab-clickhouse" },
     { name = "factorlab-core" },
+    { name = "factorlab-fundamentals" },
     { name = "factorlab-indexes" },
     { name = "factorlab-runtime" },
     { name = "factorlab-schema" },
@@ -643,6 +645,7 @@ requires-dist = [
     { name = "factorlab-calendars", editable = "libs/calendars" },
     { name = "factorlab-clickhouse", editable = "libs/clickhouse" },
     { name = "factorlab-core", editable = "libs/core" },
+    { name = "factorlab-fundamentals", editable = "libs/fundamentals" },
     { name = "factorlab-indexes", editable = "libs/indexes" },
     { name = "factorlab-runtime", editable = "libs/runtime" },
     { name = "factorlab-schema", editable = "libs/schema" },
@@ -753,6 +756,7 @@ source = { editable = "components/ingest-us" }
 dependencies = [
     { name = "factorlab-calendars" },
     { name = "factorlab-core" },
+    { name = "factorlab-fundamentals" },
     { name = "factorlab-indexes" },
     { name = "factorlab-ingest" },
     { name = "factorlab-orchestration" },
@@ -773,6 +777,7 @@ dependencies = [
 requires-dist = [
     { name = "factorlab-calendars", editable = "libs/calendars" },
     { name = "factorlab-core", editable = "libs/core" },
+    { name = "factorlab-fundamentals", editable = "libs/fundamentals" },
     { name = "factorlab-indexes", editable = "libs/indexes" },
     { name = "factorlab-ingest", editable = "libs/ingest" },
     { name = "factorlab-orchestration", editable = "libs/orchestration" },
@@ -853,6 +858,21 @@ dependencies = [
 requires-dist = [
     { name = "pydantic", specifier = ">=2.5" },
     { name = "pydantic-settings", specifier = ">=2.1" },
+]
+
+[[package]]
+name = "factorlab-fundamentals"
+version = "0.1.0"
+source = { editable = "libs/fundamentals" }
+dependencies = [
+    { name = "factorlab-core" },
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "factorlab-core", editable = "libs/core" },
+    { name = "pyyaml", specifier = ">=6.0" },
 ]
 
 [[package]]
@@ -1138,6 +1158,7 @@ dependencies = [
     { name = "factorlab-calendars" },
     { name = "factorlab-clickhouse" },
     { name = "factorlab-core" },
+    { name = "factorlab-fundamentals" },
     { name = "factorlab-ingest" },
     { name = "pandas" },
     { name = "tzdata" },
@@ -1148,6 +1169,7 @@ requires-dist = [
     { name = "factorlab-calendars", editable = "libs/calendars" },
     { name = "factorlab-clickhouse", editable = "libs/clickhouse" },
     { name = "factorlab-core", editable = "libs/core" },
+    { name = "factorlab-fundamentals", editable = "libs/fundamentals" },
     { name = "factorlab-ingest", editable = "libs/ingest" },
     { name = "pandas", specifier = ">=2.1" },
     { name = "tzdata", specifier = ">=2024.1" },

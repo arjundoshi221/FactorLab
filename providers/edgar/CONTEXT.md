@@ -15,7 +15,8 @@ The rest of the package is a library over `www.sec.gov`, `data.sec.gov` and `eft
 
 ## Entry points
 
-- `EdgarCompanyFacts` (`provider = "edgar"`, `dataset = "fundamentals.filings"`). It makes one unit per `CompanyRef` in a `CompanyRequest`.
+- `EdgarCompanyFacts(FinancialStatementsSource)` (`provider = "edgar"`, `dataset = "fundamentals.filings"`, `taxonomies = {us-gaap, ifrs-full, dei}`; ADR-0019). Per `CompanyRef` it plans a `companyfacts:<CIK>` unit (XBRL facts) and a `submissions:<CIK>` unit (filing headers with exact `acceptanceDateTime` as `accepted_at`, forms in `FINANCIAL_FORMS`). `changed_since(companies, since)` reads each filer's submissions and reports the padded CIKs with a filing accepted after `since` (unreadable counts as changed).
+- `EdgarTickerMap(IssuerIdentifierSource)` ([ticker_map.py](src/factorlab/sources/edgar/ticker_map.py)): `lookup(symbols)` from `company_tickers_exchange.json`, fetched once per instance; dashed tickers also answer to the dotted form (`BRK-B` / `BRK.B`).
 - Run it through the component: `factorlab-ingest-us engine run --dataset fundamentals.filings --market USA --cik 320193:AAPL --dry-run`. The `--cik` format is `<cik>[:<ticker>]`.
 - Library: `EdgarClient().get_www / get_data / get_search`, `get_company_facts`, `get_submissions`, `get_quarterly_index`, `resolve_cik`, `search`.
 
@@ -37,10 +38,10 @@ The rest of the package is a library over `www.sec.gov`, `data.sec.gov` and `eft
 ## Data
 
 - `source` is `edgar`. `source_channel` is `<instance>:companyfacts`. Unit names are `companyfacts:<10-digit CIK>`.
-- Binding in [bindings.yaml](../../configs/ingestion/bindings.yaml): `{dataset: fundamentals.filings, market: USA, provider: edgar, role: shadow}   # -> primary`
-- The tables are `fundamentals.filings` and `fundamentals.line_items`. They have no `source` in the key, so the shadow normalizes and counts only. No production writer exists yet.
+- Binding in [bindings.yaml](../../configs/ingestion/bindings.yaml): `{dataset: fundamentals.filings, market: USA, provider: edgar, role: primary}`. The production writer is `ingest-us`'s `fundamentals-us` service (F-052), for the coverage list only.
+- The tables are `fundamentals.filings` and `fundamentals.line_items` (Wave 18 layout after the repartition).
 - Records: `issuer=EntityRef("cik", <padded cik>, "issuer", entityName)`, plus an optional ticker `issuer_hint`. `period_type` is `annual` for FY, `quarterly` for Q1 to Q4, and `other` otherwise. `is_amendment` is true when the form ends in `/A`. `filing_url` points at the Archives folder.
-- Company facts carry only the filed date, so the sink stamps `filed_at` and `accepted_at` at midnight UTC and `statement` is `unclassified` (07 §15.1).
+- Company facts carry only the filed date; the submissions unit supplies `accepted_at`, and the sink merges the two headers per filing (a field one feed leaves empty keeps the stored value). Filings older than the submissions `recent` block (about 1,000 filings) keep midnight UTC of the filing date. `statement` stays `unclassified` on reported line items.
 
 ## Dependencies and contracts
 

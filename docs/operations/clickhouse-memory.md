@@ -75,3 +75,18 @@ Run during a weekend, when no market is open:
 4. Start the writers again. The `*_v16` tables hold the pre-swap data as the rollback.
    Swapping back is `EXCHANGE TABLES market.bars AND market.bars_v16` (same for
    coverage), with writers stopped. Drop the `*_v16` tables after a week of normal running.
+
+## Repartition (Wave 18, fundamentals)
+
+`fundamentals.filings` and `fundamentals.line_items` (Wave 5) are partitioned by month and
+their sorting keys collapse a quarter and the year-to-date value ending on the same day.
+Wave 18 adds `*_v18` copies partitioned by year (`toYear(filing_date)`, `toYear(period_end)`)
+with the corrected keys (F-052). Do it before `fundamentals-us` first writes:
+
+1. `factorlab-db migrate apply --phase schema --through-wave 18 --yes` (also creates
+   `research.coverage`).
+2. Stop `fundamentals-us` if it is running (nothing else writes these tables).
+3. `factorlab-db repartition plan --wave 18`, then `repartition apply --wave 18 --yes`.
+   `--wave` defaults to 16, so the bars runbook above is unchanged.
+4. Start `fundamentals-us`. The `*_v18` names keep the pre-swap rows as the rollback;
+   drop them after a week.

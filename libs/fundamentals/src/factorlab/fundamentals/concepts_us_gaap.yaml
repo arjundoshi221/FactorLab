@@ -1,0 +1,459 @@
+# Canonical metric -> ordered us-gaap (or dei) tag candidates (F-052).
+#
+# For each period the first candidate the filer reported wins, so put the most specific,
+# most widely used tag first. Fields:
+#   statement: income | balance | cashflow
+#   kind:      duration (flows, over a period) | instant (balances, at a date)
+#   unit:      currency | per_share | shares | ratio
+#   additive:  duration values that sum across quarters (default true). Weighted share
+#              counts are not: no year-to-date differences and no TTM sums for them.
+#   tags:      ordered candidates; bare names are us-gaap, otherwise "<taxonomy>:<name>".
+#   formula:   fallback when no tag is reported for a period: a list of [sign, metric]
+#              terms on the same basis and period. `partial: true` lets missing terms
+#              count as zero as long as the first term is present.
+#
+# Changing this file changes standardized output: bump MAPPING_VERSION in mapper.py so the
+# change is recorded in ref.dataset_versions and derived.computations.
+
+metrics:
+  # ── income statement ──────────────────────────────────────────────────────────
+  revenue:
+    statement: income
+    kind: duration
+    unit: currency
+    tags:
+      - Revenues
+      - RevenueFromContractWithCustomerExcludingAssessedTax
+      - RevenueFromContractWithCustomerIncludingAssessedTax
+      - SalesRevenueNet
+      - SalesRevenueGoodsNet
+      - SalesRevenueServicesNet
+      - RevenuesNetOfInterestExpense
+  cost_of_revenue:
+    statement: income
+    kind: duration
+    unit: currency
+    tags:
+      - CostOfRevenue
+      - CostOfGoodsAndServicesSold
+      - CostOfGoodsSold
+      - CostOfServices
+      - CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization
+  gross_profit:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [GrossProfit]
+    formula: [[1, revenue], [-1, cost_of_revenue]]
+  rd_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags:
+      - ResearchAndDevelopmentExpense
+      - ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost
+  sga_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [SellingGeneralAndAdministrativeExpense]
+    formula: [[1, ga_expense], [1, selling_marketing_expense]]
+    partial: true
+  ga_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [GeneralAndAdministrativeExpense]
+  selling_marketing_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [SellingAndMarketingExpense, MarketingAndAdvertisingExpense]
+  operating_expenses:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [OperatingExpenses]
+  operating_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [OperatingIncomeLoss]
+    formula: [[1, gross_profit], [-1, operating_expenses]]
+  interest_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags:
+      - InterestExpense
+      - InterestExpenseNonoperating
+      - InterestExpenseDebt
+      - InterestAndDebtExpense
+  interest_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [InvestmentIncomeInterest, InvestmentIncomeInterestAndDividend]
+  other_nonoperating_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [NonoperatingIncomeExpense, OtherNonoperatingIncomeExpense]
+  pretax_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags:
+      - IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+      - IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments
+      - IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic
+  income_tax:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [IncomeTaxExpenseBenefit]
+  net_income_continuing:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [IncomeLossFromContinuingOperations]
+  net_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags:
+      - NetIncomeLoss
+      - NetIncomeLossAvailableToCommonStockholdersBasic
+      - ProfitLoss
+  net_income_to_common:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [NetIncomeLossAvailableToCommonStockholdersBasic, NetIncomeLoss]
+  eps_basic:
+    statement: income
+    kind: duration
+    unit: per_share
+    tags: [EarningsPerShareBasic, EarningsPerShareBasicAndDiluted]
+  eps_diluted:
+    statement: income
+    kind: duration
+    unit: per_share
+    tags: [EarningsPerShareDiluted, EarningsPerShareBasicAndDiluted]
+  shares_basic_weighted:
+    statement: income
+    kind: duration
+    unit: shares
+    additive: false
+    tags: [WeightedAverageNumberOfSharesOutstandingBasic, WeightedAverageNumberOfShareOutstandingBasicAndDiluted]
+  shares_diluted_weighted:
+    statement: income
+    kind: duration
+    unit: shares
+    additive: false
+    tags: [WeightedAverageNumberOfDilutedSharesOutstanding, WeightedAverageNumberOfShareOutstandingBasicAndDiluted]
+  dividends_per_share:
+    statement: income
+    kind: duration
+    unit: per_share
+    tags: [CommonStockDividendsPerShareDeclared, CommonStockDividendsPerShareCashPaid]
+  ebit:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, operating_income]]
+  ebitda:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, operating_income], [1, d_and_a]]
+
+  # ── balance sheet ─────────────────────────────────────────────────────────────
+  cash:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags:
+      - CashAndCashEquivalentsAtCarryingValue
+      - CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+      - Cash
+  short_term_investments:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags:
+      - ShortTermInvestments
+      - MarketableSecuritiesCurrent
+      - AvailableForSaleSecuritiesDebtSecuritiesCurrent
+  receivables:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [AccountsReceivableNetCurrent, ReceivablesNetCurrent]
+  inventory:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [InventoryNet]
+  other_current_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherAssetsCurrent, PrepaidExpenseAndOtherAssetsCurrent]
+  current_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [AssetsCurrent]
+  ppe_net:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags:
+      - PropertyPlantAndEquipmentNet
+      - PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization
+  operating_lease_rou_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OperatingLeaseRightOfUseAsset]
+  goodwill:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Goodwill]
+  intangibles:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [IntangibleAssetsNetExcludingGoodwill, FiniteLivedIntangibleAssetsNet]
+  long_term_investments:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [LongTermInvestments, MarketableSecuritiesNoncurrent]
+  other_noncurrent_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherAssetsNoncurrent]
+  total_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Assets]
+  payables:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [AccountsPayableCurrent, AccountsPayableAndAccruedLiabilitiesCurrent]
+  accrued_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [AccruedLiabilitiesCurrent]
+  deferred_revenue_current:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [ContractWithCustomerLiabilityCurrent, DeferredRevenueCurrent]
+  short_term_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [DebtCurrent, LongTermDebtAndCapitalLeaseObligationsCurrent]
+    formula: [[1, current_portion_long_term_debt], [1, short_term_borrowings]]
+    partial: true
+  current_portion_long_term_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [LongTermDebtCurrent]
+  short_term_borrowings:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [ShortTermBorrowings, CommercialPaper]
+  current_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [LiabilitiesCurrent]
+  long_term_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [LongTermDebtNoncurrent, LongTermDebtAndCapitalLeaseObligations]
+  operating_lease_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OperatingLeaseLiability, OperatingLeaseLiabilityNoncurrent]
+  other_noncurrent_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherLiabilitiesNoncurrent]
+  total_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Liabilities]
+    formula: [[1, liabilities_and_equity], [-1, total_equity]]
+  liabilities_and_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [LiabilitiesAndStockholdersEquity]
+  common_stock_and_apic:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [CommonStocksIncludingAdditionalPaidInCapital, AdditionalPaidInCapitalCommonStock]
+  retained_earnings:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [RetainedEarningsAccumulatedDeficit]
+  treasury_stock:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [TreasuryStockValue, TreasuryStockCommonValue]
+  shareholders_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [StockholdersEquity]
+  minority_interest:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [MinorityInterest]
+  total_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, StockholdersEquity]
+  shares_outstanding:
+    statement: balance
+    kind: instant
+    unit: shares
+    tags: [CommonStockSharesOutstanding, "dei:EntityCommonStockSharesOutstanding"]
+  total_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: []
+    formula: [[1, long_term_debt], [1, short_term_debt]]
+    partial: true
+  net_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: []
+    formula: [[1, total_debt], [-1, cash], [-1, short_term_investments]]
+    partial: true
+
+  # ── cash flow statement ───────────────────────────────────────────────────────
+  cfo:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags:
+      - NetCashProvidedByUsedInOperatingActivities
+      - NetCashProvidedByUsedInOperatingActivitiesContinuingOperations
+  d_and_a:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags:
+      - DepreciationDepletionAndAmortization
+      - DepreciationAmortizationAndAccretionNet
+      - DepreciationAndAmortization
+      - Depreciation
+  sbc:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [ShareBasedCompensation, AllocatedShareBasedCompensationExpense]
+  change_receivables:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [IncreaseDecreaseInAccountsReceivable]
+  change_inventory:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [IncreaseDecreaseInInventories]
+  change_payables:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [IncreaseDecreaseInAccountsPayable]
+  capex:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags:
+      - PaymentsToAcquirePropertyPlantAndEquipment
+      - PaymentsToAcquireProductiveAssets
+      - PaymentsForCapitalImprovements
+  acquisitions:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [PaymentsToAcquireBusinessesNetOfCashAcquired]
+  cfi:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags:
+      - NetCashProvidedByUsedInInvestingActivities
+      - NetCashProvidedByUsedInInvestingActivitiesContinuingOperations
+  dividends_paid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [PaymentsOfDividends, PaymentsOfDividendsCommonStock]
+  buybacks:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [PaymentsForRepurchaseOfCommonStock]
+  debt_issued:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [ProceedsFromIssuanceOfLongTermDebt, ProceedsFromIssuanceOfDebt]
+  debt_repaid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [RepaymentsOfLongTermDebt, RepaymentsOfDebt]
+  cff:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags:
+      - NetCashProvidedByUsedInFinancingActivities
+      - NetCashProvidedByUsedInFinancingActivitiesContinuingOperations
+  income_taxes_paid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [IncomeTaxesPaidNet, IncomeTaxesPaid]
+  interest_paid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [InterestPaidNet, InterestPaid]
+  fcf:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, cfo], [-1, capex]]

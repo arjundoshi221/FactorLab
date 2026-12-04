@@ -1,0 +1,15 @@
+{
+ "request_key": "submissions:0000320193",
+ "transport": "http",
+ "fetched_at": "2026-09-24T03:00:00+00:00",
+ "source_url": "https://data.sec.gov/submissions/CIK0000320193.json",
+ "content_type": "application/json",
+ "status_code": 200,
+ "headers": {},
+ "metadata": {
+  "cik": "0000320193",
+  "ticker": "AAPL",
+  "country": "US"
+ },
+ "body_b64": "eyJjaWsiOiAiMzIwMTkzIiwgImVudGl0eVR5cGUiOiAib3BlcmF0aW5nIiwgIm5hbWUiOiAiQXBwbGUgSW5jLiIsICJ0aWNrZXJzIjogWyJBQVBMIl0sICJleGNoYW5nZXMiOiBbIk5hc2RhcSJdLCAiZmlsaW5ncyI6IHsicmVjZW50IjogeyJhY2Nlc3Npb25OdW1iZXIiOiBbIjAwMDAzMjAxOTMtMjYtMDAwMDkwIiwgIjAwMDAzMjAxOTMtMjYtMDAwMDg1IiwgIjAwMDAzMjAxOTMtMjYtMDAwMDcxIiwgIjAwMDAzMjAxOTMtMjYtMDAwMDgwIiwgIjAwMDAzMjAxOTMtMjUtMDAwMDc5Il0sICJmaWxpbmdEYXRlIjogWyIyMDI2LTA4LTA1IiwgIjIwMjYtMDctMzEiLCAiMjAyNi0wOC0wMSIsICIyMDI2LTAyLTAyIiwgIjIwMjUtMTAtMzEiXSwgInJlcG9ydERhdGUiOiBbIjIwMjYtMDgtMDMiLCAiMjAyNi0wNy0zMSIsICIyMDI2LTA2LTI3IiwgIjIwMjUtMDktMjciLCAiMjAyNS0wOS0yNyJdLCAiYWNjZXB0YW5jZURhdGVUaW1lIjogWyIyMDI2LTA4LTA1VDE4OjMwOjAyLjAwMFoiLCAiMjAyNi0wNy0zMVQyMDozMToxMC4wMDBaIiwgIjIwMjYtMDgtMDFUMTA6MDE6MzYuMDAwWiIsICIyMDI2LTAyLTAyVDIxOjA1OjAwLjAwMFoiLCAiMjAyNS0xMC0zMVQxMDowMTo0NC4wMDBaIl0sICJmb3JtIjogWyI0IiwgIjgtSyIsICIxMC1RIiwgIjEwLUsvQSIsICIxMC1LIl0sICJpdGVtcyI6IFsiIiwgIjIuMDIsOS4wMSIsICIiLCAiIiwgIiJdLCAicHJpbWFyeURvY3VtZW50IjogWyJ4c2xGMzQ1WDA1L3drLWZvcm00LnhtbCIsICJhYXBsLTIwMjYwNzMxLmh0bSIsICJhYXBsLTIwMjYwNjI3Lmh0bSIsICJhYXBsLTIwMjUwOTI3YS5odG0iLCAiYWFwbC0yMDI1MDkyNy5odG0iXX0sICJmaWxlcyI6IFtdfX0="
+}

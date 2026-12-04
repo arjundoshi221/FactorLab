@@ -31,13 +31,16 @@ class Response:
 
 
 class Session:
-    def __init__(self, body):
+    def __init__(self, body, submissions=None):
         self.body = body
+        self.submissions = submissions if submissions is not None else _case("aapl_submissions")
         self.agents = []
 
     def get(self, url, headers=None, timeout=None):
         self.agents.append((headers or {}).get("User-Agent"))
-        return Response(self.body if "CIK0000320193" in url else b"{}", 200)
+        if "CIK0000320193" not in url:
+            return Response(b"{}", 200)
+        return Response(self.submissions if "/submissions/" in url else self.body, 200)
 
 
 def _source(session, agent="FactorLab research@example.com"):
@@ -46,10 +49,12 @@ def _source(session, agent="FactorLab research@example.com"):
     )
 
 
+def _case(name):
+    return {n: c for n, c, _ in kit.cases("edgar", "fundamentals.filings")}[name].body
+
+
 def _facts():
-    return {n: c for n, c, _ in kit.cases("edgar", "fundamentals.filings")}[
-        "aapl_companyfacts"
-    ].body
+    return _case("aapl_companyfacts")
 
 
 def test_unit_mapping():
@@ -87,8 +92,10 @@ def test_fundamentals_learn_the_cik_alias_then_resolve_by_it():
     session = Session(_facts())
     request = CompanyRequest("USA", (CompanyRef("320193", "AAPL"),))
     summary = run_binding(BINDING, _source(session), sinks, request)
-    assert (summary.status, summary.rows_written) == ("success", 8)
-    assert session.agents == ["FactorLab research@example.com"]
+    # companyfacts: 3 filings + 5 line items; submissions: 4 financial filings (the Form 4
+    # is skipped), one of them (the 8-K) not seen in company facts.
+    assert (summary.status, summary.rows_written) == ("success", 12)
+    assert session.agents == ["FactorLab research@example.com"] * 2
 
     [entity] = [e["entity_id"] for e in db.rows("ref.entities")]
     cik_alias = [a for a in db.rows("ref.identifier_aliases") if a["alias_kind"] == "cik"]
@@ -104,7 +111,13 @@ def test_fundamentals_learn_the_cik_alias_then_resolve_by_it():
         "Q3",
         date(2026, 6, 27),
     )
+    # Submissions add the exact acceptance time; company facts' fiscal period survives.
+    accepted = datetime(2026, 8, 1, 10, 1, 36, tzinfo=UTC)
+    assert (ten_q["accepted_at"], ten_q["filed_at"]) == (accepted, accepted)
     assert filings["0000320193-26-000080"]["is_amendment"] is True
+    eight_k = filings["0000320193-26-000085"]
+    assert (eight_k["form_type"], eight_k["fiscal_period"]) == ("8-K", None)
+    assert "0000320193-26-000090" not in filings  # Form 4 is out of scope
     eps = next(
         i
         for i in db.rows("fundamentals.line_items")
@@ -123,7 +136,11 @@ def test_fundamentals_learn_the_cik_alias_then_resolve_by_it():
     again = run_binding(
         BINDING, _source(Session(_facts())), sinks, CompanyRequest("USA", (CompanyRef("320193"),))
     )
-    assert (again.status, again.rows_written) == ("success", 8)
+    assert (again.status, again.rows_written) == ("success", 12)
+    # Re-reading company facts (no acceptance time) keeps the stored one.
+    assert {f["accession_number"]: f for f in db.rows("fundamentals.filings")}[
+        "0000320193-26-000071"
+    ]["accepted_at"] == accepted
 
 
 def test_unknown_issuer_is_parked():

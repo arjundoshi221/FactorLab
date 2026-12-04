@@ -41,6 +41,9 @@ applied by a reviewed, operator-run migration; the `schema-migrator` component's
   and swaps names with `EXCHANGE TABLES`. Refuses while either table had writes in the
   last 120 s; verifies the `FINAL` row count and a sort-key-plus-version hash before
   the swap. The `*_v16` names keep the pre-swap data until an operator drops them.
+  `--wave 18` (default 16) swaps `fundamentals.filings` / `fundamentals.line_items`
+  onto their Wave 18 yearly tables instead (F-052); each `Swap` names its wave and
+  `swaps_for(wave)` selects them.
 - `codegen.main` via [generate_clickhouse_v2_schema.py](../../scripts/generate_clickhouse_v2_schema.py).
 
 ## Configuration and secrets

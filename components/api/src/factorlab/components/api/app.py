@@ -38,8 +38,10 @@ from factorlab.components.api.catalog_query import (
 )
 from factorlab.components.api.collection_plan import CACHE as COLLECTION_PLAN_CACHE
 from factorlab.components.api.collection_plan import CollectionPlan, build_collection_plan
+from factorlab.components.api.coverage import router as coverage_router
 from factorlab.components.api.docker_images import DockerImagesResponse, read_docker_images_snapshot
 from factorlab.components.api.flex_sync import router as flex_sync_router
+from factorlab.components.api.fundamentals import router as fundamentals_router
 from factorlab.components.api.futures import router as futures_router
 from factorlab.components.api.hub import HubOverview, HubOverviewService, HubRepository
 from factorlab.components.api.indexes import router as indexes_router
@@ -177,6 +179,8 @@ app.include_router(us_router, prefix="/hub/api/v1/us", tags=["hub-us"])
 app.include_router(indexes_router, prefix="/hub/api/v1/us", tags=["hub-us"])
 app.include_router(futures_router, prefix="/hub/api/v1/us", tags=["hub-us"])
 app.include_router(instruments_router, prefix="/hub/api/v1/market-data", tags=["hub-market-data"])
+app.include_router(fundamentals_router, prefix="/hub/api/v1/market-data", tags=["hub-market-data"])
+app.include_router(coverage_router, prefix="/hub/api/v1/market-data", tags=["hub-market-data"])
 app.include_router(
     instrument_matrix_router, prefix="/hub/api/v1/market-data", tags=["hub-market-data"]
 )

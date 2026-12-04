@@ -35,6 +35,7 @@ SERVICE_COMPONENTS = {
     "ingest-us": "ingest-us",
     "indexes-us": "ingest-us",
     "futures-us": "ingest-us",
+    "fundamentals-us": "ingest-us",
     "ingest-india": "ingest-india",
     "ingest-political": "ingest-political",
     "ibkr-snapshot": "ingest-broker",

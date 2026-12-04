@@ -9,19 +9,23 @@ and needs ``ref.source_priorities``, which a full-universe scan should not depen
 
 from __future__ import annotations
 
-import hashlib
-import json
 from collections.abc import Iterator, Sequence
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID
 
-from factorlab.storage.clickhouse import _decoded_text, _version
+from factorlab.storage.clickhouse import _decoded_text
+from factorlab.storage.computations import ComputationLog
 
 INSERT_BATCH = 100_000
 
 
-class IndexStorage:
+class IndexStorage(ComputationLog):
+    input_query = (
+        "market.bars daily closes, ref.universe_membership, "
+        "ref.security_sector_history, fundamentals.shares_outstanding"
+    )
+
     def __init__(self, client: Any) -> None:
         self.client = client
 
@@ -102,79 +106,12 @@ class IndexStorage:
                 yield day, batch
 
     # -- outputs ----------------------------------------------------------------
-    def start_computation(
-        self, *, dataset: str, code_version: str, parameters: dict[str, Any]
-    ) -> UUID:
-        computation_id = uuid4()
-        now = datetime.now(UTC)
-        text = json.dumps(parameters, sort_keys=True, default=str)
-        self._insert(
-            "derived.computations",
-            [
-                {
-                    "computation_id": computation_id,
-                    "dataset": dataset,
-                    "code_version": code_version,
-                    "input_query": "market.bars daily closes, ref.universe_membership, "
-                    "ref.security_sector_history, fundamentals.shares_outstanding",
-                    "input_hash": hashlib.sha256(text.encode()).hexdigest(),
-                    "input_row_count": 0,
-                    "parameters": text,
-                    "row_count": 0,
-                    "started_at": now,
-                    "completed_at": None,
-                    "status": "running",
-                    "error": None,
-                    "version": _version(now),
-                    "ingested_at": now,
-                }
-            ],
-        )
-        self._started = (computation_id, dataset, code_version, text, now)
-        return computation_id
-
-    def finish_computation(
-        self, *, input_rows: int, rows: int, status: str, error: str | None = None
-    ) -> None:
-        computation_id, dataset, code_version, text, started = self._started
-        now = datetime.now(UTC)
-        self._insert(
-            "derived.computations",
-            [
-                {
-                    "computation_id": computation_id,
-                    "dataset": dataset,
-                    "code_version": code_version,
-                    "input_query": "market.bars daily closes, ref.universe_membership, "
-                    "ref.security_sector_history, fundamentals.shares_outstanding",
-                    "input_hash": hashlib.sha256(text.encode()).hexdigest(),
-                    "input_row_count": input_rows,
-                    "parameters": text,
-                    "row_count": rows,
-                    "started_at": started,
-                    "completed_at": now,
-                    "status": status,
-                    "error": error,
-                    "version": _version(now),
-                    "ingested_at": now,
-                }
-            ],
-        )
-
     def write_levels(self, rows: Sequence[dict[str, Any]]) -> None:
         self._insert("derived.index_levels", list(rows))
 
     def write_weights(self, rows: Sequence[dict[str, Any]]) -> None:
         for i in range(0, len(rows), INSERT_BATCH):
             self._insert("derived.index_weights", list(rows[i : i + INSERT_BATCH]))
-
-    def _insert(self, table: str, records: list[dict[str, Any]]) -> None:
-        if not records:
-            return
-        columns = list(records[0])
-        self.client.insert(
-            table, [[row[c] for c in columns] for row in records], column_names=columns
-        )
 
 
 __all__ = ["IndexStorage"]

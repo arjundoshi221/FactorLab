@@ -58,3 +58,11 @@ own `wave_NN_schema_<suffix>.sql`.
   live. `factorlab-db repartition apply --yes`, run with the bar and coverage writers
   stopped, copies the rows across, verifies them and swaps the names; see
   [the runbook](../../../../../../../../docs/operations/clickhouse-memory.md).
+- **Wave 18** (F-052): `wave_18_schema_fundamentals_partitions.sql` (hand-written)
+  adds `fundamentals.filings_v18` and `fundamentals.line_items_v18`, yearly partitions
+  with corrected keys (`filed_at` out of the filings key; `period_start` and
+  `dimensions` in the line-items key, so a quarter, its year-to-date value and the
+  standardized bases never collapse). Swap them in with
+  `factorlab-db repartition apply --wave 18 --yes`. `wave_18_schema_research_coverage.sql`
+  (generated, `FORWARD_TABLES`) adds `research.coverage`, the watchlist rows of the
+  coverage list.

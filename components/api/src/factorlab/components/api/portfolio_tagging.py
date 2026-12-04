@@ -74,7 +74,7 @@ class Assignment(BaseModel):
         return self
 
 
-def same_origin(request: Request) -> None:
+def same_origin(request: Request, what: str = "portfolio") -> None:
     """Cloudflare Access authenticates the shared workspace; reject cross-site writes."""
     from urllib.parse import urlsplit
 
@@ -82,7 +82,7 @@ def same_origin(request: Request) -> None:
     if request.headers.get("sec-fetch-site") == "cross-site" or (
         origin and urlsplit(origin).netloc != request.headers.get("host")
     ):
-        raise HTTPException(403, "Cross-site portfolio writes are not allowed")
+        raise HTTPException(403, f"Cross-site {what} writes are not allowed")
 
 
 class Book:

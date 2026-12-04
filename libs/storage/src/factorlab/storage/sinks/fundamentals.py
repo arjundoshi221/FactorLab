@@ -4,6 +4,12 @@ Issuer resolution: ``cik`` alias -> entity; otherwise the ticker hint -> the
 listing's security -> its issuer entity, after which the ``cik`` alias is
 attached (confidence ``medium``) so later runs resolve directly. Filing ids are
 minted here from the accession number (rule R5).
+
+Filing headers merge (F-052): feeds know different parts of a filing (SEC
+companyfacts knows the fiscal period, SEC submissions knows the acceptance time).
+A field a record leaves empty keeps the value already stored for that filing, so
+the order the feeds arrive in never erases anything. ``filed_at`` is the
+acceptance time when any feed has reported it, else midnight UTC of the filing date.
 """
 
 from __future__ import annotations
@@ -27,6 +33,17 @@ from factorlab.storage.clickhouse import _decimal, _version
 from factorlab.storage.sinks.identity import IdentityResolver
 
 REGULATOR = {"cik": "sec"}
+# Stored filing columns a new record may leave empty (read back for the merge).
+FILING_MERGE_COLUMNS = (
+    "form_type",
+    "period_end",
+    "period_type",
+    "fiscal_year",
+    "fiscal_period",
+    "accepted_at",
+    "filing_date",
+    "is_amendment",
+)
 
 
 def unit_class(unit: str) -> tuple[str, str | None]:
@@ -81,6 +98,41 @@ class FundamentalsSinkMixin:
             )
         return by_alias
 
+    def _stored_filings(self, ids: Sequence[UUID]) -> dict[UUID, dict[str, Any]]:
+        if not ids:
+            return {}
+        rows = self.client.query(
+            f"SELECT filing_id, {', '.join(FILING_MERGE_COLUMNS)} FROM fundamentals.filings FINAL "
+            "WHERE filing_id IN {ids:Array(UUID)}",
+            parameters={"ids": sorted(set(ids), key=str)},
+        ).result_rows
+        return {row[0]: dict(zip(FILING_MERGE_COLUMNS, row[1:], strict=True)) for row in rows}
+
+    @staticmethod
+    def _merged_filing(
+        row: FundamentalFilingRecord, stored: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        old = stored or {}
+        midnight = datetime.combine(row.filing_date, time(0), tzinfo=UTC)
+        accepted = row.accepted_at or old.get("accepted_at") or midnight
+        return {
+            "form_type": row.form_type or old.get("form_type") or "",
+            "filing_date": row.filing_date,
+            "period_end": row.period_end if row.period_end is not None else old.get("period_end"),
+            "period_type": (
+                row.period_type
+                if row.period_type != "other"
+                else (old.get("period_type") or "other")
+            ),
+            "fiscal_year": row.fiscal_year
+            if row.fiscal_year is not None
+            else old.get("fiscal_year"),
+            "fiscal_period": row.fiscal_period or old.get("fiscal_period"),
+            "filed_at": accepted,
+            "accepted_at": accepted,
+            "is_amendment": row.is_amendment or bool(old.get("is_amendment")),
+        }
+
     def write_fundamentals(
         self, rows: Sequence[FundamentalsRow], *, provenance: Provenance
     ) -> WriteResult:
@@ -88,6 +140,16 @@ class FundamentalsSinkMixin:
         entities = self._issuers(rows, provenance)
         now = datetime.now(UTC)
         filings, items, unresolved = [], [], []
+        stored = self._stored_filings(
+            [
+                filing_id(
+                    REGULATOR.get(row.issuer.alias_kind, row.issuer.alias_kind),
+                    row.accession_number,
+                )
+                for row in rows
+                if isinstance(row, FundamentalFilingRecord) and row.issuer in entities
+            ]
+        )
         for row in rows:
             entity = entities.get(row.issuer)
             if entity is None:
@@ -105,25 +167,15 @@ class FundamentalsSinkMixin:
                 "version": _version(now),
             }
             if isinstance(row, FundamentalFilingRecord):
-                # Company facts carry only the filing date; acceptance time is unknown.
-                filed_at = datetime.combine(row.filing_date, time(0), tzinfo=UTC)
                 filings.append(
                     {
                         **base,
-                        "form_type": row.form_type,
-                        "filing_date": row.filing_date,
-                        "period_end": row.period_end,
-                        "period_type": row.period_type,
-                        "fiscal_year": row.fiscal_year,
-                        "fiscal_period": row.fiscal_period,
-                        "filed_at": filed_at,
-                        "accepted_at": filed_at,
+                        **self._merged_filing(row, stored.get(fid)),
                         "accession_number": row.accession_number,
                         "amends_filing_id": None,
                         "original_filing_id": fid,
                         "amendment_seq": 0,
                         "is_amended": False,
-                        "is_amendment": row.is_amendment,
                         "filing_url": row.filing_url,
                     }
                 )
@@ -157,4 +209,4 @@ class FundamentalsSinkMixin:
         return WriteResult(written, len(unresolved), written)
 
 
-__all__ = ["FundamentalsSinkMixin", "unit_class"]
+__all__ = ["FILING_MERGE_COLUMNS", "FundamentalsSinkMixin", "unit_class"]

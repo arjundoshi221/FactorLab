@@ -36,6 +36,12 @@ def _futures(argv: list[str]) -> int | None:
     return main(argv)
 
 
+def _fundamentals(argv: list[str]) -> int | None:
+    from factorlab.components.ingest_us.fundamentals import main
+
+    return main(argv)
+
+
 def _engine(argv: list[str]) -> int:
     from factorlab.components.ingest_us.providers import PROVIDERS
     from factorlab.orchestration import cli as engine_cli
@@ -48,6 +54,9 @@ COMMANDS = {
     "universe": Command("resolve and publish the configured US universe", _universe),
     "indexes": Command("compute sector and composite indexes from daily closes", _indexes),
     "futures": Command("record US futures quotes and daily contract bars", _futures),
+    "fundamentals": Command(
+        "SEC statements and standardized fundamentals for the coverage list", _fundamentals
+    ),
     "engine": Command("provider-agnostic engine: validate, run, daemon, replay", _engine),
 }
 

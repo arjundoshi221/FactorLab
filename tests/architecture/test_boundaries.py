@@ -63,9 +63,19 @@ LIBRARY_LAYERS = {
     "runtime": {"core"},
     "ingest": {"core", "calendars", "runtime"},
     "schema": {"core", "clickhouse"},
-    "storage": {"core", "calendars", "clickhouse", "ingest"},
-    "orchestration": {"core", "calendars", "clickhouse", "runtime", "ingest", "storage", "schema"},
+    "storage": {"core", "calendars", "clickhouse", "ingest", "fundamentals"},
+    "orchestration": {
+        "core",
+        "calendars",
+        "clickhouse",
+        "runtime",
+        "ingest",
+        "storage",
+        "schema",
+        "fundamentals",
+    },
     "indexes": {"core"},
+    "fundamentals": {"core"},
 }
 # R8: what a provider may import from the workspace, and third-party stacks it may not.
 PROVIDER_LIBRARIES = {"core", "calendars", "ingest"}

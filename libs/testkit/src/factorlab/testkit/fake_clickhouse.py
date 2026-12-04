@@ -23,6 +23,16 @@ KEYS = {
     "ref.security_sector_history": ("classification", "listing_id", "effective_from"),
     "ref.sectors": ("classification", "sector_id"),
     "fundamentals.shares_outstanding": ("listing_id", "as_of_date", "source"),
+    # Wave 18 sort keys (F-052).
+    "fundamentals.filings": ("entity_id", "filing_id"),
+    "fundamentals.line_items": (
+        "entity_id",
+        "tag",
+        "period_end",
+        "period_start",
+        "filing_id",
+        "dimensions",
+    ),
     "market.futures_quotes": ("country_code", "contract_id", "source", "observed_at"),
     "ref.legislator_terms": ("bioguide_id", "term_start"),
     "alt.political_committees": ("committee_id", "effective_from"),
@@ -388,6 +398,16 @@ class FakeClickHouse:
                         if r["effective_to"] is None
                     ]
                 )
+        if sql.startswith("SELECT filing_id, ") and "FROM fundamentals.filings FINAL" in sql:
+            from factorlab.storage.sinks.fundamentals import FILING_MERGE_COLUMNS
+
+            return Result(
+                [
+                    (f["filing_id"], *(f[c] for c in FILING_MERGE_COLUMNS))
+                    for f in self.rows("fundamentals.filings")
+                    if f["filing_id"] in p["ids"]
+                ]
+            )
         if sql.startswith("SELECT filing_id, filing_year, filing_url FROM alt.political_filings"):
             found = sorted(
                 (

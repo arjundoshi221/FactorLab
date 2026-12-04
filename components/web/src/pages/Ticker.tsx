@@ -8,6 +8,7 @@ import { tickerHref } from "../shared/urlState";
 import type { Identity, PriceBar, PriceHistory, PriceRange } from "../instrumentTypes";
 import type { MatrixCell, MatrixPage } from "../matrixTypes";
 import { CellPill, MATRIX_API } from "./DataMatrix";
+import { Fundamentals } from "./TickerFundamentals";
 import "./Ticker.css";
 
 const API = "/hub/api/v1/market-data";
@@ -171,6 +172,7 @@ export function Ticker({ listingId }: { listingId: string }) {
       <Position listingId={listingId} cells={matrix.data?.items[0]?.cells ?? {}} />
       <About identity={identity.data!} matrix={matrix.data} />
     </div>
+    <Fundamentals listingId={listingId} />
     <p className="t-buildline">Listing {listingId} · <a href={`/market-data?kind=listing&id=${listingId}`}>Raw records &amp; provenance</a></p>
   </main>;
 }

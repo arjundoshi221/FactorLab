@@ -10,6 +10,7 @@ dependencies = [
     "factorlab-calendars",
     "factorlab-ingest",
     "factorlab-indexes",
+    "factorlab-fundamentals",
     "factorlab-storage",
     "factorlab-orchestration",
     "factorlab-provider-schwab",
@@ -30,6 +31,7 @@ factorlab-provider-ishares = { workspace = true }
 factorlab-core = { workspace = true }
 factorlab-runtime = { workspace = true }
 factorlab-indexes = { workspace = true }
+factorlab-fundamentals = { workspace = true }
 factorlab-calendars = { workspace = true }
 factorlab-ingest = { workspace = true }
 factorlab-storage = { workspace = true }

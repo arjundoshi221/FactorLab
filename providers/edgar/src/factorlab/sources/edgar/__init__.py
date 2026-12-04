@@ -47,6 +47,7 @@ __all__ = [
 # Dataset source for the provider-agnostic engine (07 §6, P8).
 from factorlab.ingest.registry import register_source
 from factorlab.sources.edgar.fundamentals_source import EdgarCompanyFacts
+from factorlab.sources.edgar.ticker_map import EdgarTickerMap
 
 register_source(EdgarCompanyFacts)
-__all__ += ["EdgarCompanyFacts"]
+__all__ += ["EdgarCompanyFacts", "EdgarTickerMap"]

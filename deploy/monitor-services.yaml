@@ -1,5 +1,7 @@
 api:
   interval_s: 30.0
+fundamentals-us:
+  interval_s: 60.0
 futures-us:
   interval_s: 60.0
 ibkr-flex-runner:

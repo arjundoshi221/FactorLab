@@ -24,6 +24,8 @@ RUN groupadd --system --gid 10001 factorlab \
       --home-dir /nonexistent --shell /usr/sbin/nologin factorlab \
  && mkdir -p /app/data && chown 10001:10001 /app/data
 COPY --from=build /opt/venv /opt/venv
+# Coverage policy read by the watchlist routes (F-052); same file as ingest-us.
+COPY configs/research /app/configs/research
 WORKDIR /app
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \

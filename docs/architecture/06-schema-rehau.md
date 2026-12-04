@@ -4790,3 +4790,55 @@ ENGINE = ReplacingMergeTree(version)
 PARTITION BY (broker_code, toYYYYMM(statement_to))
 ORDER BY (broker_code, account_id, statement_to, section, row_key);
 ```
+
+## Fundamentals partitions and research coverage (forward Wave 18)
+
+[F-052](../features/F-052-fundamentals-foundation.md) puts SEC EDGAR fundamentals into
+production. Two changes land together.
+
+**Yearly fundamentals tables (hand-written `wave_18_schema_fundamentals_partitions.sql`).**
+The §5 layouts above stay as the record of wave 5. `fundamentals.filings_v18` and
+`fundamentals.line_items_v18` have the same columns, partitioned by `toYear(filing_date)`
+and `toYear(period_end)` instead of by month. One company's full companyfacts history
+otherwise spans hundreds of monthly partitions, the part-count pattern of the 2026-10 OOM.
+Their sort keys are also corrected:
+
+- `line_items` orders by
+  `(entity_id, tag, period_end, ifNull(period_start, toDate(0)), filing_id, dimensions)`.
+  A 10-Q reports a flow tag for the same period end twice (three months and year to date),
+  and the wave 5 key collapsed the two on merge.
+- `filings` orders by `(entity_id, filing_id)`. The exact acceptance time arrives from the
+  submissions feed after the companyfacts feed, so `filed_at` cannot be part of the key.
+
+`factorlab-db repartition apply --wave 18 --yes` copies the live rows across, verifies
+them and swaps the names, as for wave 16.
+
+**Point in time for line items.** A reported line item is knowable at its filing's
+`accepted_at` (join on `filing_id`). Standardized rows (`tag_standard =
+'factorlab_standardized'`) carry the latest contributing filing as `filing_id` and that
+filing's `accepted_at` as `as_of_time`.
+
+### `research.coverage`
+
+The names FactorLab studies in depth: fundamentals history, estimates, research documents,
+LLM summaries and valuation models. Holdings are not stored here: the coverage reader
+unions this table with `research.owned_listings`. Rows are watchlist entries and other
+manual additions; universe-wide coverage (`universe:<id>`) is switched on in
+`configs/research/coverage.yaml`, not stored row by row. Removing a name writes a newer
+row with `active = false`.
+
+```sql
+CREATE TABLE research.coverage (
+    listing_id         UUID,
+    entity_id          Nullable(UUID),                -- issuer, denormalized for joins
+    reason             LowCardinality(String),        -- 'watchlist','manual'
+    active             Bool,
+    note               String,
+    added_by           LowCardinality(String),        -- app user id or 'system'
+    added_at           DateTime64(3, 'UTC'),
+    updated_at         DateTime64(3, 'UTC'),
+    version            UInt64
+)
+ENGINE = ReplacingMergeTree(version)
+ORDER BY (listing_id, reason);
+```

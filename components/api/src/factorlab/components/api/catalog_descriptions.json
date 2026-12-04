@@ -333,6 +333,24 @@
         "source": "'sec_edgar','eodhd','simplywall'"
       }
     },
+    "fundamentals.filings_v18": {
+      "columns": {
+        "accepted_at": "when regulator accepted",
+        "accession_number": "SEC-native",
+        "amendment_seq": "0 = original, 1 = first amendment, ...",
+        "amends_filing_id": "immediate predecessor in restatement chain",
+        "entity_id": "FK ref.entities",
+        "filed_at": "exact filing timestamp (acceptance when known)",
+        "filing_date": "when filed with regulator",
+        "fiscal_period": "'Q1','Q2','Q3','Q4','FY'",
+        "form_type": "'10-K','10-Q','8-K','20-F','40-F',...",
+        "is_amended": "has been superseded by a later filing",
+        "is_amendment": "this filing itself is an amendment",
+        "original_filing_id": "root of restatement chain (self if no amendments)",
+        "period_end": "reporting period end (for 10-K/Q)",
+        "period_type": "'annual','quarterly','ytd','ttm','other'"
+      }
+    },
     "fundamentals.line_items": {
       "columns": {
         "context_ref": "XBRL context",
@@ -342,6 +360,18 @@
         "statement": "'income','balance','cashflow','equity_changes','notes'",
         "tag": "'us-gaap:Revenues','us-gaap:NetIncomeLoss', or standardized 'revenue','net_income', 'ebitda','fcf','shares_diluted'",
         "tag_standard": "'us-gaap','ifrs','factorlab_standardized'",
+        "unit": "'currency','shares','ratio','count','usd_per_share'"
+      }
+    },
+    "fundamentals.line_items_v18": {
+      "columns": {
+        "context_ref": "XBRL context / frame",
+        "dimensions": "XBRL unit and segments as JSON",
+        "period_start": "for range items (Q revenue: start=Apr 1, end=Jun 30)",
+        "period_type": "'point','duration'",
+        "statement": "'income','balance','cashflow','unclassified',...",
+        "tag": "'us-gaap:Revenues', or standardized 'revenue'",
+        "tag_standard": "'us-gaap','ifrs-full','factorlab_standardized'",
         "unit": "'currency','shares','ratio','count','usd_per_share'"
       }
     },
@@ -728,6 +758,14 @@
         "rebalance_freq": "'quarterly','annual','continuous'",
         "universe_id": "'r3k','r1k','sp500','nifty50','nifty500','custom_watchlist'"
       }
+    },
+    "research.coverage": {
+      "columns": {
+        "added_by": "app user id or 'system'",
+        "entity_id": "issuer, denormalized for joins",
+        "reason": "'watchlist','manual'"
+      },
+      "description": "The names FactorLab studies in depth: fundamentals history, estimates, research documents, LLM summaries and valuation models. Holdings are not stored here: the coverage reader unions this table with research.owned_listings. Rows are watchlist entries and other manual additions; universe-wide coverage (universe:<id>) is switched on in configs/research/coverage.yaml, not stored row by row. Removing a name writes a newer row with active = false."
     },
     "research.owned_listings": {
       "description": "Research-time helper for joins against alt-data facts that key on listing_id. Wraps broker.positions_snapshot with a filter for resolved, held, live positions and takes the latest snapshot per listing."

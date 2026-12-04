@@ -7,6 +7,8 @@
 !providers/
 !components/*/pyproject.toml
 !components/api/
+# The coverage policy (F-052), shared with ingest-us's fundamentals-us.
+!configs/research/
 **/__pycache__
 **/*.pyc
 **/tests

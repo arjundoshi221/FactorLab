@@ -11,6 +11,7 @@ entry points, so a provider that is not listed cannot start writing.
 from __future__ import annotations
 
 import importlib
+import inspect
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -51,6 +52,14 @@ class Registry:
         if not (isinstance(settings_model, type) and issubclass(settings_model, ProviderSettings)):
             raise RegistryError(f"{cls.__name__}.settings_model must subclass ProviderSettings")
         spec = DATASETS[dataset_id]
+        if spec.capability is not None:
+            if not issubclass(cls, spec.capability):
+                raise RegistryError(
+                    f"{cls.__name__} serves {dataset_id} but does not subclass "
+                    f"{spec.capability.__name__} (ADR-0019)"
+                )
+            if inspect.isabstract(cls):
+                raise RegistryError(f"{cls.__name__} leaves abstract methods unimplemented")
         if spec.has_resolution and not cls.capabilities.resolutions:
             raise RegistryError(f"{cls.__name__} serves {dataset_id} but declares no resolutions")
         key = (provider, dataset_id)

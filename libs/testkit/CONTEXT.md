@@ -97,3 +97,5 @@ A change here only affects CI and local test runs; roll back with a normal rever
   network, and determinism is checked by normalizing each capture twice.
 - `test_plan_honours_capabilities` requires every `source_channel` to start with
   `<instance>:`, stricter than the engine (which also accepts the bare instance).
+
+**Capability checks (F-052, ADR-0019):** `test_capability_contract` runs `CAPABILITY_CHECKS` for sources that subclass a capability ABC (`FinancialStatementsSource`: taxonomy declared, unit present, no line item without its filing, form present). `FakeClickHouse` keys `fundamentals.filings` by `(entity_id, filing_id)` and `fundamentals.line_items` by the Wave 18 key, and answers the filings-merge read.

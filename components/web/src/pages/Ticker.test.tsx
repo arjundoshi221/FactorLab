@@ -18,6 +18,8 @@ const matrix = {
   } }],
   total: 1, limit: 1, offset: 0, generated_at: "", expected_sessions: {}, unavailable: [],
 };
+const fundamentals = { kind: "listing", id: ID, entity_id: "e", symbol: "ABBV", name: "AbbVie Inc", basis: "quarter", as_of: "2026-10-30T00:00:00Z", known_at: null, mapping: "us-gaap-1", currency: null, periods: [], labels: [], statements: [], chart: [] };
+const coverage = { listing_id: ID, symbol: "ABBV", covered: true, reasons: ["holding"], policy: ["holding", "watchlist"], watchlist: false, note: "", added_at: null, updated_at: null, fundamentals_supported: true };
 const response = (body: unknown) => ({ ok: true, json: async () => body });
 
 beforeEach(() => window.history.replaceState(null, "", `/market-data/tickers/${ID}`));
@@ -26,7 +28,7 @@ afterEach(() => vi.unstubAllGlobals());
 it("shows the price, stats, position and links instead of database tables", async () => {
   const fetcher = vi.fn(async (url: string) => {
     const range = new URL(url, "http://x").searchParams.get("range");
-    return response(url.includes("/prices") ? prices(range!) : url.includes("/matrix") ? matrix : identity);
+    return response(url.includes("/prices") ? prices(range!) : url.includes("/matrix") ? matrix : url.includes("/fundamentals") ? fundamentals : url.includes("/coverage/") ? coverage : identity);
   });
   vi.stubGlobal("fetch", fetcher);
   render(<Ticker listingId={ID} />);
@@ -39,6 +41,8 @@ it("shows the price, stats, position and links instead of database tables", asyn
   expect(await within(position).findByText("IBKR U1")).toBeInTheDocument();
   expect(within(position).getByRole("link", { name: "Ledger →" })).toHaveAttribute("href", `/portfolio/trades?listing_id=${ID}`);
   expect(screen.queryByText(/ref\.listings/)).not.toBeInTheDocument();
+  const fundamentalsPanel = await screen.findByRole("region", { name: "Fundamentals" });
+  expect(await within(fundamentalsPanel).findByRole("button", { name: "☆ Add to watchlist" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "3M" }));
   await waitFor(() => expect(fetcher).toHaveBeenCalledWith(expect.stringContaining("/prices?range=3m"), expect.anything()));
   expect(window.location.search).toBe("?range=3m");

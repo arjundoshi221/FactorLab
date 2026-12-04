@@ -20,6 +20,18 @@
 .tk-related a { text-decoration: none; }
 .tk-related a:hover { color: var(--accent); border-color: var(--accent-line); }
 
+/* Fundamentals: a per-period chart of one metric, then one statement table. */
+.tk-fin { margin-top: var(--gap); }
+.tk-fin .t-panel__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tk-fin .t-panel__tools .t-seg { margin-bottom: 0; }
+.tk-watch { display: inline-flex; align-items: center; gap: 8px; }
+.tk-watch__error { color: var(--down); font-size: var(--fs-s); }
+.tk-fin .t-seg { margin-bottom: 10px; }
+.tk-fin__chart { margin-bottom: 14px; }
+.tk-fin__grid { max-height: none; }
+.tk-fin__grid th[scope="row"] { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.tk-fin__grid td, .tk-fin__grid thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+
 @media (max-width: 900px) {
   .tk-top { grid-template-columns: 1fr; }
   .tk-lines li { grid-template-columns: 100px minmax(0, 1fr) auto; }

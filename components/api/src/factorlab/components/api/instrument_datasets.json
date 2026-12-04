@@ -1211,6 +1211,41 @@
     "engine": "ReplacingMergeTree(version)",
     "sorting_key": "(entity_id, filed_at, filing_id)"
   },
+  "fundamentals.filings_v18": {
+    "group": "Fundamentals",
+    "classification": "unsupported",
+    "relationships": {},
+    "time_column": "filing_date",
+    "dimensions": [
+      "source"
+    ],
+    "columns": [
+      "filing_id",
+      "entity_id",
+      "form_type",
+      "filing_date",
+      "period_end",
+      "period_type",
+      "fiscal_year",
+      "fiscal_period",
+      "filed_at",
+      "accepted_at",
+      "accession_number",
+      "amends_filing_id",
+      "original_filing_id",
+      "amendment_seq",
+      "is_amended",
+      "is_amendment",
+      "filing_url",
+      "source",
+      "raw_id",
+      "as_of_time",
+      "ingested_at",
+      "version"
+    ],
+    "engine": "ReplacingMergeTree(version)",
+    "sorting_key": "(entity_id, filing_id)"
+  },
   "fundamentals.line_items": {
     "group": "Fundamentals",
     "classification": "queryable",
@@ -1254,6 +1289,37 @@
     ],
     "engine": "ReplacingMergeTree(version)",
     "sorting_key": "(entity_id, tag, period_end, filing_id)"
+  },
+  "fundamentals.line_items_v18": {
+    "group": "Fundamentals",
+    "classification": "unsupported",
+    "relationships": {},
+    "time_column": "period_end",
+    "dimensions": [
+      "source"
+    ],
+    "columns": [
+      "filing_id",
+      "entity_id",
+      "tag",
+      "tag_standard",
+      "statement",
+      "period_end",
+      "period_start",
+      "period_type",
+      "value",
+      "currency_code",
+      "unit",
+      "context_ref",
+      "dimensions",
+      "source",
+      "raw_id",
+      "as_of_time",
+      "ingested_at",
+      "version"
+    ],
+    "engine": "ReplacingMergeTree(version)",
+    "sorting_key": "(entity_id, tag, period_end, ifNull(period_start, toDate(0)), filing_id, dimensions)"
   },
   "fundamentals.shares_outstanding": {
     "group": "Fundamentals",
@@ -3078,6 +3144,35 @@
     "columns": [],
     "engine": "View",
     "sorting_key": ""
+  },
+  "research.coverage": {
+    "group": "Reference & operations",
+    "classification": "queryable",
+    "relationships": {
+      "listing": [
+        [
+          "coverage list entry",
+          "listing_id = {listing_id:UUID}"
+        ]
+      ]
+    },
+    "time_column": "added_at",
+    "dimensions": [
+      "reason"
+    ],
+    "columns": [
+      "listing_id",
+      "entity_id",
+      "reason",
+      "active",
+      "note",
+      "added_by",
+      "added_at",
+      "updated_at",
+      "version"
+    ],
+    "engine": "ReplacingMergeTree(version)",
+    "sorting_key": "(listing_id, reason)"
   },
   "research.owned_listings": {
     "group": "Reference & operations",

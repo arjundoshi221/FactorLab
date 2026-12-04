@@ -140,3 +140,5 @@ valid for both listings and contracts. `InMemorySink.resolve_contract` resolves 
 by alias.
 
 **Run config (F-045):** `ingestion_run(..., config=)` and `run_provider(..., config=)` record the settings a run actually used as `metadata_json["config"]`; build it with `run_config(**values)` (drops `None`; values are scalars or string/int lists). The hub's collection plan reads it. Pass what the run used, never a re-read of the environment.
+
+**Capability ABCs (F-052, [ADR-0019](../../docs/decisions/0019-vendor-abstraction-for-fundamentals-and-research.md)):** `DatasetSpec.capability` names the ABC a dataset's sources must subclass; `register()` refuses a source that does not, or that is still abstract. `fundamentals.filings` requires `FinancialStatementsSource` (`plan`, `fetch`, `normalize`, `changed_since`, `taxonomies`). `IssuerIdentifierSource.lookup(symbols)` maps tickers to `CompanyRef`s. `FundamentalFilingRecord.accepted_at` is optional (aware UTC); `None` means the feed does not know it.

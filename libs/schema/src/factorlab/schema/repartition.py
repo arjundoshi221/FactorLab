@@ -1,7 +1,9 @@
-"""Move live tables onto the wave 16 yearly partitions and swap their names.
+"""Move live tables onto yearly partitions (waves 16 and 18) and swap their names.
 
-    factorlab-db repartition plan            show each table's layout and copy state
-    factorlab-db repartition apply --yes     copy, verify and EXCHANGE (writers stopped)
+    factorlab-db repartition plan [--wave 16|18]          show each table's layout and copy state
+    factorlab-db repartition apply --yes [--wave 16|18]   copy, verify and EXCHANGE (writers stopped)
+
+``--wave`` picks which wave's tables to move; it defaults to 16.
 
 Monthly partitions for daily history made every refresh create ~680 parts per table
 and OOM-killed ClickHouse (2026-10). Wave 16 creates ``*_v16`` tables that differ only
@@ -11,6 +13,10 @@ deduplicated row count and a key-and-version hash, then runs ``EXCHANGE TABLES``
 Afterwards the ``*_v16`` names hold the pre-swap data as the rollback; dropping them
 is a separate operator decision. A run interrupted before the swap starts over: the
 target is never live until the exchange, so it is emptied first.
+
+Wave 18 (F-052) does the same for ``fundamentals.filings`` and ``fundamentals.line_items``
+and also corrects their sort keys; ``identity`` is the new key, which keeps every row the
+old key kept.
 """
 
 from __future__ import annotations
@@ -31,7 +37,8 @@ class Swap:
     # The sort key plus version: rows a ReplacingMergeTree keeps are identical on these,
     # whichever duplicate a merge retained.
     identity: str
-    yearly_marker: str  # text only the wave 16 partition key contains
+    yearly_marker: str  # text only the target's yearly partition key contains
+    wave: int = 16
 
 
 SWAPS = (
@@ -46,6 +53,21 @@ SWAPS = (
         "meta.session_coverage_v16",
         "country_code, listing_id, source, resolution, trade_date, version",
         "toYear(trade_date)",
+    ),
+    Swap(
+        "fundamentals.filings",
+        "fundamentals.filings_v18",
+        "entity_id, filing_id, version",
+        "toYear(filing_date)",
+        wave=18,
+    ),
+    Swap(
+        "fundamentals.line_items",
+        "fundamentals.line_items_v18",
+        "entity_id, tag, period_end, ifNull(period_start, toDate(0)), filing_id, dimensions, "
+        "version",
+        "toYear(period_end)",
+        wave=18,
     ),
 )
 # A write within this window means a collector is still running against the table.
@@ -128,9 +150,9 @@ def state(client: Any, swap: Swap) -> str:
     if swap.yearly_marker in live:
         return "swapped"
     if target is None:
-        raise MigrationError(f"{swap.target} is missing; apply wave 16 schema first")
+        raise MigrationError(f"{swap.target} is missing; apply wave {swap.wave} schema first")
     if swap.yearly_marker not in target:
-        raise MigrationError(f"{swap.target} does not carry the wave 16 partition key")
+        raise MigrationError(f"{swap.target} does not carry the wave {swap.wave} partition key")
     return "pending"
 
 
@@ -171,8 +193,12 @@ def apply_swap(client: Any, swap: Swap, *, out: Callable[[str], None] = print) -
     )
 
 
-def command_plan(client: Any, *, out: Callable[[str], None] = print) -> None:
-    for swap in SWAPS:
+def swaps_for(wave: int) -> tuple[Swap, ...]:
+    return tuple(swap for swap in SWAPS if swap.wave == wave)
+
+
+def command_plan(client: Any, *, wave: int = 16, out: Callable[[str], None] = print) -> None:
+    for swap in swaps_for(wave):
         current = state(client, swap)
         partitions = source_partitions(client, swap.live)
         out(f"{swap.live}: {current}, {len(partitions)} partitions -> {swap.target}")
@@ -181,8 +207,12 @@ def command_plan(client: Any, *, out: Callable[[str], None] = print) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="factorlab-db repartition", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("plan", help="show each table's layout and copy state")
+    plan = commands.add_parser("plan", help="show each table's layout and copy state")
     apply = commands.add_parser("apply", help="copy, verify and swap; writers must be stopped")
+    for command in (plan, apply):
+        command.add_argument(
+            "--wave", type=int, choices=sorted({s.wave for s in SWAPS}), default=16
+        )
     apply.add_argument("--yes", action="store_true", help="confirm ClickHouse mutations")
     apply.add_argument("--lock-timeout", type=int, default=3600)
     return parser
@@ -195,10 +225,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             raise MigrationError("repartition apply changes production tables; pass --yes")
         client = create_client()
         if args.command == "plan":
-            command_plan(client)
+            command_plan(client, wave=args.wave)
             return 0
         with migration_lock(client, args.lock_timeout):
-            for swap in SWAPS:
+            for swap in swaps_for(args.wave):
                 apply_swap(client, swap)
     except MigrationError as exc:
         print(f"repartition refused: {exc}", file=sys.stderr)

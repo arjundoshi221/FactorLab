@@ -110,7 +110,7 @@ def test_wave_16_differs_from_the_live_tables_only_in_the_partition_key():
     assert table(sql, "meta.session_coverage_v16") == table(
         cutover, "meta.session_coverage_canonical"
     )
-    for swap in SWAPS:
+    for swap in repartition.swaps_for(16):
         assert swap.yearly_marker in sql
     statements = " ".join(line for line in sql.splitlines() if not line.startswith("--"))
     assert not any(word in statements for word in ("DROP", "EXCHANGE", "INSERT"))
@@ -123,3 +123,40 @@ def test_apply_requires_confirmation(monkeypatch):
 
 def test_identity_columns_are_each_tables_sort_key_plus_version():
     assert all(isinstance(swap, Swap) and swap.identity.endswith(", version") for swap in SWAPS)
+
+
+def test_wave_18_keeps_wave_5_columns_and_fixes_the_fundamentals_keys():
+    sql = (migrate.MIGRATION_DIR / "wave_18_schema_fundamentals_partitions.sql").read_text("utf-8")
+    wave5 = (migrate.MIGRATION_DIR / "wave_05_schema.sql").read_text("utf-8")
+
+    def columns(text: str, name: str) -> list[str]:
+        start = text.index(f"CREATE TABLE IF NOT EXISTS {name} (")
+        body = text[start : text.index("ENGINE", start)]
+        return [
+            " ".join(line.split("--")[0].split()[:2])
+            for line in body.split("(", 1)[1].splitlines()
+            if line.split("--")[0].strip() not in ("", ")")
+        ]
+
+    for name in ("fundamentals.filings", "fundamentals.line_items"):
+        assert columns(sql, f"{name}_v18") == columns(wave5, name)
+    for swap in repartition.swaps_for(18):
+        assert swap.yearly_marker in sql
+        assert swap.identity.removesuffix(", version") in sql
+    assert "toYYYYMM" not in sql
+    statements = " ".join(line for line in sql.splitlines() if not line.startswith("--"))
+    assert not any(word in statements for word in ("DROP", "EXCHANGE", "INSERT"))
+
+
+def test_wave_flag_selects_only_that_waves_tables(monkeypatch):
+    applied = []
+    monkeypatch.setattr(repartition, "create_client", object)
+    monkeypatch.setattr(
+        repartition, "migration_lock", lambda *_: __import__("contextlib").nullcontext()
+    )
+    monkeypatch.setattr(repartition, "apply_swap", lambda _client, swap: applied.append(swap.live))
+    assert repartition.main(["apply", "--yes", "--wave", "18"]) == 0
+    assert applied == ["fundamentals.filings", "fundamentals.line_items"]
+    applied.clear()
+    assert repartition.main(["apply", "--yes"]) == 0
+    assert applied == ["market.bars", "meta.session_coverage"]
