@@ -9,7 +9,7 @@ sprint: null
 decisions: [ADR-0019, ADR-0011]
 links: [F-053, F-054, F-055, F-039]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # F-052 Fundamentals foundation
@@ -95,3 +95,8 @@ to stand on.
   and the Ticker-page panel. Not yet deployed.
 - 2026-12-04: added the watchlist: `PUT`/`DELETE /market-data/watchlist/{id}`, coverage
   status and list routes, and the Ticker-page toggle.
+- 2026-12-06: rolled out: `migrate apply --only` applied Wave 18 alone (waves 10 and 16
+  stay pending), the fundamentals tables (empty) were repartitioned onto yearly
+  partitions, api/web deployed, `fundamentals-us` trial deployed with `EDGAR_USER_AGENT`
+  from `production.env`. Its first run saw an empty coverage list: `country_code` is a
+  `FixedString` read back as bytes; fixed in the store and redeployed.

@@ -148,6 +148,12 @@ def standardized_row(
     }
 
 
+def _text(value: object) -> str:
+    """A FixedString column as text: clickhouse-connect returns bytes, NUL-padded."""
+    raw = value.decode("utf-8") if isinstance(value, bytes) else str(value)
+    return raw.strip(chr(0))
+
+
 def _utc(value: datetime) -> datetime:
     return value if value.tzinfo else value.replace(tzinfo=UTC)
 
@@ -256,7 +262,7 @@ class ClickHouseFundamentalsReader(FundamentalsReader):
                     period_start=start,
                     value=Decimal(value),
                     unit=meta.get("unit", "currency"),
-                    currency=str(currency).strip(chr(0)) or None if currency else None,
+                    currency=_text(currency) or None if currency else None,
                     statement=statement,
                     fiscal_year=meta.get("fy"),
                     fiscal_quarter=meta.get("fq"),
@@ -344,7 +350,7 @@ class ClickHouseCoverageReader(CoverageReader):
                 listing_id=str(listing),
                 entity_id=None if entity is None else str(entity),
                 symbol=str(symbol),
-                country_code=str(country).strip("\x00"),
+                country_code=_text(country),
                 reasons=(reason,),
             )
             for listing, entity, symbol, country in self.client.query(

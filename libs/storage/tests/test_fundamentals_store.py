@@ -63,7 +63,7 @@ class Client:
                         r["period_start"],
                         r["period_end"],
                         r["value"],
-                        r["currency_code"],
+                        (r["currency_code"] or "").encode(),  # FixedString(3) -> bytes
                         r["context_ref"],
                         r["dimensions"],
                         r["as_of_time"],
@@ -185,10 +185,11 @@ def test_last_standardized_is_none_before_the_first_run():
 
 def test_coverage_merges_reasons_per_listing():
     a, b, c = (str(uuid4()) for _ in range(3))
+    # country_code is FixedString(2): clickhouse-connect returns bytes.
     client = Client(
-        holdings=[(UUID(a), ENTITY, "AAPL", "US")],
-        watchlist=[(UUID(a), None, "AAPL", "US"), (UUID(b), None, "MSFT", "US")],
-        universe=[(UUID(c), None, "NVDA", "US")],
+        holdings=[(UUID(a), ENTITY, "AAPL", b"US")],
+        watchlist=[(UUID(a), None, "AAPL", b"US"), (UUID(b), None, "MSFT", "US")],
+        universe=[(UUID(c), None, "NVDA", b"US")],
     )
     reader = fs.ClickHouseCoverageReader(client)
     members = reader.members(CoveragePolicy(("holding", "watchlist")))
@@ -196,6 +197,7 @@ def test_coverage_merges_reasons_per_listing():
         ("AAPL", ("holding", "watchlist"), str(ENTITY)),
         ("MSFT", ("watchlist",), None),
     ]
+    assert {m.country_code for m in members} == {"US"}
     wide = reader.members(CoveragePolicy(("watchlist", "universe:sp100")))
     assert [m.symbol for m in wide] == ["AAPL", "MSFT", "NVDA"]
 
