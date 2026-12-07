@@ -66,6 +66,8 @@ FINANCIAL_FORMS = (
     "8-K/A",
     "6-K",
 )
+# Forms that change the XBRL statements (companyfacts); 8-K / 6-K headers do not.
+STATEMENT_FORMS = tuple(f for f in FINANCIAL_FORMS if not f.startswith(("8-K", "6-K")))
 
 
 class EdgarSettings(ProviderSettings):
@@ -77,6 +79,8 @@ class EdgarSettings(ProviderSettings):
     tags: tuple[str, ...] = ()  # empty = every concept
     # Forms whose headers the submissions unit records (8-Ks carry earnings releases).
     filing_forms: tuple[str, ...] = FINANCIAL_FORMS
+    # Forms that make ``changed_since`` report a filer (a refetch of its statements).
+    statement_forms: tuple[str, ...] = STATEMENT_FORMS
     timeout: float = 60.0
 
 
@@ -204,11 +208,14 @@ class EdgarCompanyFacts(FinancialStatementsSource):
         )
 
     def changed_since(self, companies: Sequence[CompanyRef], since: datetime) -> frozenset[str]:
-        """Filers whose latest recent filing was accepted after ``since`` (one request each).
+        """Filers with a statements filing accepted after ``since`` (one request each).
 
-        A filer whose submissions cannot be read is reported as changed: a refetch is
-        cheaper than a missed filing.
+        Only ``statement_forms`` count: an 8-K, 6-K or Form 4 does not change the
+        statements, so it never triggers a refetch on its own (its header is recorded
+        with the next statements filing). A filer whose submissions cannot be read is
+        reported as changed: a refetch is cheaper than a missed filing.
         """
+        wanted = set(self.settings.statement_forms)
         changed: set[str] = set()
         for company in dict.fromkeys(companies):
             try:
@@ -219,8 +226,12 @@ class EdgarCompanyFacts(FinancialStatementsSource):
             except Exception:  # noqa: BLE001 - unreadable means "maybe changed"
                 changed.add(company.padded)
                 continue
-            accepted = [_accepted(v) for v in recent.get("acceptanceDateTime") or []]
-            if any(a is not None and a > since for a in accepted):
+            forms = recent.get("form") or []
+            accepted = recent.get("acceptanceDateTime") or []
+            if any(
+                str(form or "") in wanted and (when := _accepted(raw)) is not None and when > since
+                for form, raw in zip(forms, accepted, strict=False)
+            ):
                 changed.add(company.padded)
         return frozenset(changed)
 
@@ -351,4 +362,4 @@ class EdgarCompanyFacts(FinancialStatementsSource):
         return records
 
 
-__all__ = ["FINANCIAL_FORMS", "EdgarCompanyFacts", "EdgarSettings"]
+__all__ = ["FINANCIAL_FORMS", "STATEMENT_FORMS", "EdgarCompanyFacts", "EdgarSettings"]

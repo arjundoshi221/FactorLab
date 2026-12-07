@@ -170,9 +170,14 @@ def due_companies(
     known = [c for c in companies if entities.get(c.padded) in latest]
     if not known:
         return fresh
-    since = min(latest[entities[c.padded]] for c in known)
-    changed = source.changed_since(known, since)
-    # One watermark for all (the oldest): it may over-report, never miss a filing.
+    # Each filer against its own newest stored filing: one shared (oldest) watermark
+    # flagged nearly every filer every day.
+    by_watermark: dict[datetime, list[CompanyRef]] = {}
+    for c in known:
+        by_watermark.setdefault(latest[entities[c.padded]], []).append(c)
+    changed: set[str] = set()
+    for since in sorted(by_watermark):
+        changed |= source.changed_since(by_watermark[since], since)
     return fresh + [c for c in known if c.padded in changed]
 
 

@@ -167,7 +167,8 @@ def test_later_runs_refetch_only_changed_filers_and_write_only_new_knowledge():
     store = Store(stored={AAPL, MSFT}, latest={E_AAPL: old, E_MSFT: at(2025, 4, 1)}, facts=facts)
     source, fetched = Statements(changed=frozenset({AAPL})), []
     run(store, source, fetched)
-    assert source.asked == [((AAPL, MSFT), at(2025, 4, 1))]  # the oldest watermark
+    # Each filer is asked about its own newest stored filing, never a shared one.
+    assert sorted(source.asked) == [((AAPL,), old), ((MSFT,), at(2025, 4, 1))]
     assert [c.padded for c in fetched[0].companies] == [AAPL]
     first = len(store.written[E_AAPL])
     # Same facts again: the next run finds no new knowledge to write.

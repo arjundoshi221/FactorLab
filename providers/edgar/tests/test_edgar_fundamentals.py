@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, date, datetime
 
 import pytest
@@ -152,3 +153,42 @@ def test_unknown_issuer_is_parked():
     assert summary.rows_written == 0
     assert db.rows("fundamentals.filings") == []
     assert any(r["alias_value"] == "0000320193" for r in db.log["meta.unresolved_entities"])
+
+
+def _recent(*filings):
+    forms, accepted = zip(*filings, strict=True) if filings else ((), ())
+    return json.dumps(
+        {"filings": {"recent": {"form": list(forms), "acceptanceDateTime": list(accepted)}}}
+    ).encode()
+
+
+class Submissions:
+    def __init__(self, by_cik):
+        self.by_cik = by_cik
+
+    def get(self, url, headers=None, timeout=None):
+        for cik, body in self.by_cik.items():
+            if f"CIK{cik}" in url:
+                return Response(body, 200)
+        return Response(b"not json", 200)
+
+
+def test_changed_since_counts_only_statement_filings():
+    since = datetime(2026, 9, 1, tzinfo=UTC)
+    source = _source(
+        Submissions(
+            {
+                # Only an 8-K and a Form 4 since the watermark: nothing to refetch.
+                "0000000001": _recent(
+                    ("8-K", "2026-09-10T16:05:00.000Z"),
+                    ("4", "2026-09-12T20:00:00.000Z"),
+                    ("10-Q", "2026-08-01T16:00:00.000Z"),
+                ),
+                # A 10-Q since the watermark: refetch.
+                "0000000002": _recent(("10-Q", "2026-09-05T16:00:00.000Z")),
+            }
+        )
+    )
+    companies = [CompanyRef("1"), CompanyRef("2"), CompanyRef("3")]
+    # CIK 3 is unreadable: reported as changed rather than risk a missed filing.
+    assert source.changed_since(companies, since) == {"0000000002", "0000000003"}
