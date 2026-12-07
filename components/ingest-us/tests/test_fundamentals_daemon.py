@@ -182,6 +182,62 @@ def test_a_quiet_day_still_records_one_run():
     assert fetched[0].companies == () and summary["fetched"] == 0
 
 
+E_OTHER = uuid4()
+
+
+class HeldCoverage(CoverageReader):
+    def members(self, policy):
+        return [
+            # The held listing knows its entity; nothing links its CIK yet.
+            CoverageMember("l1", str(E_AAPL), "AAPL", "US", ("holding",)),
+            # Already linked: never relinked.
+            CoverageMember("l2", str(E_MSFT), "MSFT", "US", ("holding",)),
+        ]
+
+
+class SplitCoverage(CoverageReader):
+    def members(self, policy):
+        # Two covered listings of one filer disagree: no anchor, nothing linked.
+        return [
+            CoverageMember("l1", str(E_AAPL), "AAPL", "US", ("holding",)),
+            CoverageMember("l9", str(E_OTHER), "AAPL", "US", ("watchlist",)),
+        ]
+
+
+def test_covered_entity_anchors_a_new_filer_before_the_fetch():
+    store, links, fetched = Store(stored={MSFT}), [], []
+
+    def link(cik, entity):
+        links.append((cik, entity))
+        store.stored[cik] = entity
+        store.present.add(cik)
+
+    def fetch(request):
+        fetched.append(request)
+        return Summary()
+
+    summary = job.run_once(
+        store=store,
+        coverage=HeldCoverage(),
+        policy=POLICY,
+        identifiers=Identifiers(),
+        source=Statements(),
+        fetch=fetch,
+        mapper=UsGaapMapper(),
+        link=link,
+    )
+    assert links == [(AAPL, E_AAPL)]
+    assert summary["linked"] == [AAPL]
+    # Linked but with no filings stored yet, so it is still fetched.
+    assert [c.padded for c in fetched[0].companies] == [AAPL, MSFT]
+
+
+def test_disagreeing_covered_listings_link_nothing():
+    _, _, owners = job.plan_companies(SplitCoverage(), POLICY, Identifiers())
+    assert owners == {}
+    assert job.link_issuers(Store(), owners, lambda *_: pytest.fail("must not link")) == []
+
+
 def test_standardize_failure_is_recorded_then_raised():
     class Broken(Store):
         def reported_facts(self, entity_id):

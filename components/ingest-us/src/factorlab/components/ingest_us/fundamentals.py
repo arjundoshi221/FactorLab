@@ -21,7 +21,7 @@ import argparse
 import logging
 import signal
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, time, timedelta
 from functools import partial
 from pathlib import Path
@@ -60,6 +60,8 @@ DATASET = "fundamentals.filings"
 JOB_ERRORS = (ClickHouseError, OSError, RuntimeError, ValueError)
 # The regulator-id alias the statements sink attaches to issuers (SEC CIK).
 ALIAS_KIND = "cik"
+# Links a filer's regulator id (padded CIK) to an entity: (cik, entity_id) -> None.
+Linker = Callable[[str, UUID], None]
 
 
 class Store(Protocol):
@@ -122,13 +124,40 @@ def plan_companies(
     coverage: CoverageReader,
     policy: CoveragePolicy,
     identifiers: IssuerIdentifierSource,
-) -> tuple[list[CompanyRef], list[str]]:
-    """Coverage members -> regulator refs (US only), plus the symbols left unmapped."""
+) -> tuple[list[CompanyRef], list[str], dict[str, UUID]]:
+    """Coverage members -> regulator refs (US only), the symbols left unmapped, and the
+    entity each filer's covered listing belongs to (only where its listings agree)."""
     members = [m for m in coverage.members(policy) if m.country_code == "US"]
     symbols = sorted({m.symbol for m in members})
     found = identifiers.lookup(symbols, country_code="US")
     refs = {found[s].padded: CompanyRef(found[s].cik, s) for s in symbols if s in found}
-    return sorted(refs.values(), key=lambda r: r.padded), [s for s in symbols if s not in found]
+    owners: dict[str, set[str]] = {}
+    for m in members:
+        if m.entity_id and m.symbol in found:
+            owners.setdefault(found[m.symbol].padded, set()).add(m.entity_id)
+    entities = {cik: UUID(next(iter(ids))) for cik, ids in owners.items() if len(ids) == 1}
+    return (
+        sorted(refs.values(), key=lambda r: r.padded),
+        [s for s in symbols if s not in found],
+        entities,
+    )
+
+
+def link_issuers(store: Store, entities: dict[str, UUID], link: Linker | None) -> list[str]:
+    """Link each covered filer nothing links yet to its covered listing's entity.
+
+    The statements sink otherwise resolves a new filer by ticker and parks it when the
+    ticker is ambiguous (two listings of one name, e.g. a broker and a universe identity
+    for the same issuer). The coverage list names the exact listing held or watched, so
+    its entity is the better anchor.
+    """
+    if link is None or not entities:
+        return []
+    known = store.entities_for(ALIAS_KIND, sorted(entities))
+    new = [cik for cik in sorted(entities) if cik not in known]
+    for cik in new:
+        link(cik, entities[cik])
+    return new
 
 
 def due_companies(
@@ -191,8 +220,10 @@ def run_once(
     fetch: Any,  # (CompanyRequest) -> RunSummary-like with .status / .rows_written
     mapper: ConceptMapper,
     rebuild: bool = False,
+    link: Linker | None = None,
 ) -> dict[str, Any]:
-    companies, unmapped = plan_companies(coverage, policy, identifiers)
+    companies, unmapped, owners = plan_companies(coverage, policy, identifiers)
+    linked = link_issuers(store, owners, link)
     due = companies if rebuild else due_companies(store, source, companies)
     # Always one run (zero units when nothing is due) so the pipeline card stays fresh.
     summary = fetch(CompanyRequest("USA", tuple(due)))
@@ -202,11 +233,25 @@ def run_once(
     return {
         "coverage": len(companies),
         "unmapped": unmapped,
+        "linked": linked,
         "fetched": len(due),
         "statements": fetched,
         "standardized": standardized,
         "mapping": MAPPING_VERSION,
     }
+
+
+def link_cik(sink: Any, source: str, cik: str, entity_id: UUID) -> None:
+    sink.references.attach_alias(
+        target_kind="entity",
+        target_id=entity_id,
+        alias_kind=ALIAS_KIND,
+        alias_value=cik,
+        scope_country="US",
+        scope_exchange=None,
+        source=source,
+        confidence="medium",
+    )
 
 
 def next_run(now: datetime, after: time) -> datetime:
@@ -256,6 +301,7 @@ def main(argv: list[str] | None = None) -> int:
                 fetch=partial(run_binding, binding, source, sink),
                 mapper=mapper_for_source(source),
                 rebuild=rebuild,
+                link=partial(link_cik, sink, binding.provider),
             )
             log.info("Fundamentals run complete", extra={"summary": summary})
             rebuild = False
