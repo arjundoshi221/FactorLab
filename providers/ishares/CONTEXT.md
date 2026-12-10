@@ -1,6 +1,6 @@
 # factorlab-provider-ishares
 
-> iShares ETF holdings files as a membership proxy (IWV for the Russell 3000) and the source of GICS sectors.
+> iShares ETF holdings files as membership proxies (IWV for the Russell 3000, IWC for micro-caps, ITOT for the total market) and the source of GICS sectors.
 
 ## Purpose
 
@@ -52,13 +52,15 @@ No secrets.
 
 iShares' CDN (Akamai) returns HTTP 403 to the VPS's datacenter address, so production sets `path`:
 [deploy/ishares-relay.ps1](../../deploy/ishares-relay.ps1) downloads the file on an operator machine,
-checks it, and installs it as `/etc/factorlab/constituents/iwv-holdings.csv` (mounted read-only into
-`universe-us` at `/app/config/constituents/`). Captures from it have `transport: file`.
+checks it, and installs it as `/etc/factorlab/constituents/<code>-holdings.csv` for `iwv`, `iwc` and `itot`
+(mounted read-only into `universe-us` at `/app/config/constituents/`). Captures from it have `transport: file`.
 
 ## Data
 
 - `source` is `ishares`; `source_channel` is `<instance>:holdings`.
-- Universe code is `r3k_iwv`.
+- Universe codes are `r3k_iwv`, `iwc_microcap` and `itot_total` (deploy/us-universe.yaml). The
+  daily universe is their union; `universe-us` merges their sectors into one snapshot, the
+  first configured index winning a disagreement.
 - Records carry bare tickers (`InstrumentRef("", "", "", symbol, "US")`). `universe-us`
   rewrites them to validated `schwab_symbol` aliases before writing.
 - Kept rows have `Asset Class == Equity`, a listed US exchange, a usable ticker, and a
@@ -69,8 +71,9 @@ checks it, and installs it as `/etc/factorlab/constituents/iwv-holdings.csv` (mo
 
 - Workspace: `factorlab-ingest`. Third-party: `pydantic`, `requests`.
 - Rule R8: no storage, no other provider.
-- `normalize` is pure. A missing header, stale date, duplicate ticker or too few
-  equities raises `NormalizationError`.
+- `normalize` is pure. A missing header, stale date or too few equities raises
+  `NormalizationError`. A repeated ticker keeps the line with the larger market value
+  (IWC lists `NTRB` twice, the second a near-zero `SERIES A` line); an exact tie raises.
 
 ## Observability
 

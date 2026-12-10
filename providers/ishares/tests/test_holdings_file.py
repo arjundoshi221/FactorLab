@@ -8,12 +8,14 @@ from pathlib import Path
 import pytest
 
 from factorlab.ingest.datasets import ReferenceRequest
-from factorlab.ingest.errors import PermanentError, TransientError
+from factorlab.ingest.errors import NormalizationError, PermanentError, TransientError
+from factorlab.ingest.provider import RawCapture
 from factorlab.sources.ishares.sources import (
     HoldingsFund,
     IsharesSectors,
     IsharesSettings,
     IsharesUniverse,
+    parse_holdings,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -56,3 +58,43 @@ def test_missing_relay_is_transient_and_relative_paths_are_refused(tmp_path):
         fetch(adapter(IsharesUniverse, str(tmp_path / "absent.csv")))
     with pytest.raises(PermanentError, match="must be absolute"):
         fetch(adapter(IsharesUniverse, "iwv-holdings.csv"))
+
+
+def holdings(*rows: str) -> RawCapture:
+    body = "\n".join(
+        [
+            "iShares Micro-Cap ETF",
+            'Fund Holdings as of,"Oct 20, 2026"',
+            "Ticker,Name,Sector,Asset Class,Market Value,Weight (%),Exchange",
+            *rows,
+        ]
+    )
+    return RawCapture(
+        body=body.encode(),
+        request_key="holdings:iwc",
+        transport="file",
+        fetched_at=NOW,
+        source_url=URL,
+        metadata={
+            "universe": "iwc",
+            "max_age_days": 7,
+            "exchanges": ["NASDAQ"],
+            "minimum_constituents": 1,
+        },
+    )
+
+
+def test_a_repeated_ticker_keeps_the_larger_holding():
+    _, rows = parse_holdings(
+        holdings(
+            '"NTRB","NUTRIBAND INC SERIES A","Health Care","Equity","0.02","0.00","NASDAQ"',
+            '"NTRB","NUTRIBAND INC","Health Care","Equity","71,195.76","0.01","NASDAQ"',
+        )
+    )
+    assert [(r["Ticker"], r["Name"]) for r in rows] == [("NTRB", "NUTRIBAND INC")]
+
+
+def test_a_repeated_ticker_of_equal_size_is_ambiguous():
+    line = '"NTRB","NUTRIBAND INC","Health Care","Equity","10.00","0.01","NASDAQ"'
+    with pytest.raises(NormalizationError, match="listed twice"):
+        parse_holdings(holdings(line, line))

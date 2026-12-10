@@ -9,13 +9,21 @@ provider: ishares
 daily_source: schwab
 refresh_interval_minutes: 1440
 # Holdings can include names Schwab cannot quote (fresh spin-offs, halted listings).
-max_unvalidated: 25
+# The budget covers the union; micro-caps fail validation more often.
+max_unvalidated: 75
 sector_provider: ishares
 shares_outstanding: true
 
+# The daily universe is the union of these funds (about 3,400 listed names in Dec 2026).
+# r3k_iwv comes first: the sector indexes are built on it, and its sector wins when
+# funds disagree. iwc_microcap adds ~750 names below the Russell 3000; itot_total ~90.
 indexes:
   - name: r3k_iwv
     minimum_constituents: 2400
+  - name: iwc_microcap
+    minimum_constituents: 1150
+  - name: itot_total
+    minimum_constituents: 2100
 
 providers:
   ishares:
@@ -26,6 +34,16 @@ providers:
         # operator machine and relayed to /etc/factorlab/constituents (deploy/ishares-relay.ps1).
         path: /app/config/constituents/iwv-holdings.csv
         name: Russell 3000 (iShares IWV holdings proxy)
+        max_age_days: 7
+      iwc_microcap:
+        url: https://www.ishares.com/us/products/239716/ishares-microcap-etf/latest-holdings.csv
+        path: /app/config/constituents/iwc-holdings.csv
+        name: Russell Microcap (iShares IWC holdings proxy)
+        max_age_days: 7
+      itot_total:
+        url: https://www.ishares.com/us/products/239724/ishares-core-sp-total-us-stock-market-etf/latest-holdings.csv
+        path: /app/config/constituents/itot-holdings.csv
+        name: S&P Total Market (iShares ITOT holdings proxy)
         max_age_days: 7
   github_csv:
     indexes:

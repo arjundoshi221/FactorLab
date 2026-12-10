@@ -89,14 +89,20 @@ class RosterSink(ClickHouseSinks):
             result = super().write_constituents(rows, provenance=provenance)
             if result.unresolved:
                 raise ValueError("validated index has unresolved canonical listings")
-        for rows, provenance in self.sectors:
-            validated = tuple(
-                replace(row, instrument=by_symbol[row.instrument.trading_symbol])
-                for row in rows
-                if row.instrument.trading_symbol in by_symbol
-            )
-            if validated:
-                super().write_sectors(validated, provenance=provenance)
+        # A sector write is the complete snapshot of its classification, so the funds'
+        # sectors go out as one write. Where funds disagree, the first configured index
+        # wins (r3k_iwv, which the sector indexes are built on).
+        merged: dict[tuple[str, str], SectorRecord] = {}
+        for rows, _ in self.sectors:
+            for row in rows:
+                symbol = row.instrument.trading_symbol
+                if symbol in by_symbol:
+                    merged.setdefault(
+                        (row.classification, symbol),
+                        replace(row, instrument=by_symbol[symbol]),
+                    )
+        if merged:
+            super().write_sectors(tuple(merged.values()), provenance=self.sectors[0][1])
 
 
 class EngineValidator:

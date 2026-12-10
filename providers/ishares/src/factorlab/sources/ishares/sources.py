@@ -119,6 +119,14 @@ def _weight(value: str) -> Decimal | None:
     return number if number.is_finite() and number >= 0 else None
 
 
+def _market_value(row: dict[str, str]) -> Decimal | None:
+    try:
+        number = Decimal(str(row.get("Market Value") or "").replace(",", ""))
+    except InvalidOperation:
+        return None
+    return number if number.is_finite() else None
+
+
 def parse_holdings(capture: RawCapture) -> tuple[str, list[dict[str, str]]]:
     """Return (universe code, equity rows a collector can price), validating the file."""
     meta = capture.metadata
@@ -145,7 +153,14 @@ def parse_holdings(capture: RawCapture) -> tuple[str, list[dict[str, str]]]:
         if symbol is None:
             continue
         if symbol in rows:
-            raise NormalizationError(f"{code}: {symbol} is listed twice")
+            # A fund can hold a second line under the same ticker (e.g. IWC's
+            # "NUTRIBAND INC SERIES A" beside the common stock). Keep the larger holding;
+            # only an exact tie is ambiguous.
+            held, other = _market_value(rows[symbol]), _market_value(row)
+            if held is None or other is None or held == other:
+                raise NormalizationError(f"{code}: {symbol} is listed twice")
+            if other < held:
+                continue
         rows[symbol] = row
     minimum = int(meta["minimum_constituents"])
     if len(rows) < minimum:

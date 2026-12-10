@@ -247,6 +247,36 @@ def test_roster_publish_writes_sectors_for_validated_members_only(monkeypatch):
     assert [(row["universe_id"], row["listing_id"]) for row in members] == [("r3k_iwv", identifier)]
 
 
+def test_roster_publish_merges_sectors_across_funds(monkeypatch):
+    from factorlab.components.ingest_us.universe.engine import RosterSink
+    from factorlab.ingest.datasets import InstrumentRef, SectorRecord
+
+    storage, client, db, aapl, *_ = setup(monkeypatch, include_msft=True)
+    sink = RosterSink(storage)
+
+    def bare(symbol):
+        return InstrumentRef("", "", "", symbol, "US")
+
+    with ingestion_run(
+        sink, pipeline="us_universe_sync", source="ishares", market_code="USA"
+    ) as ctx:
+        client.resolve_symbols(ctx, sink, ["MSFT"])
+        provenance = ctx.provenance(source_channel="ishares:holdings", raw_id=None, as_of_time=NOW)
+        # Each fund is its own snapshot; a later fund must not close the earlier one's
+        # sectors, and the first fund wins a disagreement.
+        sink.write_sectors([SectorRecord(bare("AAPL"), "45")], provenance=provenance)
+        sink.write_sectors(
+            [SectorRecord(bare("AAPL"), "20"), SectorRecord(bare("MSFT"), "45")],
+            provenance=provenance,
+        )
+        sink.publish([InstrumentRef("schwab_symbol", s, "", s, "US") for s in ("AAPL", "MSFT")])
+    msft = next(r["listing_id"] for r in db.rows("ref.listings") if r["listing_id"] != aapl)
+    history = db.rows("ref.security_sector_history")
+    assert sorted((str(r["listing_id"]), r["sector_id"]) for r in history) == sorted(
+        [(str(aapl), "45"), (str(msft), "45")]
+    )
+
+
 def _full_refresh(storage, client, identifier, state, now):
     state.update(history_complete=False, full_refreshed_at=None)
     assert collector.collect(storage, client, ("AAPL", "AAPL", identifier), "daily", now=now)
