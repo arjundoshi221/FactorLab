@@ -41,6 +41,7 @@ from factorlab.storage.sinks.identity import (
     ContractIdentity,
     IdentityResolver,
     ListingIdentity,
+    in_chunks,
 )
 from factorlab.storage.sinks.political import PoliticalSinkMixin
 from factorlab.storage.v2_reference import UnresolvedReference, V2ReferenceWriter
@@ -683,16 +684,20 @@ class ClickHouseSinks(PoliticalSinkMixin, FundamentalsSinkMixin, ClassificationS
     ) -> Mapping[UUID, InstrumentRef]:
         if not listing_ids:
             return {}
-        rows = self.client.query(
-            "SELECT a.target_id, a.alias_value, a.valid_from, l.exchange_code, "
-            "l.trading_symbol, l.country_code, s.isin "
-            "FROM ref.identifier_aliases AS a FINAL "
-            "INNER JOIN ref.listings AS l FINAL ON l.listing_id = a.target_id "
-            "INNER JOIN ref.securities AS s FINAL ON s.security_id = l.security_id "
-            "WHERE a.alias_kind = {kind:String} AND a.target_kind = 'listing' "
-            "AND a.valid_to IS NULL AND a.target_id IN {ids:Array(UUID)}",
-            parameters={"kind": alias_kind, "ids": list(listing_ids)},
-        ).result_rows
+        rows = [
+            row
+            for chunk in in_chunks(listing_ids)
+            for row in self.client.query(
+                "SELECT a.target_id, a.alias_value, a.valid_from, l.exchange_code, "
+                "l.trading_symbol, l.country_code, s.isin "
+                "FROM ref.identifier_aliases AS a FINAL "
+                "INNER JOIN ref.listings AS l FINAL ON l.listing_id = a.target_id "
+                "INNER JOIN ref.securities AS s FINAL ON s.security_id = l.security_id "
+                "WHERE a.alias_kind = {kind:String} AND a.target_kind = 'listing' "
+                "AND a.valid_to IS NULL AND a.target_id IN {ids:Array(UUID)}",
+                parameters={"kind": alias_kind, "ids": chunk},
+            ).result_rows
+        ]
         best: dict[UUID, tuple[date, InstrumentRef]] = {}
         for target, value, valid_from, exchange, symbol, country, isin in rows:
             ref = InstrumentRef(
@@ -719,13 +724,17 @@ class ClickHouseSinks(PoliticalSinkMixin, FundamentalsSinkMixin, ClassificationS
     def natural_refs(self, listing_ids: Sequence[UUID]) -> Mapping[UUID, InstrumentRef]:
         if not listing_ids:
             return {}
-        rows = self.client.query(
-            "SELECT l.listing_id, l.exchange_code, l.trading_symbol, l.country_code, s.isin "
-            "FROM ref.listings AS l FINAL "
-            "INNER JOIN ref.securities AS s FINAL ON s.security_id = l.security_id "
-            "WHERE l.listing_id IN {ids:Array(UUID)}",
-            parameters={"ids": list(listing_ids)},
-        ).result_rows
+        rows = [
+            row
+            for chunk in in_chunks(listing_ids)
+            for row in self.client.query(
+                "SELECT l.listing_id, l.exchange_code, l.trading_symbol, l.country_code, s.isin "
+                "FROM ref.listings AS l FINAL "
+                "INNER JOIN ref.securities AS s FINAL ON s.security_id = l.security_id "
+                "WHERE l.listing_id IN {ids:Array(UUID)}",
+                parameters={"ids": chunk},
+            ).result_rows
+        ]
         return {
             row[0]: InstrumentRef(
                 "",
@@ -747,12 +756,16 @@ class ClickHouseSinks(PoliticalSinkMixin, FundamentalsSinkMixin, ClassificationS
         if not listing_ids:
             return {}
         # max(bar_time) is identical with or without FINAL: versions never move bar_time.
-        rows = self.client.query(
-            f"SELECT {key}, max(bar_time) FROM {dataset} "
-            "WHERE resolution = {resolution:String} AND source = {source:String} "
-            f"AND {key} IN {{ids:Array(UUID)}} GROUP BY {key}",
-            parameters={"resolution": resolution, "source": source, "ids": list(listing_ids)},
-        ).result_rows
+        rows = [
+            row
+            for chunk in in_chunks(listing_ids)
+            for row in self.client.query(
+                f"SELECT {key}, max(bar_time) FROM {dataset} "
+                "WHERE resolution = {resolution:String} AND source = {source:String} "
+                f"AND {key} IN {{ids:Array(UUID)}} GROUP BY {key}",
+                parameters={"resolution": resolution, "source": source, "ids": chunk},
+            ).result_rows
+        ]
         return {row[0]: _utc(row[1]) for row in rows}
 
     def load_raw(self, raw_id: UUID) -> ArchivedCapture:

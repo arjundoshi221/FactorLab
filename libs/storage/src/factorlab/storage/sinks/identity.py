@@ -13,7 +13,7 @@ which is one sink call.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
@@ -41,6 +41,17 @@ class ContractIdentity:
     confidence: str
 
 
+# ClickHouse caps one HTTP form field at 128 KiB (http_max_field_value_size), and a bound
+# array parameter is one field: ~3,300 UUIDs already exceed it. Bind lists in chunks.
+IN_CHUNK = 1000
+
+
+def in_chunks(values: Sequence[Any], size: int = IN_CHUNK) -> Iterator[list[Any]]:
+    """Yield ``values`` in lists of at most ``size`` for ``IN {x:Array(...)}`` parameters."""
+    for start in range(0, len(values), size):
+        yield list(values[start : start + size])
+
+
 def _product_type(security_type: Any) -> str:
     text = _decoded_text(security_type)
     return "common" if text == "equity" else text
@@ -62,16 +73,16 @@ class IdentityResolver:
             if ref.has_alias:
                 by_kind.setdefault(ref.alias_kind, []).append(ref)
         for kind, group in by_kind.items():
-            rows = self.client.query(
-                "SELECT alias_value, target_id, valid_from FROM ref.identifier_aliases FINAL "
-                "WHERE alias_kind = {kind:String} AND target_kind = {target:String} "
-                "AND valid_to IS NULL AND alias_value IN {values:Array(String)}",
-                parameters={
-                    "kind": kind,
-                    "target": target_kind,
-                    "values": sorted({ref.alias_value for ref in group}),
-                },
-            ).result_rows
+            rows = [
+                row
+                for chunk in in_chunks(sorted({ref.alias_value for ref in group}))
+                for row in self.client.query(
+                    "SELECT alias_value, target_id, valid_from FROM ref.identifier_aliases FINAL "
+                    "WHERE alias_kind = {kind:String} AND target_kind = {target:String} "
+                    "AND valid_to IS NULL AND alias_value IN {values:Array(String)}",
+                    parameters={"kind": kind, "target": target_kind, "values": chunk},
+                ).result_rows
+            ]
             latest: dict[str, tuple[Any, UUID]] = {}
             for value, target, valid_from in rows:
                 value = _decoded_text(value)
@@ -160,13 +171,13 @@ class IdentityResolver:
                         targets[ref] = natural
             ids = sorted({target for target, _ in targets.values()}, key=str)
             details: dict[UUID, tuple[Any, ...]] = {}
-            if ids:
+            for chunk in in_chunks(ids):
                 for row in self.client.query(
                     "SELECT l.listing_id, l.security_id, s.entity_id, s.security_type, "
                     "l.country_code FROM ref.listings AS l FINAL "
                     "INNER JOIN ref.securities AS s FINAL ON s.security_id = l.security_id "
                     "WHERE l.listing_id IN {ids:Array(UUID)}",
-                    parameters={"ids": ids},
+                    parameters={"ids": chunk},
                 ).result_rows:
                     details[row[0]] = row
             for ref, (target, confidence) in targets.items():
@@ -191,11 +202,11 @@ class IdentityResolver:
             targets = self._alias_targets(pending, "contract")
             ids = sorted(set(targets.values()), key=str)
             details: dict[UUID, tuple[Any, ...]] = {}
-            if ids:
+            for chunk in in_chunks(ids):
                 for row in self.client.query(
                     "SELECT contract_id, underlying_listing_id, country_code "
                     "FROM ref.contracts FINAL WHERE contract_id IN {ids:Array(UUID)}",
-                    parameters={"ids": ids},
+                    parameters={"ids": chunk},
                 ).result_rows:
                     details[row[0]] = row
             for ref, target in targets.items():
