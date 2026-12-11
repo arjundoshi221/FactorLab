@@ -442,7 +442,9 @@ def run_full(args, storage, schwab: EngineClient):
             None,
         )
         daily_due = due_index is not None
-        if args.daemon and not daily_due and live_window and minute_items and now >= next_live:
+        # Live sweeps keep their cadence through a daily backlog (a widened universe adds
+        # hours of history); daily recovery runs between sweeps. Minute history waits.
+        if args.daemon and live_window and minute_items and now >= next_live:
             sweep_started = datetime.now(UTC)
             next_live = sweep_started + LIVE_INTERVAL
             ok = failed = 0

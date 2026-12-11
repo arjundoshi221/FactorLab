@@ -109,8 +109,9 @@ the rollout completes.
   multiple share classes. An **ETF holdings proxy** is a fund portfolio and does not
   establish complete Russell 3000 membership. `constituent_csv` accepts the former;
   see [the runbook](../../docs/operations/us-russell3000-daily.md).
-- Daily scope is every published member. Only runnable daily recovery blocks minute
-  collection; symbols in retry backoff permit minute work. `US_MINUTE_TIER_SIZE`
+- Daily scope is every published member. Live 1-minute sweeps keep their 5-minute
+  cadence through a daily backlog, with daily recovery between sweeps; minute history
+  recovery waits while daily recovery is runnable (symbols in retry backoff permit it). `US_MINUTE_TIER_SIZE`
   caps minutes at 0-250 (default 250; 0 disables minutes). Daily partials stay queued; the
   weekly full refresh writes only changed days ([why](../../docs/operations/clickhouse-memory.md)).
 - **Available history** starts at the first valid returned candle, within the calendar

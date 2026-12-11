@@ -14,8 +14,11 @@ def harness(monkeypatch, *, iterations=1, complete=True):
             return datetime(2026, 9, 8, 15, tzinfo=UTC)
 
     monkeypatch.setattr(runner, "datetime", Clock)
+    # Each loop iteration ends in stop.wait(); stop after ``iterations`` of them.
+    waits = []
     stop = Mock()
-    stop.is_set.side_effect = [False] * iterations + [True]
+    stop.wait.side_effect = waits.append
+    stop.is_set.side_effect = lambda: len(waits) >= iterations
     monkeypatch.setattr(runner, "stop", stop)
     items = [
         {"instrument_id": uuid4(), "symbol": symbol, "provider_symbol": symbol}
@@ -39,13 +42,16 @@ def harness(monkeypatch, *, iterations=1, complete=True):
     return storage, collect, items
 
 
-def test_daily_backlog_preempts_live_sweeps_and_minute_history(monkeypatch):
+def test_live_sweep_keeps_cadence_through_daily_backlog_and_minute_history_waits(monkeypatch):
     storage, collect, items = harness(monkeypatch, iterations=2)
     runner.run_full(
         SimpleNamespace(daemon=True), storage, Mock(token_ready=Mock(return_value=True))
     )
-    assert [call.args[3] for call in collect.call_args_list] == ["daily", "daily"]
-    assert [call.args[2][2] for call in collect.call_args_list] == [
+    calls = [(call.args[3], call.kwargs.get("live", False)) for call in collect.call_args_list]
+    # The overdue sweep runs first, then daily recovery fills the time until the next
+    # sweep; minute history recovery never starts while daily recovery is due.
+    assert calls == [("1min", True), ("1min", True), ("daily", False), ("daily", False)]
+    assert [call.args[2][2] for call in collect.call_args_list[2:]] == [
         item["instrument_id"] for item in items
     ]
 
