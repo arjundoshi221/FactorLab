@@ -3231,5 +3231,143 @@
     ],
     "engine": "ReplacingMergeTree(version)",
     "sorting_key": "(scope, scope_id, effective_from)"
+  },
+  "fundamentals.earnings_events": {
+    "group": "Fundamentals",
+    "classification": "queryable",
+    "relationships": {
+      "listing": [
+        [
+          "issuer",
+          "entity_id = {entity_id:UUID}"
+        ]
+      ],
+      "contract": [
+        [
+          "underlying issuer",
+          "entity_id = {entity_id:UUID}"
+        ]
+      ]
+    },
+    "time_column": "observed_at",
+    "dimensions": [
+      "source",
+      "status"
+    ],
+    "columns": [
+      "entity_id",
+      "event_key",
+      "status",
+      "report_date",
+      "report_time",
+      "fiscal_year",
+      "fiscal_quarter",
+      "period_end",
+      "eps_actual",
+      "eps_estimate",
+      "revenue_actual",
+      "revenue_estimate",
+      "eps_basis",
+      "currency_code",
+      "accession_number",
+      "observed_at",
+      "source",
+      "raw_id",
+      "as_of_time",
+      "ingested_at",
+      "version"
+    ],
+    "engine": "ReplacingMergeTree(version)",
+    "sorting_key": "(entity_id, source, event_key, observed_at)"
+  },
+  "fundamentals.estimates": {
+    "group": "Fundamentals",
+    "classification": "queryable",
+    "relationships": {
+      "listing": [
+        [
+          "issuer",
+          "entity_id = {entity_id:UUID}"
+        ]
+      ],
+      "contract": [
+        [
+          "underlying issuer",
+          "entity_id = {entity_id:UUID}"
+        ]
+      ]
+    },
+    "time_column": "observed_at",
+    "dimensions": [
+      "source",
+      "metric",
+      "estimate_kind"
+    ],
+    "columns": [
+      "entity_id",
+      "metric",
+      "estimate_kind",
+      "bucket",
+      "basis",
+      "fiscal_year",
+      "fiscal_period",
+      "period_end",
+      "value",
+      "currency_code",
+      "analyst_count",
+      "broker",
+      "analyst",
+      "document_id",
+      "observed_at",
+      "source",
+      "raw_id",
+      "as_of_time",
+      "ingested_at",
+      "version"
+    ],
+    "engine": "ReplacingMergeTree(version)",
+    "sorting_key": "(entity_id, metric, estimate_kind, bucket, fiscal_year, fiscal_period, ifNull(period_end, toDate(0)), source, broker, analyst, observed_at)"
+  },
+  "fundamentals.shareholding_patterns": {
+    "group": "Fundamentals",
+    "classification": "queryable",
+    "relationships": {
+      "listing": [
+        [
+          "issuer",
+          "entity_id = {entity_id:UUID}"
+        ]
+      ],
+      "contract": [
+        [
+          "underlying issuer",
+          "entity_id = {entity_id:UUID}"
+        ]
+      ]
+    },
+    "time_column": "observed_at",
+    "dimensions": [
+      "source",
+      "category"
+    ],
+    "columns": [
+      "entity_id",
+      "period_end",
+      "category",
+      "percent",
+      "shares",
+      "holders",
+      "pledged_percent",
+      "filing_key",
+      "revised",
+      "observed_at",
+      "source",
+      "raw_id",
+      "as_of_time",
+      "ingested_at",
+      "version"
+    ],
+    "engine": "ReplacingMergeTree(version)",
+    "sorting_key": "(entity_id, period_end, category, source, observed_at)"
   }
 }

@@ -122,7 +122,7 @@ def _request(
         companies = []
         for text in args.cik:
             cik, _, ticker = text.partition(":")
-            companies.append(CompanyRef(cik, ticker or None))
+            companies.append(CompanyRef(id=cik, ticker=ticker or None, scheme="cik"))
         if not companies:
             raise SystemExit("fundamentals datasets need --cik <cik>[:<ticker>]")
         return CompanyRequest(binding.market, tuple(companies), params=dict(binding.params)), ()

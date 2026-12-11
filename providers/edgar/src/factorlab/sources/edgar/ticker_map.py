@@ -49,7 +49,7 @@ def parse_ticker_map(body: bytes) -> dict[str, CompanyRef]:
         if not ticker:
             continue
         for spelling in dict.fromkeys((ticker, ticker.replace("-", "."))):
-            out.setdefault(spelling, CompanyRef(cik=cik, ticker=ticker))
+            out.setdefault(spelling, CompanyRef(id=cik, ticker=ticker, scheme="cik"))
     return out
 
 

@@ -121,12 +121,11 @@ def _form_period(form: str) -> str:
     return "other"
 
 
-class EdgarCompanyFacts(FinancialStatementsSource):
-    provider: ClassVar[str] = "edgar"
-    dataset: ClassVar[str] = "fundamentals.filings"
-    capabilities: ClassVar[Capabilities] = Capabilities(markets=frozenset({"USA"}))
+class EdgarHttpSource:
+    """SEC transport shared by the EDGAR engine sources: User-Agent, throttle, captures."""
+
     settings_model: ClassVar[type[EdgarSettings]] = EdgarSettings
-    taxonomies: ClassVar[frozenset[str]] = frozenset({"us-gaap", "ifrs-full", "dei"})
+    capabilities: ClassVar[Capabilities] = Capabilities(markets=frozenset({"USA"}))
 
     def __init__(
         self,
@@ -144,20 +143,19 @@ class EdgarCompanyFacts(FinancialStatementsSource):
         self._clock = clock
         self._secret = secret
 
-    # -- plan / fetch -------------------------------------------------------------
-
-    def plan(self, request: CompanyRequest) -> Sequence[FetchUnit]:
+    def _company_units(self, request: CompanyRequest, kinds: Sequence[str]) -> list[FetchUnit]:
         units: list[FetchUnit] = []
         for company in dict.fromkeys(request.companies):
+            padded = _padded_cik(company)
             params = {
-                "cik": company.padded,
+                "cik": padded,
                 "ticker": company.ticker or "",
                 "country": company.country_code,
             }
-            for kind in ("companyfacts", "submissions"):
+            for kind in kinds:
                 units.append(
                     FetchUnit(
-                        f"{kind}:{company.padded}",
+                        f"{kind}:{padded}",
                         f"{self.instance}:{kind}",
                         params={**params, "kind": kind},
                     )
@@ -207,6 +205,52 @@ class EdgarCompanyFacts(FinancialStatementsSource):
             },
         )
 
+    def _filing_url(self, cik: str, accession: str) -> str:
+        return (
+            f"{self.settings.base_url_www.rstrip('/')}/Archives/edgar/data/"
+            f"{int(cik)}/{accession.replace('-', '')}/"
+        )
+
+
+def _padded_cik(company: CompanyRef) -> str:
+    """SEC only knows filers by CIK; an ISIN-keyed ref is a caller error."""
+    if company.scheme != "cik":
+        raise ValueError(f"EDGAR needs a CIK CompanyRef, got scheme {company.scheme!r}")
+    return company.padded
+
+
+def capture_issuer(capture: RawCapture) -> tuple[str, InstrumentRef | None]:
+    """A capture's padded CIK and its ticker hint (when the request named a ticker)."""
+    cik = str(capture.metadata["cik"]).zfill(10)
+    ticker = str(capture.metadata.get("ticker") or "").strip().upper()
+    hint = (
+        InstrumentRef("", "", "", ticker, str(capture.metadata.get("country") or "US"))
+        if ticker
+        else None
+    )
+    return cik, hint
+
+
+def json_object(capture: RawCapture) -> dict[str, Any]:
+    try:
+        payload = json.loads(capture.body)
+    except ValueError as exc:
+        raise NormalizationError(f"{capture.request_key}: body is not JSON") from exc
+    if not isinstance(payload, dict):
+        raise NormalizationError(f"{capture.request_key}: response is not an object")
+    return payload
+
+
+class EdgarCompanyFacts(EdgarHttpSource, FinancialStatementsSource):
+    provider: ClassVar[str] = "edgar"
+    dataset: ClassVar[str] = "fundamentals.filings"
+    taxonomies: ClassVar[frozenset[str]] = frozenset({"us-gaap", "ifrs-full", "dei"})
+
+    # -- plan ---------------------------------------------------------------------
+
+    def plan(self, request: CompanyRequest) -> Sequence[FetchUnit]:
+        return self._company_units(request, ("companyfacts", "submissions"))
+
     def changed_since(self, companies: Sequence[CompanyRef], since: datetime) -> frozenset[str]:
         """Filers with a statements filing accepted after ``since`` (one request each).
 
@@ -218,6 +262,7 @@ class EdgarCompanyFacts(FinancialStatementsSource):
         wanted = set(self.settings.statement_forms)
         changed: set[str] = set()
         for company in dict.fromkeys(companies):
+            _padded_cik(company)
             try:
                 body = self._get(self._url("submissions", company.padded), company.padded)
                 recent = (json.loads(body.content).get("filings") or {}).get("recent") or {}
@@ -238,28 +283,11 @@ class EdgarCompanyFacts(FinancialStatementsSource):
     # -- normalize ----------------------------------------------------------------
 
     def normalize(self, capture: RawCapture) -> Sequence[FundamentalsRow]:
-        try:
-            payload = json.loads(capture.body)
-        except ValueError as exc:
-            raise NormalizationError(f"{capture.request_key}: body is not JSON") from exc
-        if not isinstance(payload, dict):
-            raise NormalizationError(f"{capture.request_key}: response is not an object")
-        cik = str(capture.metadata["cik"]).zfill(10)
-        ticker = str(capture.metadata.get("ticker") or "").strip().upper()
-        hint = (
-            InstrumentRef("", "", "", ticker, str(capture.metadata.get("country") or "US"))
-            if ticker
-            else None
-        )
+        payload = json_object(capture)
+        cik, hint = capture_issuer(capture)
         if capture.request_key.startswith("submissions:"):
             return self._normalize_submissions(payload, cik, hint, capture.request_key)
         return self._normalize_companyfacts(payload, cik, hint, capture.request_key)
-
-    def _filing_url(self, cik: str, accession: str) -> str:
-        return (
-            f"{self.settings.base_url_www.rstrip('/')}/Archives/edgar/data/"
-            f"{int(cik)}/{accession.replace('-', '')}/"
-        )
 
     def _normalize_submissions(
         self, payload: dict[str, Any], cik: str, hint: InstrumentRef | None, key: str
@@ -362,4 +390,12 @@ class EdgarCompanyFacts(FinancialStatementsSource):
         return records
 
 
-__all__ = ["FINANCIAL_FORMS", "STATEMENT_FORMS", "EdgarCompanyFacts", "EdgarSettings"]
+__all__ = [
+    "FINANCIAL_FORMS",
+    "STATEMENT_FORMS",
+    "EdgarCompanyFacts",
+    "EdgarHttpSource",
+    "EdgarSettings",
+    "capture_issuer",
+    "json_object",
+]

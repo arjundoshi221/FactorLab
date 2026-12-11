@@ -35,6 +35,19 @@ from factorlab.ingest.datasets.common import (
     InstrumentRef,
     WriteResult,
 )
+from factorlab.ingest.datasets.corporate_actions import (
+    CorporateActionRecord,
+    CorporateActionsSink,
+    CorporateActionsSource,
+)
+from factorlab.ingest.datasets.earnings import (
+    EarningsEventRecord,
+    EarningsEventsSource,
+    EarningsSink,
+    EstimateRecord,
+    EstimatesSink,
+    EstimatesSource,
+)
 from factorlab.ingest.datasets.fundamentals import (
     CompanyRequest,
     FinancialStatementsSource,
@@ -69,6 +82,11 @@ from factorlab.ingest.datasets.reference import (
     InstrumentRecord,
     InstrumentSink,
     ReferenceRequest,
+)
+from factorlab.ingest.datasets.shareholding import (
+    ShareholdingRecord,
+    ShareholdingSink,
+    ShareholdingSource,
 )
 from factorlab.ingest.datasets.universe import (
     ConstituentRecord,
@@ -191,6 +209,49 @@ DATASETS: dict[str, DatasetSpec] = {
             capability=FinancialStatementsSource,
         ),
         DatasetSpec(
+            id="fundamentals.earnings_events",
+            tables=("fundamentals.earnings_events",),
+            request_type=CompanyRequest,
+            record_types=(EarningsEventRecord,),
+            sink_protocol=EarningsSink,
+            sink_method="write_earnings_events",
+            requires_alias=False,  # issuers are EntityRefs (CIK), resolved by the DB service
+            source_keyed=True,  # each source's snapshots sit side by side
+            capability=EarningsEventsSource,
+        ),
+        DatasetSpec(
+            id="fundamentals.estimates",
+            tables=("fundamentals.estimates",),
+            request_type=CompanyRequest,
+            record_types=(EstimateRecord,),
+            sink_protocol=EstimatesSink,
+            sink_method="write_estimates",
+            requires_alias=False,
+            source_keyed=True,
+            capability=EstimatesSource,
+        ),
+        DatasetSpec(
+            id="fundamentals.shareholding",
+            tables=("fundamentals.shareholding_patterns",),
+            request_type=CompanyRequest,
+            record_types=(ShareholdingRecord,),
+            sink_protocol=ShareholdingSink,
+            sink_method="write_shareholding",
+            requires_alias=False,  # issuers are EntityRefs (ISIN), resolved by the DB service
+            source_keyed=True,
+            capability=ShareholdingSource,
+        ),
+        DatasetSpec(
+            id="ref.corporate_actions",
+            tables=("ref.corporate_actions",),
+            request_type=CompanyRequest,
+            record_types=(CorporateActionRecord,),
+            sink_protocol=CorporateActionsSink,
+            sink_method="write_corporate_actions",
+            requires_alias=False,  # securities resolve by ISIN
+            capability=CorporateActionsSource,
+        ),
+        DatasetSpec(
             id="broker.snapshot",
             tables=(
                 "broker.positions_snapshot",
@@ -292,9 +353,18 @@ __all__ = [
     "ContractQuoteSink",
     "ContractRecord",
     "ContractSink",
+    "CorporateActionRecord",
+    "CorporateActionsSink",
+    "CorporateActionsSource",
     "DatasetSource",
     "DatasetSpec",
+    "EarningsEventRecord",
+    "EarningsEventsSource",
+    "EarningsSink",
     "EntityRef",
+    "EstimateRecord",
+    "EstimatesSink",
+    "EstimatesSource",
     "ExecutionRecord",
     "FetchUnit",
     "InstrumentRecord",
@@ -307,6 +377,9 @@ __all__ = [
     "SectorRecord",
     "SectorSink",
     "SeriesWindow",
+    "ShareholdingRecord",
+    "ShareholdingSink",
+    "ShareholdingSource",
     "SharesOutstandingRecord",
     "SharesOutstandingSink",
     "SnapshotRequest",

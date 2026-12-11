@@ -14,7 +14,13 @@ for development and ops. It never imports a provider (doc 07 rule R4; test rule 
 
 - Owns: [cli.py](src/factorlab/orchestration/cli.py): argument parsing, binding
   selection, request building per dataset, sink choice (dry run or ClickHouse), exit
-  status, the daemon loop and its session gate (`MARKET_WINDOWS`, `in_session`).
+  status, the daemon loop and its session gate (`MARKET_WINDOWS`, `in_session`);
+  [fundamentals.py](src/factorlab/orchestration/fundamentals.py): the market-neutral
+  fundamentals cycle (`plan_companies`, `link_issuers`, `due_companies`, `standardize`,
+  `run_once`, `collect`, `earnings_bindings`, `primary_binding`, `next_run`,
+  `link_alias`), parameterized by a frozen `FundamentalsMarket` profile (`market`,
+  `country_code`, `alias_kind`, `scheme`, `service`, `default_after`). Components keep
+  their own `main()` and profile (`ingest-us`: `US_PROFILE`).
 - Does not own: the engine, registry and bindings model (`factorlab-ingest`), sinks
   (`factorlab-storage`), provider lists (`PROVIDERS` in each ingest component's `providers.py`), compose
   services and schedules (`components/*/component.yaml`), maintained component
@@ -62,7 +68,8 @@ No direct environment reads. Provider credentials are resolved inside providers.
 ## Dependencies and contracts
 
 - Workspace: `factorlab-core`, `factorlab-runtime`, `factorlab-calendars`,
-  `factorlab-ingest`, `factorlab-storage`; third party `tzdata`.
+  `factorlab-ingest`, `factorlab-storage`, `factorlab-fundamentals`; third party
+  `tzdata`, `clickhouse-connect` (the fundamentals cycle's job errors).
 - Exit status (`ExitCode`): `0` when every run is `success`, `3` when every run
   `failed`, otherwise `2`. `run` prints one JSON summary per binding
   (`run_id`, `source`, `pipeline`, `status`, `rows_written`, `failed_units`).
@@ -81,8 +88,8 @@ retrying next interval" on an exception. Use the
 
 ## Tests
 
-This member has no `tests/` directory; `uv run pytest libs/orchestration` collects
-nothing. Its tests live at the root: `uv run pytest tests/test_factlab_ingest_cli.py`
+`uv run pytest libs/orchestration` runs the fundamentals cycle under a non-US (India,
+ISIN) profile. The CLI tests live at the root: `uv run pytest tests/test_factlab_ingest_cli.py`
 (repository bindings validate, dry-run bars via registry and memory sink, session
 gate, daemon loop). Boundaries: `uv run pytest tests/architecture`.
 
@@ -107,3 +114,5 @@ FACTORLAB_SERVICE when a component runs it.
   `MARKET_WINDOWS` and a storage class in `ClickHouseSinks.from_environment`.
 - `LIBRARY_LAYERS` also allows `clickhouse` and `schema` imports here, but the
   pyproject does not declare them directly; add the dependency if you import them.
+
+**F-056:** `COMPANY_DATASETS` (the earnings datasets plus `fundamentals.shareholding` and `ref.corporate_actions`) are the per-company bindings `earnings_bindings` collects after the statements; `fundamentals-in` (ingest-india) uses them with `IN_PROFILE`.

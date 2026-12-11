@@ -63,3 +63,13 @@ bindings:
   # both as the authority its mounted config selects; these bindings serve generic runs.
   - {dataset: ref.universe_membership, market: USA, provider: ishares, role: shadow, priority: 90}
   - {dataset: ref.security_sectors, market: USA, provider: ishares, role: shadow, priority: 90}
+  # Earnings (F-053): fundamentals-us collects EDGAR 8-K earnings releases for the coverage
+  # list. The dataset is a source-keyed snapshot, so a calendar/consensus vendor (Finnhub,
+  # pending recorded fixtures) is another binding here at a lower priority number.
+  - {dataset: fundamentals.earnings_events, market: USA, provider: edgar, role: secondary, priority: 20}
+  # India statements from NSE results XBRL, relayed from the owner's PC (F-056, ADR-0021).
+  - {dataset: fundamentals.filings, market: IND, provider: nse, role: primary, priority: 10}
+  # Results dates from NSE board-meeting intimations (scheduled events only).
+  - {dataset: fundamentals.earnings_events, market: IND, provider: nse, role: primary, priority: 10}
+  - {dataset: fundamentals.shareholding, market: IND, provider: nse, role: primary, priority: 10}
+  - {dataset: ref.corporate_actions, market: IND, provider: nse, role: primary, priority: 10}

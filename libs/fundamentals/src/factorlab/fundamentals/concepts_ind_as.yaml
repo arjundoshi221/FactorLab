@@ -1,0 +1,452 @@
+# Canonical metric -> ordered Ind-AS tag candidates (F-056, ADR-0021).
+#
+# Same format and rules as concepts_us_gaap.yaml: the first candidate a filer reported wins
+# per period; bare tag names are `ind-as:<name>`. Tags are the element names of SEBI's
+# results XBRL (`in-capmkt` for Integrated Filings, `in-bse-fin` before them; the names
+# are shared). Banks file a different schedule (InterestEarned, Deposits, Advances...), so
+# several metrics list a bank tag after the corporate one.
+#
+# Metric names match the US file wherever the meaning matches, so models read both
+# markets the same way. Signs follow the filings: expenses, capex, dividends paid and
+# repayments are positive outflows, cash-flow totals are signed. The US `change_*`
+# working-capital metrics are left out on purpose: Ind-AS reports them with the opposite
+# sign (AdjustmentsForDecreaseIncrease...).
+#
+# Results filings carry the balance sheet and cash flow only at the half year and the
+# year end, so balance-sheet instants exist at H1/FY and cash flows have no single
+# quarters and no TTM (only six-month and annual values).
+#
+# Changing this file changes standardized output: bump IND_AS_MAPPING_VERSION in mapper.py.
+
+metrics:
+  # ── income statement ──────────────────────────────────────────────────────────
+  revenue:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [RevenueFromOperations, Income]  # banks report only total income
+  other_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [OtherIncome]
+  total_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [Income]
+  cost_of_materials:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [CostOfMaterialsConsumed]
+  purchases_stock_in_trade:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [PurchasesOfStockInTrade]
+  change_in_inventories:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ChangesInInventoriesOfFinishedGoodsWorkInProgressAndStockInTrade]
+  cost_of_revenue:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, cost_of_materials], [1, purchases_stock_in_trade], [1, change_in_inventories]]
+    partial: true
+  gross_profit:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, revenue], [-1, cost_of_revenue]]
+  employee_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [EmployeeBenefitExpense, EmployeesCost]
+  other_expenses:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [OtherExpenses, OtherOperatingExpenses]
+  total_expenses:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [Expenses, ExpenditureExcludingProvisionsAndContingencies]
+  operating_expenses:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [OperatingExpenses]  # banks
+  interest_expense:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [FinanceCosts, InterestExpended]
+  interest_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [InterestEarned]  # banks
+  net_interest_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, interest_income], [-1, interest_expense]]
+  provisions_and_contingencies:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ProvisionsOtherThanTaxAndContingencies]  # banks
+  operating_income:
+    statement: income
+    kind: duration
+    unit: currency
+    # Corporates: revenue from operations less expenses before finance costs (other
+    # income excluded, as in US operating income). Banks: operating profit before
+    # provisions.
+    tags: [OperatingProfitBeforeProvisionAndContingencies]
+    formula: [[1, revenue], [-1, total_expenses], [1, interest_expense]]
+  pretax_income_before_exceptional:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ProfitBeforeExceptionalItemsAndTax, ProfitBeforeExtraordinaryItemsAndTax]
+  exceptional_items:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ExceptionalItemsBeforeTax, ExceptionalItems]
+  pretax_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ProfitBeforeTax, ProfitLossFromOrdinaryActivitiesBeforeTax]
+  income_tax:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [TaxExpense]
+  net_income_continuing:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ProfitLossForPeriodFromContinuingOperations, ProfitLossFromOrdinaryActivitiesAfterTax]
+  share_of_associates_jv:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod, ShareOfProfitLossOfAssociates]
+  net_income_incl_minority:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ProfitLossForPeriod, ProfitLossForThePeriod]
+  net_income:
+    statement: income
+    kind: duration
+    unit: currency
+    # Owners of the parent (US NetIncomeLoss); a standalone filing has no minority, so
+    # its profit for the period is the owners' profit.
+    tags:
+      - ProfitOrLossAttributableToOwnersOfParent
+      - ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates
+      - ProfitLossForPeriod
+      - ProfitLossForThePeriod
+  total_comprehensive_income:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: [ComprehensiveIncomeForThePeriodAttributableToOwnersOfParent, ComprehensiveIncomeForThePeriod]
+  eps_basic:
+    statement: income
+    kind: duration
+    unit: per_share
+    tags: [BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations, BasicEarningsPerShareAfterExtraordinaryItems]
+  eps_diluted:
+    statement: income
+    kind: duration
+    unit: per_share
+    tags: [DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations, DilutedEarningsPerShareAfterExtraordinaryItems]
+  ebit:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, pretax_income_before_exceptional], [1, interest_expense]]
+  ebitda:
+    statement: income
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, operating_income], [1, d_and_a]]
+  paid_up_equity_capital:
+    statement: income
+    kind: duration
+    unit: currency
+    additive: false
+    tags: [PaidUpValueOfEquityShareCapital]
+  face_value:
+    statement: income
+    kind: duration
+    unit: per_share
+    additive: false
+    tags: [FaceValueOfEquityShareCapital]
+
+  # ── balance sheet (half year and year end) ────────────────────────────────────
+  cash:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [CashAndCashEquivalents, CashAndBalancesWithReserveBankOfIndia]
+  other_bank_balances:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [BankBalanceOtherThanCashAndCashEquivalents, BalancesWithBanksAndMoneyAtCallAndShortNotice]
+  short_term_investments:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [CurrentInvestments]
+  receivables:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [TradeReceivablesCurrent]
+  inventory:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Inventories]
+  other_current_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherCurrentAssets]
+  current_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [CurrentAssets]
+  ppe_net:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [PropertyPlantAndEquipment, FixedAssets]
+  capital_work_in_progress:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [CapitalWorkInProgress]
+  goodwill:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Goodwill]
+  intangibles:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherIntangibleAssets]
+  long_term_investments:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [NoncurrentInvestments, Investments]
+  loans_and_advances:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Advances]  # banks
+  other_noncurrent_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherNoncurrentAssets]
+  total_assets:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Assets]
+  payables:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [TradePayablesCurrent]
+  deposits:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Deposits]  # banks
+  short_term_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [BorrowingsCurrent]
+  current_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [CurrentLiabilities]
+  long_term_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [BorrowingsNoncurrent]
+  other_noncurrent_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherNoncurrentLiabilities]
+  liabilities_and_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [EquityAndLiabilities, CapitalAndLiabilities]
+  total_liabilities:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Liabilities]
+    formula: [[1, liabilities_and_equity], [-1, total_equity]]
+  equity_share_capital:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [EquityShareCapital, Capital]
+  other_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [OtherEquity, ReservesAndSurplus]
+  shareholders_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [EquityAttributableToOwnersOfParent]
+    formula: [[1, equity_share_capital], [1, other_equity]]
+  minority_interest:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [NonControllingInterest]
+  total_equity:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Equity]
+    formula: [[1, shareholders_equity], [1, minority_interest]]
+    partial: true
+  total_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: [Borrowings]  # banks report one line
+    formula: [[1, long_term_debt], [1, short_term_debt]]
+    partial: true
+  net_debt:
+    statement: balance
+    kind: instant
+    unit: currency
+    tags: []
+    formula: [[1, total_debt], [-1, cash], [-1, short_term_investments]]
+    partial: true
+
+  # ── cash flow statement (half year and year end) ──────────────────────────────
+  cfo:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [CashFlowsFromUsedInOperatingActivities]
+  d_and_a:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [DepreciationDepletionAndAmortisationExpense, AdjustmentsForDepreciationAndAmortisationExpense]
+  sbc:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [AdjustmentsForSharebasedPayments]
+  capex:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags:
+      - PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities
+      - PurchaseOfTangibleAssetsClassifiedAsInvestingActivities
+  acquisitions:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities]
+  cfi:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [CashFlowsFromUsedInInvestingActivities]
+  dividends_paid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [DividendsPaidClassifiedAsFinancingActivities]
+  buybacks:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [PaymentsToAcquireOrRedeemEntitysShares]
+  debt_issued:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [ProceedsFromBorrowingsClassifiedAsFinancingActivities]
+  debt_repaid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [RepaymentsOfBorrowingsClassifiedAsFinancingActivities]
+  lease_payments:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities]
+  cff:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [CashFlowsFromUsedInFinancingActivities]
+  income_taxes_paid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [IncomeTaxesPaidRefundClassifiedAsOperatingActivities]
+  interest_paid_financing:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [InterestPaidClassifiedAsFinancingActivities]
+  interest_paid_operating:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: [InterestPaidClassifiedAsOperatingActivities]
+  interest_paid:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: []  # Ind-AS lets a filer classify it under either activity
+    formula: [[1, interest_paid_financing], [1, interest_paid_operating]]
+    partial: true
+  fcf:
+    statement: cashflow
+    kind: duration
+    unit: currency
+    tags: []
+    formula: [[1, cfo], [-1, capex]]

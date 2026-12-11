@@ -33,23 +33,62 @@ from factorlab.ingest.datasets.common import (
 from factorlab.ingest.provider import Provenance, ProviderStorage, RawCapture
 
 PeriodType = Literal["annual", "quarterly", "other"]
+# Which regulator id a CompanyRef carries: SEC CIK (US) or ISIN (India and others).
+IdScheme = Literal["cik", "isin"]
+
+
+def isin_check_digit_ok(isin: str) -> bool:
+    """ISO 6166 check: letters become 10..35, then Luhn over the digit string."""
+    if len(isin) != 12 or not isin[:2].isalpha() or not isin[-1].isdigit():
+        return False
+    if not all(c.isdigit() or ("A" <= c <= "Z") for c in isin):
+        return False
+    digits = "".join(str(int(c, 36)) for c in isin)
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        n = int(ch)
+        if i % 2 == 1:
+            n *= 2
+            if n > 9:
+                n -= 9
+        total += n
+    return total % 10 == 0
 
 
 @dataclass(frozen=True, slots=True)
 class CompanyRef:
-    """Which filer to fetch: regulator id plus an optional ticker for issuer resolution."""
+    """Which filer to fetch: regulator id plus an optional ticker for issuer resolution.
 
-    cik: str
+    ``id`` is read under ``scheme``: a SEC CIK (up to 10 digits) or an ISIN (12
+    characters with a valid check digit). ``padded`` is the canonical form used as
+    the entity alias value and fetch key.
+    """
+
+    id: str
     ticker: str | None = None
     country_code: str = "US"
+    scheme: IdScheme = "cik"
 
     def __post_init__(self) -> None:
-        if not self.cik.isdigit() or len(self.cik) > 10:
-            raise ValueError(f"CIK must be up to 10 digits, got {self.cik!r}")
+        if self.scheme == "cik":
+            if not self.id.isdigit() or len(self.id) > 10:
+                raise ValueError(f"CIK must be up to 10 digits, got {self.id!r}")
+        elif self.scheme == "isin":
+            if not isin_check_digit_ok(self.id.upper()):
+                raise ValueError(f"not a valid ISIN: {self.id!r}")
+        else:
+            raise ValueError(f"unknown company id scheme {self.scheme!r}")
 
     @property
     def padded(self) -> str:
-        return self.cik.zfill(10)
+        return self.id.zfill(10) if self.scheme == "cik" else self.id.upper()
+
+    @property
+    def cik(self) -> str:
+        """The CIK as given (unpadded); only for ``scheme='cik'``."""
+        if self.scheme != "cik":
+            raise AttributeError(f"{self.scheme} CompanyRef has no CIK")
+        return self.id
 
 
 @dataclass(frozen=True, slots=True)

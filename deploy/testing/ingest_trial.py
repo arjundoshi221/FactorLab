@@ -32,6 +32,7 @@ UNITS = {
     "indexes-us": "ingest-us",
     "fundamentals-us": "ingest-us",
     "ingest-india": "ingest-india",
+    "fundamentals-in": "ingest-india",
     "ingest-broker": "ingest-broker",
 }
 COMMIT_RE = re.compile(r"[0-9a-f]{40}\Z")

@@ -4,16 +4,20 @@ schema: 1
 name: ingest-india
 kind: python
 package: factorlab-component-ingest-india
-summary: NSE equities and stock futures from Upstox into ClickHouse v2.
+summary: NSE equities and stock futures from Upstox, and NSE fundamentals, into ClickHouse v2.
 image: ghcr.io/arjundoshi221/factorlab-ingest-india
 dockerfile: components/ingest-india/Dockerfile
 entrypoint: factorlab-ingest-india
-providers: [upstox]
+providers: [upstox, nse]
 secrets: [CLICKHOUSE_PASSWORD, UPSTOX_ACCESS_TOKEN]
 services:
   - name: ingest-india
     monitor: {interval_s: 30}
     command: ["daemon", "--universe", "${UPSTOX_UNIVERSE:-full_nse_eq}", "--daemon"]
+    mode: daemon
+  - name: fundamentals-in
+    monitor: {interval_s: 60}
+    command: ["fundamentals", "--daemon"]
     mode: daemon
 health: {kind: running}
 platform:

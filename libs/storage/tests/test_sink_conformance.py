@@ -21,9 +21,12 @@ from factorlab.ingest.datasets import (
     ContractBarRecord,
     ContractQuoteRecord,
     ContractRecord,
+    CorporateActionRecord,
+    EntityRef,
     InstrumentRecord,
     InstrumentRef,
     SectorRecord,
+    ShareholdingRecord,
     SharesOutstandingRecord,
 )
 from factorlab.ingest.memory import InMemorySink
@@ -608,6 +611,66 @@ def test_shares_outstanding_are_facts_on_the_listing(harness):
         [*rows, SharesOutstandingRecord(ghost, date(2026, 9, 24), 5)],
     )
     assert (result.rows_written, result.unresolved) == (1, 1)
+
+
+def _table(harness, table: str) -> int:
+    if isinstance(harness, MemoryHarness):
+        return len(harness.sink.rows.get(table, []))
+    return len(harness.client.rows(table))
+
+
+def test_shareholding_resolves_the_issuer_and_a_refetch_replaces(harness):
+    write(harness.sink, "upsert_instruments", [instrument(UPSTOX)])
+    issuer = EntityRef("isin", ISIN, "issuer")
+    hint = InstrumentRef("", "", "NSE", "RELIANCE", "IN", isin=ISIN)
+    seen = datetime(2026, 10, 21, 10, 55, tzinfo=UTC)
+    rows = [
+        ShareholdingRecord(
+            issuer, date(2026, 9, 30), "promoter", seen, Decimal("50.44"), issuer_hint=hint
+        ),
+        ShareholdingRecord(
+            issuer, date(2026, 9, 30), "public", seen, Decimal("49.56"), issuer_hint=hint
+        ),
+    ]
+    ghost = ShareholdingRecord(
+        EntityRef("isin", "INE000000000", "issuer"), date(2026, 9, 30), "public", seen
+    )
+    result = write(harness.sink, "write_shareholding", [*rows, ghost], source="nse")
+    assert (result.rows_written, result.unresolved) == (2, 1)
+    write(harness.sink, "write_shareholding", rows, source="nse")
+    if isinstance(harness, ClickHouseHarness):  # the store keeps one row per key
+        assert _table(harness, "fundamentals.shareholding_patterns") == 2
+
+
+def test_corporate_actions_resolve_the_security_by_isin(harness):
+    write(harness.sink, "upsert_instruments", [instrument(UPSTOX)])
+    security = InstrumentRef("", "", "NSE", "RELIANCE", "IN", isin=ISIN)
+    bonus = CorporateActionRecord(
+        security, "bonus:2024-10-28", "split", date(2024, 10, 28), NOW, split_from=2, split_to=1
+    )
+    dividend = CorporateActionRecord(
+        security,
+        "dividend:2026-06-05",
+        "dividend",
+        date(2026, 6, 5),
+        NOW,
+        cash_amount=Decimal(6),
+        currency="INR",
+    )
+    ghost = InstrumentRef("", "", "NSE", "GHOST", "IN", isin="INE000000000")
+    stray = CorporateActionRecord(
+        ghost, "x", "dividend", date(2026, 1, 1), NOW, cash_amount=Decimal(1)
+    )
+    result = write(harness.sink, "write_corporate_actions", [bonus, dividend, stray], source="nse")
+    assert (result.rows_written, result.unresolved) == (2, 1)
+    write(harness.sink, "write_corporate_actions", [bonus, dividend], source="nse")
+    if isinstance(harness, ClickHouseHarness):
+        stored = harness.client.rows("ref.corporate_actions")
+        assert len(stored) == 2
+        assert {(r["action_type"], r["split_from"], r["split_to"]) for r in stored} == {
+            ("split", 2, 1),
+            ("dividend", None, None),
+        }
 
 
 class USFuturesClickHouseHarness(ClickHouseHarness):

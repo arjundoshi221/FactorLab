@@ -1,0 +1,4322 @@
+[
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2015-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2016-01-25T11:45:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "106646",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2015-12-31",
+  "category": "promoter",
+  "observed_at": "2016-01-25T11:45:02+00:00",
+  "percent": "46.66",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "106646",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2015-12-31",
+  "category": "public",
+  "observed_at": "2016-01-25T11:45:02+00:00",
+  "percent": "53.34",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "106646",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2016-04-26T00:45:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "108602",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-03-31",
+  "category": "promoter",
+  "observed_at": "2016-04-26T00:45:02+00:00",
+  "percent": "46.53",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "108602",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-03-31",
+  "category": "public",
+  "observed_at": "2016-04-26T00:45:02+00:00",
+  "percent": "53.47",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "108602",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2016-07-20T06:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "110985",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-06-30",
+  "category": "promoter",
+  "observed_at": "2016-07-20T06:40:01+00:00",
+  "percent": "46.49",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "110985",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-06-30",
+  "category": "public",
+  "observed_at": "2016-07-20T06:40:01+00:00",
+  "percent": "53.51",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "110985",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2016-10-21T06:40:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "113182",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-09-30",
+  "category": "promoter",
+  "observed_at": "2016-10-21T06:40:02+00:00",
+  "percent": "46.48",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "113182",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-09-30",
+  "category": "public",
+  "observed_at": "2016-10-21T06:40:02+00:00",
+  "percent": "53.52",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "113182",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2017-01-20T12:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "114763",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-12-31",
+  "category": "promoter",
+  "observed_at": "2017-01-20T12:40:01+00:00",
+  "percent": "46.48",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "114763",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-12-31",
+  "category": "public",
+  "observed_at": "2017-01-20T12:40:01+00:00",
+  "percent": "53.52",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "114763",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2017-04-21T10:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "117345",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-03-31",
+  "category": "promoter",
+  "observed_at": "2017-04-21T10:40:01+00:00",
+  "percent": "46.32",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "117345",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-03-31",
+  "category": "public",
+  "observed_at": "2017-04-21T10:40:01+00:00",
+  "percent": "53.68",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "117345",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2017-07-20T14:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119199",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-06-30",
+  "category": "promoter",
+  "observed_at": "2017-07-20T14:40:01+00:00",
+  "percent": "46.3",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119199",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-06-30",
+  "category": "public",
+  "observed_at": "2017-07-20T14:40:01+00:00",
+  "percent": "53.7",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119199",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-13",
+  "category": "employee_trusts",
+  "observed_at": "2017-09-14T08:40:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119483",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-13",
+  "category": "promoter",
+  "observed_at": "2017-09-14T08:40:02+00:00",
+  "percent": "47.55",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119483",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-13",
+  "category": "public",
+  "observed_at": "2017-09-14T08:40:02+00:00",
+  "percent": "52.45",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119483",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2017-10-13T17:10:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "120559",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-30",
+  "category": "promoter",
+  "observed_at": "2017-10-13T17:10:02+00:00",
+  "percent": "47.55",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "120559",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-30",
+  "category": "public",
+  "observed_at": "2017-10-13T17:10:02+00:00",
+  "percent": "52.45",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "120559",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2018-01-19T16:10:08+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "123417",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-12-31",
+  "category": "promoter",
+  "observed_at": "2018-01-19T16:10:08+00:00",
+  "percent": "47.48",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "123417",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-12-31",
+  "category": "public",
+  "observed_at": "2018-01-19T16:10:08+00:00",
+  "percent": "52.52",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "123417",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2018-04-19T09:10:08+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "125888",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-03-31",
+  "category": "promoter",
+  "observed_at": "2018-04-19T09:10:08+00:00",
+  "percent": "47.45",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "125888",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-03-31",
+  "category": "public",
+  "observed_at": "2018-04-19T09:10:08+00:00",
+  "percent": "52.55",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "125888",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2018-07-19T16:10:07+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "128374",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-06-30",
+  "category": "promoter",
+  "observed_at": "2018-07-19T16:10:07+00:00",
+  "percent": "47.35",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "128374",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-06-30",
+  "category": "public",
+  "observed_at": "2018-07-19T16:10:07+00:00",
+  "percent": "52.65",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "128374",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2018-10-17T14:10:10+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "131627",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-09-30",
+  "category": "promoter",
+  "observed_at": "2018-10-17T14:10:10+00:00",
+  "percent": "47.27",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "131627",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-09-30",
+  "category": "public",
+  "observed_at": "2018-10-17T14:10:10+00:00",
+  "percent": "52.73",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "131627",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2019-01-18T16:10:04+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "134569",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-12-31",
+  "category": "promoter",
+  "observed_at": "2019-01-18T16:10:04+00:00",
+  "percent": "47.19",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "134569",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-12-31",
+  "category": "public",
+  "observed_at": "2019-01-18T16:10:04+00:00",
+  "percent": "52.81",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "134569",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2019-04-20T07:10:07+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "137564",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-03-31",
+  "category": "promoter",
+  "observed_at": "2019-04-20T07:10:07+00:00",
+  "percent": "47.27",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "137564",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-03-31",
+  "category": "public",
+  "observed_at": "2019-04-20T07:10:07+00:00",
+  "percent": "52.73",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "137564",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2019-07-21T01:40:10+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "139358",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-06-30",
+  "category": "promoter",
+  "observed_at": "2019-07-21T01:40:10+00:00",
+  "percent": "47.29",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "139358",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-06-30",
+  "category": "public",
+  "observed_at": "2019-07-21T01:40:10+00:00",
+  "percent": "52.71",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "139358",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2019-11-20T13:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "142944",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-09-30",
+  "category": "promoter",
+  "observed_at": "2019-11-20T13:40:01+00:00",
+  "percent": "50.05",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "142944",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-09-30",
+  "category": "public",
+  "observed_at": "2019-11-20T13:40:01+00:00",
+  "percent": "49.95",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "142944",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2020-01-21T13:10:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "145807",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-12-31",
+  "category": "promoter",
+  "observed_at": "2020-01-21T13:10:03+00:00",
+  "percent": "50.03",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "145807",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-12-31",
+  "category": "public",
+  "observed_at": "2020-01-21T13:10:03+00:00",
+  "percent": "49.97",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "145807",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2020-05-14T01:40:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "148085",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-03-31",
+  "category": "promoter",
+  "observed_at": "2020-05-14T01:40:03+00:00",
+  "percent": "50.06",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "148085",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-03-31",
+  "category": "public",
+  "observed_at": "2020-05-14T01:40:03+00:00",
+  "percent": "49.93",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "148085",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-11",
+  "category": "employee_trusts",
+  "observed_at": "2020-06-15T07:10:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "148565",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-11",
+  "category": "promoter",
+  "observed_at": "2020-06-15T07:10:02+00:00",
+  "percent": "50.29",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "148565",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-11",
+  "category": "public",
+  "observed_at": "2020-06-15T07:10:02+00:00",
+  "percent": "49.71",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "148565",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2020-07-30T06:10:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "150596",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-30",
+  "category": "promoter",
+  "observed_at": "2020-07-30T06:10:02+00:00",
+  "percent": "50.37",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "150596",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-30",
+  "category": "public",
+  "observed_at": "2020-07-30T06:10:02+00:00",
+  "percent": "49.63",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "150596",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2020-10-21T18:10:06+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "153247",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-09-30",
+  "category": "promoter",
+  "observed_at": "2020-10-21T18:10:06+00:00",
+  "percent": "50.49",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "153247",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-09-30",
+  "category": "public",
+  "observed_at": "2020-10-21T18:10:06+00:00",
+  "percent": "49.51",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "153247",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2021-01-21T12:10:23+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "155478",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-12-31",
+  "category": "promoter",
+  "observed_at": "2021-01-21T12:10:23+00:00",
+  "percent": "50.54",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "155478",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-12-31",
+  "category": "public",
+  "observed_at": "2021-01-21T12:10:23+00:00",
+  "percent": "49.46",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "155478",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2021-04-20T17:40:08+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "158025",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-03-31",
+  "category": "promoter",
+  "observed_at": "2021-04-20T17:40:08+00:00",
+  "percent": "50.58",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "158025",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-03-31",
+  "category": "public",
+  "observed_at": "2021-04-20T17:40:08+00:00",
+  "percent": "49.42",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "158025",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2021-07-21T17:10:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "160568",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-06-30",
+  "category": "promoter",
+  "observed_at": "2021-07-21T17:10:03+00:00",
+  "percent": "50.59",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "160568",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-06-30",
+  "category": "public",
+  "observed_at": "2021-07-21T17:10:03+00:00",
+  "percent": "49.41",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "160568",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2022-01-06T21:25:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163182",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-09-30",
+  "category": "promoter",
+  "observed_at": "2022-01-06T21:25:01+00:00",
+  "percent": "50.61",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163182",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-09-30",
+  "category": "public",
+  "observed_at": "2022-01-06T21:25:01+00:00",
+  "percent": "49.39",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163182",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-08",
+  "category": "employee_trusts",
+  "observed_at": "2022-01-06T21:55:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163339",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-08",
+  "category": "promoter",
+  "observed_at": "2022-01-06T21:55:01+00:00",
+  "percent": "50.62",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163339",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-08",
+  "category": "public",
+  "observed_at": "2022-01-06T21:55:01+00:00",
+  "percent": "49.38",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163339",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2022-01-21T14:40:07+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "165605",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-31",
+  "category": "promoter",
+  "observed_at": "2022-01-21T14:40:07+00:00",
+  "percent": "50.61",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "165605",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-31",
+  "category": "public",
+  "observed_at": "2022-01-21T14:40:07+00:00",
+  "percent": "49.39",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "165605",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2022-04-21T14:10:36+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "168292",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-03-31",
+  "category": "promoter",
+  "observed_at": "2022-04-21T14:10:36+00:00",
+  "percent": "50.66",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "168292",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-03-31",
+  "category": "public",
+  "observed_at": "2022-04-21T14:10:36+00:00",
+  "percent": "49.34",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "168292",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2022-07-21T13:40:13+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "170678",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-06-30",
+  "category": "promoter",
+  "observed_at": "2022-07-21T13:40:13+00:00",
+  "percent": "50.62",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "170678",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-06-30",
+  "category": "public",
+  "observed_at": "2022-07-21T13:40:13+00:00",
+  "percent": "49.38",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "170678",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2022-10-23T01:40:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "173207",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-09-30",
+  "category": "promoter",
+  "observed_at": "2022-10-23T01:40:02+00:00",
+  "percent": "50.57",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "173207",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-09-30",
+  "category": "public",
+  "observed_at": "2022-10-23T01:40:02+00:00",
+  "percent": "49.43",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "173207",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2023-01-20T15:10:15+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "175390",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-12-31",
+  "category": "promoter",
+  "observed_at": "2023-01-20T15:10:15+00:00",
+  "percent": "50.49",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "175390",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-12-31",
+  "category": "public",
+  "observed_at": "2023-01-20T15:10:15+00:00",
+  "percent": "49.51",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "175390",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2023-04-20T16:20:38+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "177846",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-03-31",
+  "category": "promoter",
+  "observed_at": "2023-04-20T16:20:38+00:00",
+  "percent": "50.41",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "177846",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-03-31",
+  "category": "public",
+  "observed_at": "2023-04-20T16:20:38+00:00",
+  "percent": "49.59",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "177846",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2023-07-20T18:09:08+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180083",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-06-30",
+  "category": "promoter",
+  "observed_at": "2023-07-20T18:09:08+00:00",
+  "percent": "50.39",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180083",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-06-30",
+  "category": "public",
+  "observed_at": "2023-07-20T18:09:08+00:00",
+  "percent": "49.61",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180083",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2023-10-21T08:49:39+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "182882",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-09-30",
+  "category": "promoter",
+  "observed_at": "2023-10-21T08:49:39+00:00",
+  "percent": "50.27",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "182882",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-09-30",
+  "category": "public",
+  "observed_at": "2023-10-21T08:49:39+00:00",
+  "percent": "49.73",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "182882",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2024-01-19T16:36:24+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "185154",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-12-31",
+  "category": "promoter",
+  "observed_at": "2024-01-19T16:36:24+00:00",
+  "percent": "50.3",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "185154",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-12-31",
+  "category": "public",
+  "observed_at": "2024-01-19T16:36:24+00:00",
+  "percent": "49.7",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "185154",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2024-04-19T18:50:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "188048",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-03-31",
+  "category": "promoter",
+  "observed_at": "2024-04-19T18:50:05+00:00",
+  "percent": "50.31",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "188048",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-03-31",
+  "category": "public",
+  "observed_at": "2024-04-19T18:50:05+00:00",
+  "percent": "49.69",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "188048",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2024-07-20T13:18:46+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "190705",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-06-30",
+  "category": "promoter",
+  "observed_at": "2024-07-20T13:18:46+00:00",
+  "percent": "50.33",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "190705",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-06-30",
+  "category": "public",
+  "observed_at": "2024-07-20T13:18:46+00:00",
+  "percent": "49.67",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "190705",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2024-10-21T14:52:59+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193586",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-09-30",
+  "category": "promoter",
+  "observed_at": "2024-10-21T14:52:59+00:00",
+  "percent": "50.24",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193586",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-09-30",
+  "category": "public",
+  "observed_at": "2024-10-21T14:52:59+00:00",
+  "percent": "49.76",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193586",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-10-29",
+  "category": "employee_trusts",
+  "observed_at": "2024-11-08T14:12:54+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193683",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-10-29",
+  "category": "promoter",
+  "observed_at": "2024-11-08T14:12:54+00:00",
+  "percent": "50.24",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193683",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-10-29",
+  "category": "public",
+  "observed_at": "2024-11-08T14:12:54+00:00",
+  "percent": "49.76",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193683",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2025-01-21T11:25:29+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "195954",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-12-31",
+  "category": "promoter",
+  "observed_at": "2025-01-21T11:25:29+00:00",
+  "percent": "50.13",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "195954",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-12-31",
+  "category": "public",
+  "observed_at": "2025-01-21T11:25:29+00:00",
+  "percent": "49.87",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "195954",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2025-04-21T10:40:34+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "198754",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-03-31",
+  "category": "promoter",
+  "observed_at": "2025-04-21T10:40:34+00:00",
+  "percent": "50.11",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "198754",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-03-31",
+  "category": "public",
+  "observed_at": "2025-04-21T10:40:34+00:00",
+  "percent": "49.89",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "198754",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2025-07-21T14:40:12+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "201267",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-06-30",
+  "category": "promoter",
+  "observed_at": "2025-07-21T14:40:12+00:00",
+  "percent": "50.07",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "201267",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-06-30",
+  "category": "public",
+  "observed_at": "2025-07-21T14:40:12+00:00",
+  "percent": "49.93",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "201267",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2025-10-17T14:46:56+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "203594",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-09-30",
+  "category": "promoter",
+  "observed_at": "2025-10-17T14:46:56+00:00",
+  "percent": "50.01",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "203594",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-09-30",
+  "category": "public",
+  "observed_at": "2025-10-17T14:46:56+00:00",
+  "percent": "49.99",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "203594",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2026-01-21T13:43:20+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "207095",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-12-31",
+  "category": "promoter",
+  "observed_at": "2026-01-21T13:43:20+00:00",
+  "percent": "50.01",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "207095",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-12-31",
+  "category": "public",
+  "observed_at": "2026-01-21T13:43:20+00:00",
+  "percent": "49.99",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "207095",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2026-04-21T07:55:14+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "209982",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-03-31",
+  "category": "promoter",
+  "observed_at": "2026-04-21T07:55:14+00:00",
+  "percent": "50",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "209982",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-03-31",
+  "category": "public",
+  "observed_at": "2026-04-21T07:55:14+00:00",
+  "percent": "50",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "209982",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2026-07-16T13:54:44+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "211570",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-06-30",
+  "category": "promoter",
+  "observed_at": "2026-07-16T13:54:44+00:00",
+  "percent": "50.48",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "211570",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-06-30",
+  "category": "public",
+  "observed_at": "2026-07-16T13:54:44+00:00",
+  "percent": "49.52",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "211570",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2026-10-21T10:55:15+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "216074",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-09-30",
+  "category": "promoter",
+  "observed_at": "2026-10-21T10:55:15+00:00",
+  "percent": "50.44",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "216074",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE002A01018",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-09-30",
+  "category": "public",
+  "observed_at": "2026-10-21T10:55:15+00:00",
+  "percent": "49.56",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "216074",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "RELIANCE",
+   "country_code": "IN",
+   "isin": "INE002A01018",
+   "cusip": null,
+   "figi": null
+  }
+ }
+]

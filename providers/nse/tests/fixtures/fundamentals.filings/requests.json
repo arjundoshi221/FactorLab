@@ -1,0 +1,19 @@
+[
+ {
+  "market": "IND",
+  "companies": [
+   {
+    "id": "INE002A01018",
+    "scheme": "isin",
+    "ticker": "RELIANCE",
+    "country_code": "IN"
+   },
+   {
+    "id": "INE040A01034",
+    "scheme": "isin",
+    "ticker": "HDFCBANK",
+    "country_code": "IN"
+   }
+  ]
+ }
+]

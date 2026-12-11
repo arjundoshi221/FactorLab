@@ -107,9 +107,9 @@ def test_a_reason_outside_the_policy_does_not_cover():
     assert status["reasons"] == ["holding"] and status["covered"] is False
 
 
-def test_non_us_listings_say_fundamentals_are_not_supported_yet():
+def test_india_listings_have_fundamentals_too():
     body = api(Store()).put(f"{URL}/watchlist/{INDIA}").json()
-    assert body["watchlist"] and body["fundamentals_supported"] is False
+    assert body["watchlist"] and body["fundamentals_supported"] is True
 
 
 def test_cross_site_writes_and_unknown_listings_are_refused():

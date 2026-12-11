@@ -25,6 +25,9 @@ from factorlab.components.api.portfolio_tagging import same_origin
 from factorlab.core.paths import config_dir
 from factorlab.fundamentals import CoverageMember, CoveragePolicy
 
+# Countries whose listings have a statements binding and a concept map (F-052, F-056).
+FUNDAMENTALS_COUNTRIES = frozenset({"US", "IN"})
+
 
 class WatchlistBody(BaseModel):
     note: str = Field(default="", max_length=500)
@@ -40,7 +43,7 @@ class Coverage(BaseModel):
     note: str = ""
     added_at: datetime | None = None
     updated_at: datetime | None = None
-    fundamentals_supported: bool  # US listings only for now (SEC filings)
+    fundamentals_supported: bool  # US (SEC filings) and India (NSE filings) listings
 
 
 class WatchlistItem(BaseModel):
@@ -115,7 +118,7 @@ class Service:
             note=entry.get("note", ""),
             added_at=entry.get("added_at"),
             updated_at=entry.get("updated_at"),
-            fundamentals_supported=item.country == "US",
+            fundamentals_supported=item.country in FUNDAMENTALS_COUNTRIES,
         )
 
     def set(self, listing_id: UUID, *, active: bool, note: str = "") -> Coverage:

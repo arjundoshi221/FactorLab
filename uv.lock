@@ -31,6 +31,7 @@ members = [
     "factorlab-provider-house-clerk",
     "factorlab-provider-ibkr",
     "factorlab-provider-ishares",
+    "factorlab-provider-nse",
     "factorlab-provider-schwab",
     "factorlab-provider-upstox",
     "factorlab-runtime",
@@ -695,6 +696,7 @@ dependencies = [
     { name = "factorlab-core" },
     { name = "factorlab-ingest" },
     { name = "factorlab-orchestration" },
+    { name = "factorlab-provider-nse" },
     { name = "factorlab-provider-upstox" },
     { name = "factorlab-runtime" },
     { name = "factorlab-storage" },
@@ -711,6 +713,7 @@ requires-dist = [
     { name = "factorlab-core", editable = "libs/core" },
     { name = "factorlab-ingest", editable = "libs/ingest" },
     { name = "factorlab-orchestration", editable = "libs/orchestration" },
+    { name = "factorlab-provider-nse", editable = "providers/nse" },
     { name = "factorlab-provider-upstox", editable = "providers/upstox" },
     { name = "factorlab-runtime", editable = "libs/runtime" },
     { name = "factorlab-storage", editable = "libs/storage" },
@@ -916,8 +919,10 @@ name = "factorlab-orchestration"
 version = "0.1.0"
 source = { editable = "libs/orchestration" }
 dependencies = [
+    { name = "clickhouse-connect" },
     { name = "factorlab-calendars" },
     { name = "factorlab-core" },
+    { name = "factorlab-fundamentals" },
     { name = "factorlab-ingest" },
     { name = "factorlab-runtime" },
     { name = "factorlab-storage" },
@@ -926,8 +931,10 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "clickhouse-connect", specifier = ">=0.8" },
     { name = "factorlab-calendars", editable = "libs/calendars" },
     { name = "factorlab-core", editable = "libs/core" },
+    { name = "factorlab-fundamentals", editable = "libs/fundamentals" },
     { name = "factorlab-ingest", editable = "libs/ingest" },
     { name = "factorlab-runtime", editable = "libs/runtime" },
     { name = "factorlab-storage", editable = "libs/storage" },
@@ -956,6 +963,7 @@ name = "factorlab-provider-edgar"
 version = "0.1.0"
 source = { editable = "providers/edgar" }
 dependencies = [
+    { name = "factorlab-calendars" },
     { name = "factorlab-core" },
     { name = "factorlab-ingest" },
     { name = "pydantic" },
@@ -964,6 +972,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "factorlab-calendars", editable = "libs/calendars" },
     { name = "factorlab-core", editable = "libs/core" },
     { name = "factorlab-ingest", editable = "libs/ingest" },
     { name = "pydantic", specifier = ">=2.5" },
@@ -1054,6 +1063,25 @@ requires-dist = [
 name = "factorlab-provider-ishares"
 version = "0.1.0"
 source = { editable = "providers/ishares" }
+dependencies = [
+    { name = "factorlab-core" },
+    { name = "factorlab-ingest" },
+    { name = "pydantic" },
+    { name = "requests" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "factorlab-core", editable = "libs/core" },
+    { name = "factorlab-ingest", editable = "libs/ingest" },
+    { name = "pydantic", specifier = ">=2.5" },
+    { name = "requests", specifier = ">=2.32.3" },
+]
+
+[[package]]
+name = "factorlab-provider-nse"
+version = "0.1.0"
+source = { editable = "providers/nse" }
 dependencies = [
     { name = "factorlab-core" },
     { name = "factorlab-ingest" },

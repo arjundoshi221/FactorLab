@@ -21,6 +21,12 @@ import pytest
 import requests as http
 
 from factorlab.ingest.datasets import DATASETS
+from factorlab.ingest.datasets.earnings import (
+    EarningsEventRecord,
+    EarningsEventsSource,
+    EstimateRecord,
+    EstimatesSource,
+)
 from factorlab.ingest.datasets.fundamentals import (
     FinancialStatementsSource,
     FundamentalFilingRecord,
@@ -43,9 +49,36 @@ def _check_statements(cls: Any, name: str, records: list[Any]) -> None:
             assert record.form_type, f"{name}: {record.accession_number} has no form"
 
 
+def _check_events(cls: Any, name: str, records: list[Any]) -> None:
+    """EarningsEventsSource contract (F-053): one record per event, reported means known."""
+    keys = [r.event_key for r in records]
+    assert len(keys) == len(set(keys)), f"{name}: an event appears twice in one capture"
+    for record in records:
+        assert isinstance(record, EarningsEventRecord), name
+        if record.status == "reported":
+            known = (record.eps_actual, record.revenue_actual, record.accession_number)
+            assert any(v is not None for v in known), f"{name}: {record.event_key} has no result"
+        else:
+            assert record.report_date is not None, f"{name}: a scheduled event needs a date"
+
+
+def _check_estimates(cls: Any, name: str, records: list[Any]) -> None:
+    """EstimatesSource contract (F-053): one value per key, analyst rows name their author."""
+    from factorlab.ingest.datasets.earnings import snapshot_key
+
+    keys = [(r.issuer, snapshot_key(r)) for r in records]
+    assert len(keys) == len(set(keys)), f"{name}: an estimate appears twice in one capture"
+    for record in records:
+        assert isinstance(record, EstimateRecord), name
+        if record.kind == "analyst":
+            assert record.broker or record.analyst, f"{name}: an analyst row names no author"
+
+
 # Capability class -> record checks every implementation must pass on its fixtures.
 CAPABILITY_CHECKS: dict[type, Callable[[Any, str, list[Any]], None]] = {
     FinancialStatementsSource: _check_statements,
+    EarningsEventsSource: _check_events,
+    EstimatesSource: _check_estimates,
 }
 
 

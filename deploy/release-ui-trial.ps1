@@ -16,7 +16,7 @@ applies the identity repair (docs/operations/identity-repair.md).
 
 With -Trial ingest -Scope <scope>, the ingest-trial/<scope>/<short SHA> tag starts
 branch-ingest-deploy.yml: it plans, applies and verifies one ingestion scope through
-deploy/testing/ingest_trial.py (futures-us, indexes-us and fundamentals-us each add only that service). Apply
+deploy/testing/ingest_trial.py (futures-us, indexes-us, fundamentals-us and fundamentals-in each add only that service). Apply
 any schema wave the image needs first; the trial never migrates.
 
 With -Trial platform -Scope <monitor|secrets-agent|schema-migrator>, the
@@ -29,7 +29,8 @@ param(
     [ValidateSet("ui", "political", "ingest", "platform")]
     [string]$Trial = "ui",
     [ValidateSet(
-        "futures-us", "indexes-us", "fundamentals-us", "ingest-us", "ingest-india", "ingest-broker",
+        "futures-us", "indexes-us", "fundamentals-us", "fundamentals-in", "ingest-us", "ingest-india",
+        "ingest-broker",
         "monitor", "secrets-agent", "schema-migrator"
     )]
     [string]$Scope
@@ -39,7 +40,9 @@ $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
 $scopes = @{
-    ingest   = @("futures-us", "indexes-us", "fundamentals-us", "ingest-us", "ingest-india", "ingest-broker")
+    ingest   = @(
+        "futures-us", "indexes-us", "fundamentals-us", "fundamentals-in", "ingest-us", "ingest-india", "ingest-broker"
+    )
     platform = @("monitor", "secrets-agent", "schema-migrator")
 }
 if ($scopes.ContainsKey($Trial) -ne [bool]$Scope) {

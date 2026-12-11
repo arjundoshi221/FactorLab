@@ -14,6 +14,7 @@ LEGISLATOR_NAMESPACE = uuid.UUID("be05fde7-382d-4a7e-b84d-d7871c082f06")
 COMMITTEE_NAMESPACE = uuid.UUID("dd083df5-fbbc-4b07-a16e-06e4b1576533")
 POLITICAL_TRADE_NAMESPACE = uuid.UUID("52b5ecf1-d93b-425f-a84c-066a839de77c")
 FILING_NAMESPACE = uuid.UUID("3f1c9a7e-5b2d-4c8e-9a61-7d0f4e2b8c35")
+CORPORATE_ACTION_NAMESPACE = uuid.UUID("e7572e25-b17a-4a1c-a363-1b35551a0c22")
 
 
 def _text(value: Any) -> str:
@@ -95,3 +96,10 @@ def political_trade_id(trade_key: str) -> uuid.UUID:
 def filing_id(regulator: str, accession_number: str) -> uuid.UUID:
     """Canonical regulatory filing id, e.g. ``filing_id("sec", "0000320193-26-000071")``."""
     return uuid.uuid5(FILING_NAMESPACE, f"factorlab:filing:{regulator}:{accession_number}")
+
+
+def corporate_action_id(security_id: uuid.UUID, action_key: str) -> uuid.UUID:
+    """One corporate action of a security, from the source's stable ``action_key``."""
+    return uuid.uuid5(
+        CORPORATE_ACTION_NAMESPACE, f"factorlab:corporate_action:{security_id}:{action_key}"
+    )

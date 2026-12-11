@@ -90,3 +90,9 @@ it("marks holdings and reports a refused write", async () => {
   fireEvent.click(screen.getByRole("button", { name: "☆ Add to watchlist" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Cross-site watchlist writes are not allowed");
 });
+
+it("shows rupee amounts in crore with Indian grouping", () => {
+  expect(figure(3_328_610_000_000, "currency", "INR")).toBe("3,32,861 cr");
+  expect(figure(18.88, "per_share", "INR")).toBe("18.88");
+  expect(figure(130e9, "currency", "USD")).toBe("130B");
+});

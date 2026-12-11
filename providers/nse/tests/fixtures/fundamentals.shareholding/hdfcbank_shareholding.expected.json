@@ -1,0 +1,4142 @@
+[
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2015-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2016-01-15T00:45:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "104339",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2015-12-31",
+  "category": "promoter",
+  "observed_at": "2016-01-15T00:45:01+00:00",
+  "percent": "26.47",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "104339",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2015-12-31",
+  "category": "public",
+  "observed_at": "2016-01-15T00:45:01+00:00",
+  "percent": "73.53",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "104339",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2016-05-10T11:45:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "107397",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-03-31",
+  "category": "promoter",
+  "observed_at": "2016-05-10T11:45:01+00:00",
+  "percent": "26.43",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "107397",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-03-31",
+  "category": "public",
+  "observed_at": "2016-05-10T11:45:01+00:00",
+  "percent": "73.57",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "107397",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2016-07-11T11:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "109838",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-06-30",
+  "category": "promoter",
+  "observed_at": "2016-07-11T11:40:01+00:00",
+  "percent": "26.34",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "109838",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-06-30",
+  "category": "public",
+  "observed_at": "2016-07-11T11:40:01+00:00",
+  "percent": "73.66",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "109838",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2016-10-18T09:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "111679",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-09-30",
+  "category": "promoter",
+  "observed_at": "2016-10-18T09:40:01+00:00",
+  "percent": "26.21",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "111679",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-09-30",
+  "category": "public",
+  "observed_at": "2016-10-18T09:40:01+00:00",
+  "percent": "73.79",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "111679",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2017-01-06T08:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "113665",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-12-31",
+  "category": "promoter",
+  "observed_at": "2017-01-06T08:40:01+00:00",
+  "percent": "26.09",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "113665",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2016-12-31",
+  "category": "public",
+  "observed_at": "2017-01-06T08:40:01+00:00",
+  "percent": "73.91",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "113665",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2017-04-09T07:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "115853",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-03-31",
+  "category": "promoter",
+  "observed_at": "2017-04-09T07:40:01+00:00",
+  "percent": "26",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "115853",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-03-31",
+  "category": "public",
+  "observed_at": "2017-04-09T07:40:01+00:00",
+  "percent": "74",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "115853",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2017-07-07T07:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "117794",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-06-30",
+  "category": "promoter",
+  "observed_at": "2017-07-07T07:40:01+00:00",
+  "percent": "25.86",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "117794",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-06-30",
+  "category": "public",
+  "observed_at": "2017-07-07T07:40:01+00:00",
+  "percent": "74.14",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "117794",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2017-10-06T05:40:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119681",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-30",
+  "category": "promoter",
+  "observed_at": "2017-10-06T05:40:03+00:00",
+  "percent": "25.73",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119681",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-09-30",
+  "category": "public",
+  "observed_at": "2017-10-06T05:40:03+00:00",
+  "percent": "74.27",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "119681",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2018-01-17T08:40:02+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "122977",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-12-31",
+  "category": "promoter",
+  "observed_at": "2018-01-17T08:40:02+00:00",
+  "percent": "25.66",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "122977",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2017-12-31",
+  "category": "public",
+  "observed_at": "2018-01-17T08:40:02+00:00",
+  "percent": "74.34",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "122977",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2018-04-07T11:40:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "124177",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-03-31",
+  "category": "promoter",
+  "observed_at": "2018-04-07T11:40:03+00:00",
+  "percent": "25.6",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "124177",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-03-31",
+  "category": "public",
+  "observed_at": "2018-04-07T11:40:03+00:00",
+  "percent": "74.4",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "124177",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2018-07-14T09:40:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "127868",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-06-30",
+  "category": "promoter",
+  "observed_at": "2018-07-14T09:40:05+00:00",
+  "percent": "25.49",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "127868",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-06-30",
+  "category": "public",
+  "observed_at": "2018-07-14T09:40:05+00:00",
+  "percent": "74.51",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "127868",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2018-10-15T05:10:08+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "130967",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-09-30",
+  "category": "promoter",
+  "observed_at": "2018-10-15T05:10:08+00:00",
+  "percent": "26.57",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "130967",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-09-30",
+  "category": "public",
+  "observed_at": "2018-10-15T05:10:08+00:00",
+  "percent": "73.43",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "130967",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2019-01-14T07:40:07+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "133487",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-12-31",
+  "category": "promoter",
+  "observed_at": "2019-01-14T07:40:07+00:00",
+  "percent": "26.54",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "133487",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2018-12-31",
+  "category": "public",
+  "observed_at": "2019-01-14T07:40:07+00:00",
+  "percent": "73.46",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "133487",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2019-04-18T09:10:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "137173",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-03-31",
+  "category": "promoter",
+  "observed_at": "2019-04-18T09:10:05+00:00",
+  "percent": "26.5",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "137173",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-03-31",
+  "category": "public",
+  "observed_at": "2019-04-18T09:10:05+00:00",
+  "percent": "73.5",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "137173",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2019-07-11T05:40:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "138425",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-06-30",
+  "category": "promoter",
+  "observed_at": "2019-07-11T05:40:05+00:00",
+  "percent": "26.25",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "138425",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-06-30",
+  "category": "public",
+  "observed_at": "2019-07-11T05:40:05+00:00",
+  "percent": "73.75",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "138425",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2019-10-14T11:40:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "141587",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-09-30",
+  "category": "promoter",
+  "observed_at": "2019-10-14T11:40:03+00:00",
+  "percent": "26.21",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "141587",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-09-30",
+  "category": "public",
+  "observed_at": "2019-10-14T11:40:03+00:00",
+  "percent": "73.79",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "141587",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2020-01-07T09:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "143672",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-12-31",
+  "category": "promoter",
+  "observed_at": "2020-01-07T09:40:01+00:00",
+  "percent": "26.18",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "143672",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2019-12-31",
+  "category": "public",
+  "observed_at": "2020-01-07T09:40:01+00:00",
+  "percent": "73.82",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "143672",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2020-04-12T05:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "146215",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-03-31",
+  "category": "promoter",
+  "observed_at": "2020-04-12T05:40:01+00:00",
+  "percent": "26.14",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "146215",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-03-31",
+  "category": "public",
+  "observed_at": "2020-04-12T05:40:01+00:00",
+  "percent": "73.86",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "146215",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2020-07-12T09:40:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "149011",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-30",
+  "category": "promoter",
+  "observed_at": "2020-07-12T09:40:01+00:00",
+  "percent": "26.1",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "149011",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-06-30",
+  "category": "public",
+  "observed_at": "2020-07-12T09:40:01+00:00",
+  "percent": "73.9",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "149011",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2020-10-09T15:40:04+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "151256",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-09-30",
+  "category": "promoter",
+  "observed_at": "2020-10-09T15:40:04+00:00",
+  "percent": "26.02",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "151256",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-09-30",
+  "category": "public",
+  "observed_at": "2020-10-09T15:40:04+00:00",
+  "percent": "73.98",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "151256",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2021-01-08T11:40:06+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "153774",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-12-31",
+  "category": "promoter",
+  "observed_at": "2021-01-08T11:40:06+00:00",
+  "percent": "26",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "153774",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2020-12-31",
+  "category": "public",
+  "observed_at": "2021-01-08T11:40:06+00:00",
+  "percent": "74",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "153774",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2021-04-10T12:40:06+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "156498",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-03-31",
+  "category": "promoter",
+  "observed_at": "2021-04-10T12:40:06+00:00",
+  "percent": "25.97",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "156498",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-03-31",
+  "category": "public",
+  "observed_at": "2021-04-10T12:40:06+00:00",
+  "percent": "74.03",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "156498",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2021-07-10T12:40:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "158924",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-06-30",
+  "category": "promoter",
+  "observed_at": "2021-07-10T12:40:05+00:00",
+  "percent": "25.89",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "158924",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-06-30",
+  "category": "public",
+  "observed_at": "2021-07-10T12:40:05+00:00",
+  "percent": "74.11",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "158924",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2022-01-06T19:10:01+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "162639",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-09-30",
+  "category": "promoter",
+  "observed_at": "2022-01-06T19:10:01+00:00",
+  "percent": "25.83",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "162639",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-09-30",
+  "category": "public",
+  "observed_at": "2022-01-06T19:10:01+00:00",
+  "percent": "74.17",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "162639",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2022-01-10T15:40:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163978",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-31",
+  "category": "promoter",
+  "observed_at": "2022-01-10T15:40:03+00:00",
+  "percent": "25.8",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163978",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2021-12-31",
+  "category": "public",
+  "observed_at": "2022-01-10T15:40:03+00:00",
+  "percent": "74.2",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "163978",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2022-04-09T04:10:21+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "166286",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-03-31",
+  "category": "promoter",
+  "observed_at": "2022-04-09T04:10:21+00:00",
+  "percent": "25.78",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "166286",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-03-31",
+  "category": "public",
+  "observed_at": "2022-04-09T04:10:21+00:00",
+  "percent": "74.22",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "166286",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2022-07-13T14:40:03+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "169315",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-06-30",
+  "category": "promoter",
+  "observed_at": "2022-07-13T14:40:03+00:00",
+  "percent": "25.73",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "169315",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-06-30",
+  "category": "public",
+  "observed_at": "2022-07-13T14:40:03+00:00",
+  "percent": "74.27",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "169315",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2022-10-20T05:40:14+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "172097",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-09-30",
+  "category": "promoter",
+  "observed_at": "2022-10-20T05:40:14+00:00",
+  "percent": "25.64",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "172097",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-09-30",
+  "category": "public",
+  "observed_at": "2022-10-20T05:40:14+00:00",
+  "percent": "74.36",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "172097",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2023-01-17T12:10:17+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "174566",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-12-31",
+  "category": "promoter",
+  "observed_at": "2023-01-17T12:10:17+00:00",
+  "percent": "25.6",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "174566",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2022-12-31",
+  "category": "public",
+  "observed_at": "2023-01-17T12:10:17+00:00",
+  "percent": "74.4",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "174566",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2023-07-24T11:24:21+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "176474",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-03-31",
+  "category": "promoter",
+  "observed_at": "2023-07-24T11:24:21+00:00",
+  "percent": "25.59",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "176474",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-03-31",
+  "category": "public",
+  "observed_at": "2023-07-24T11:24:21+00:00",
+  "percent": "74.41",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "176474",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2023-07-05T11:51:49+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "178228",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-06-30",
+  "category": "promoter",
+  "observed_at": "2023-07-05T11:51:49+00:00",
+  "percent": "25.52",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "178228",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-06-30",
+  "category": "public",
+  "observed_at": "2023-07-05T11:51:49+00:00",
+  "percent": "74.48",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "178228",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-07-14",
+  "category": "employee_trusts",
+  "observed_at": "2023-07-21T10:35:59+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180201",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-07-14",
+  "category": "promoter",
+  "observed_at": "2023-07-21T10:35:59+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180201",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-07-14",
+  "category": "public",
+  "observed_at": "2023-07-21T10:35:59+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180201",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2023-10-04T08:46:46+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180521",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-09-30",
+  "category": "promoter",
+  "observed_at": "2023-10-04T08:46:46+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180521",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-09-30",
+  "category": "public",
+  "observed_at": "2023-10-04T08:46:46+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "180521",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2024-01-10T11:13:50+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "183667",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-12-31",
+  "category": "promoter",
+  "observed_at": "2024-01-10T11:13:50+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "183667",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2023-12-31",
+  "category": "public",
+  "observed_at": "2024-01-10T11:13:50+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "183667",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2024-04-04T07:47:28+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "185773",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-03-31",
+  "category": "promoter",
+  "observed_at": "2024-04-04T07:47:28+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "185773",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-03-31",
+  "category": "public",
+  "observed_at": "2024-04-04T07:47:28+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "185773",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2024-07-02T12:45:35+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "188593",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-06-30",
+  "category": "promoter",
+  "observed_at": "2024-07-02T12:45:35+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "188593",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-06-30",
+  "category": "public",
+  "observed_at": "2024-07-02T12:45:35+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "188593",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2024-10-04T03:20:24+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "191074",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-09-30",
+  "category": "promoter",
+  "observed_at": "2024-10-04T03:20:24+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "191074",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-09-30",
+  "category": "public",
+  "observed_at": "2024-10-04T03:20:24+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "191074",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2025-01-03T07:22:45+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193840",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-12-31",
+  "category": "promoter",
+  "observed_at": "2025-01-03T07:22:45+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193840",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2024-12-31",
+  "category": "public",
+  "observed_at": "2025-01-03T07:22:45+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "193840",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2025-04-04T11:20:10+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "196328",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-03-31",
+  "category": "promoter",
+  "observed_at": "2025-04-04T11:20:10+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "196328",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-03-31",
+  "category": "public",
+  "observed_at": "2025-04-04T11:20:10+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "196328",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2025-07-09T09:21:24+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "199268",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-06-30",
+  "category": "promoter",
+  "observed_at": "2025-07-09T09:21:24+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "199268",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-06-30",
+  "category": "public",
+  "observed_at": "2025-07-09T09:21:24+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "199268",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-08-28",
+  "category": "employee_trusts",
+  "observed_at": "2025-08-29T07:30:51+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "201570",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-08-28",
+  "category": "promoter",
+  "observed_at": "2025-08-29T07:30:51+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "201570",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-08-28",
+  "category": "public",
+  "observed_at": "2025-08-29T07:30:51+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "201570",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2025-10-08T08:50:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "204533",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-09-30",
+  "category": "promoter",
+  "observed_at": "2025-10-08T08:50:05+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "204533",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-09-30",
+  "category": "public",
+  "observed_at": "2025-10-08T08:50:05+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "204533",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-12-31",
+  "category": "employee_trusts",
+  "observed_at": "2026-01-07T05:59:00+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "204807",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-12-31",
+  "category": "promoter",
+  "observed_at": "2026-01-07T05:59:00+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "204807",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2025-12-31",
+  "category": "public",
+  "observed_at": "2026-01-07T05:59:00+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "204807",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-03-31",
+  "category": "employee_trusts",
+  "observed_at": "2026-04-02T07:10:51+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "207379",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-03-31",
+  "category": "promoter",
+  "observed_at": "2026-04-02T07:10:51+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "207379",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-03-31",
+  "category": "public",
+  "observed_at": "2026-04-02T07:10:51+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "207379",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-06-30",
+  "category": "employee_trusts",
+  "observed_at": "2026-07-03T09:03:54+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "210483",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-06-30",
+  "category": "promoter",
+  "observed_at": "2026-07-03T09:03:54+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "210483",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-06-30",
+  "category": "public",
+  "observed_at": "2026-07-03T09:03:54+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "210483",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-09-30",
+  "category": "employee_trusts",
+  "observed_at": "2026-10-06T11:30:45+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "213324",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-09-30",
+  "category": "promoter",
+  "observed_at": "2026-10-06T11:30:45+00:00",
+  "percent": "0",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "213324",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "ShareholdingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "period_end": "2026-09-30",
+  "category": "public",
+  "observed_at": "2026-10-06T11:30:45+00:00",
+  "percent": "100",
+  "shares": null,
+  "holders": null,
+  "pledged_percent": null,
+  "filing_key": "213324",
+  "revised": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ }
+]

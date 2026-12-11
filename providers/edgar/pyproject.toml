@@ -1,9 +1,10 @@
 [project]
 name = "factorlab-provider-edgar"
 version = "0.1.0"
-description = "SEC EDGAR company facts."
+description = "SEC EDGAR company facts and earnings releases."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "factorlab-calendars",
     "factorlab-core",
     "factorlab-ingest",
     "pydantic>=2.5",
@@ -11,6 +12,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
+factorlab-calendars = { workspace = true }
 factorlab-core = { workspace = true }
 factorlab-ingest = { workspace = true }
 

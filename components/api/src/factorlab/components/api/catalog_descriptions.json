@@ -311,8 +311,33 @@
     "derived.signals": {
       "description": "Same pattern."
     },
-    "fundamentals.consensus_estimates": {
-      "description": "Same pattern: filing header + line items + optional PIT snapshot MV."
+    "fundamentals.earnings_events": {
+      "columns": {
+        "accession_number": "SEC filing that announced it",
+        "entity_id": "issuer, FK ref.entities",
+        "eps_basis": "'gaap','adjusted','unknown'",
+        "eps_estimate": "consensus as the source reports it",
+        "event_key": "'FY2026Q3' or an accession number",
+        "fiscal_quarter": "1..4",
+        "observed_at": "when this became known",
+        "report_date": "New York date of the release",
+        "report_time": "'bmo','amc','dmh','unknown'",
+        "status": "'scheduled','reported'"
+      },
+      "description": "One row per source, event and observation. event_key is stable per source and event: FY<year>Q<quarter> for vendors that name the fiscal quarter, the accession number for an SEC 8-K Item 2.02 release (whose fiscal quarter the reader infers from the issuer's statement period ends). eps_basis is adjusted for vendor non-GAAP EPS."
+    },
+    "fundamentals.estimates": {
+      "columns": {
+        "basis": "'gaap','adjusted','unknown'",
+        "broker": "'' for consensus rows",
+        "bucket": "rating bucket for counts, else ''",
+        "document_id": "research document it was extracted from",
+        "estimate_kind": "'consensus_mean','guidance_low','analyst','count',...",
+        "fiscal_period": "'Q1'..'Q4','FY' or ''",
+        "fiscal_year": "0 = no fiscal period",
+        "metric": "'eps','revenue','price_target','recommendation'"
+      },
+      "description": "Replaces the deferred consensus_estimates. One row per source, metric, estimate kind, period, analyst and observation. estimate_kind is consensus_mean, consensus_median, consensus_high, consensus_low, guidance_low, guidance_mid, guidance_high, analyst (one analyst's figure, with broker and analyst named) or count (recommendation counts per bucket: strong_buy, buy, hold, sell, strong_sell). fiscal_year = 0 and fiscal_period = '' when the estimate names no fiscal period; period_end is then the snapshot month (recommendation trends) or empty."
     },
     "fundamentals.filings": {
       "columns": {
@@ -374,6 +399,18 @@
         "tag_standard": "'us-gaap','ifrs-full','factorlab_standardized'",
         "unit": "'currency','shares','ratio','count','usd_per_share'"
       }
+    },
+    "fundamentals.shareholding_patterns": {
+      "columns": {
+        "category": "'promoter','public','employee_trusts',...",
+        "entity_id": "issuer, FK ref.entities",
+        "filing_key": "the source's id for the filing",
+        "observed_at": "exchange dissemination time",
+        "percent": "of total shares, 0..100",
+        "period_end": "quarter end the pattern describes",
+        "pledged_percent": "of the category's own shares"
+      },
+      "description": "One row per issuer, period end, category, source and observation. observed_at is the exchange's dissemination time of the filing, so refetching an unchanged pattern rewrites the same key and a revision (a later dissemination for the same period) is a new row. Point-in-time reads take, per category, the newest row with observed_at <= as_of. category is promoter, public or employee_trusts from the NSE summary; a fuller pattern adds finer categories (fii, dii, mutual_funds, ...) without a schema change. Partitioned by toYear(period_end): a pattern is filed once a quarter."
     },
     "fundamentals.shares_outstanding": {
       "columns": {

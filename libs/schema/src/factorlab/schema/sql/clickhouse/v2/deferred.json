@@ -12,7 +12,6 @@
     {"name": "broker.exposure_by_trade_name_daily", "kind": "materialized_view", "reason": "Contract only; no complete DDL."},
     {"name": "broker.pnl_by_theme_daily", "kind": "materialized_view", "reason": "Contract only; no complete DDL."},
     {"name": "broker.pnl_by_trade_name_daily", "kind": "materialized_view", "reason": "Contract only; no complete DDL."},
-    {"name": "fundamentals.consensus_estimates", "kind": "table", "reason": "Named without concrete DDL."},
     {"name": "fundamentals.holdings_13f", "kind": "table", "reason": "Named without concrete DDL."},
     {"name": "fundamentals.holdings_nport", "kind": "table", "reason": "Named without concrete DDL."},
     {"name": "fundamentals.insider_form4", "kind": "table", "reason": "Named without concrete DDL."},

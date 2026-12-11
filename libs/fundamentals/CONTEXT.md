@@ -13,7 +13,9 @@ public, so models, the API and later Claude summaries never see a vendor's tags.
 ## Owns and does not own
 
 - Owns: `ReportedFact` / `StandardizedFact` ([model.py](src/factorlab/fundamentals/model.py));
-  the `ConceptMapper` ABC and `UsGaapMapper` over [concepts_us_gaap.yaml](src/factorlab/fundamentals/concepts_us_gaap.yaml)
+  the `ConceptMapper` ABC, the `YamlConceptMapper` base (class vars `concepts_file`,
+  `default_taxonomy`, `taxonomies`, `version`; shared derivations) and its subclass
+  `UsGaapMapper` over [concepts_us_gaap.yaml](src/factorlab/fundamentals/concepts_us_gaap.yaml)
   ([mapper.py](src/factorlab/fundamentals/mapper.py)); fiscal periods and labels
   ([periods.py](src/factorlab/fundamentals/periods.py)); point-in-time history
   ([standardize.py](src/factorlab/fundamentals/standardize.py)); the `FundamentalsReader`
@@ -58,7 +60,9 @@ None (library). Runs are `derived.computations` rows written by the caller.
 ## Tests
 
 `uv run pytest libs/fundamentals` (a September fiscal year with a year-to-date-only Q3,
-Q4 inside the annual figure and a 10-K/A restatement).
+Q4 inside the annual figure and a 10-K/A restatement). `test_mapper_golden.py` pins the
+standardized history of the EDGAR AAPL fixture; regenerate it (`--write`) only with a
+`MAPPING_VERSION` bump.
 
 ## Release and rollback
 
@@ -72,3 +76,5 @@ standardized output needs a `MAPPING_VERSION` bump and a rebuild.
 - Quarters filed before the issuer's first 10-K in the history have no fiscal label until
   that 10-K arrives; the relabelled versions are emitted then.
 - IFRS filers (20-F / 40-F) produce nothing until an `ifrs-full` mapper is registered.
+
+**Ind-AS (F-056):** `IndAsMapper` (`IND_AS_MAPPING_VERSION = "ind-as-1"`, registered as `ind-as`) over [concepts_ind_as.yaml](src/factorlab/fundamentals/concepts_ind_as.yaml) uses the US canonical metric names plus India-only lines (`other_income`, `exceptional_items`, `pretax_income_before_exceptional`, `share_of_associates_jv`, `net_income_incl_minority`, `total_comprehensive_income`, `capital_work_in_progress`, ...) and bank candidates (`InterestEarned` → revenue). It reads taxonomy `ind-as` (consolidated) when an entity has any consolidated fact, else `ind-as-sa` (standalone) retagged as `ind-as`, never a mix. Its `_calendar` hook (a `YamlConceptMapper` extension point) derives April–March year ends from 6- and 9-month year-to-date periods and extends the latest year end across every year the facts span, so quarters are labelled before the first annual filing. Balance sheets and cash flows are half-yearly in India, so cash flow has no TTM.

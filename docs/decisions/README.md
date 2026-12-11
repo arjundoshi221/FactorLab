@@ -78,4 +78,5 @@ list.
 | [ADR-0018](0018-remote-mcp-over-access.md) | Remote ClickHouse MCP server on its own hostname behind a Cloudflare Access app with Managed OAuth | accepted (unconfirmed) | 2026-12-02 |
 | [ADR-0019](0019-vendor-abstraction-for-fundamentals-and-research.md) | Every fundamentals and research source sits behind an abstract capability class | proposed (unconfirmed) | 2026-12-04 |
 | [ADR-0020](0020-research-documents-and-llm-usage.md) | Research documents are stored as ClickHouse blobs and analysed by an LLM in a separate runner, under a cost cap | proposed (unconfirmed) | 2026-12-04 |
+| [ADR-0021](0021-india-fundamentals-source-and-relay.md) | Indian fundamentals come from NSE XBRL, fetched on a residential connection and relayed to the VPS | proposed (unconfirmed) | 2026-12-11 |
 <!-- END GENERATED: decisions index -->

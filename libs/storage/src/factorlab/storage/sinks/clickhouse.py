@@ -36,6 +36,8 @@ from factorlab.storage.canonical_ids import natural_contract_id, natural_listing
 from factorlab.storage.clickhouse import _decimal, _decoded_text, _version
 from factorlab.storage.sinks.calendar import canonical_bar_time, session_for, trade_date_for
 from factorlab.storage.sinks.classification import ClassificationSinkMixin
+from factorlab.storage.sinks.company_events import CompanyEventsSinkMixin
+from factorlab.storage.sinks.earnings import EarningsSinkMixin
 from factorlab.storage.sinks.fundamentals import FundamentalsSinkMixin
 from factorlab.storage.sinks.identity import (
     ContractIdentity,
@@ -62,7 +64,13 @@ def _utc(value: datetime) -> datetime:
     return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
 
 
-class ClickHouseSinks(PoliticalSinkMixin, FundamentalsSinkMixin, ClassificationSinkMixin):
+class ClickHouseSinks(
+    PoliticalSinkMixin,
+    FundamentalsSinkMixin,
+    EarningsSinkMixin,
+    CompanyEventsSinkMixin,
+    ClassificationSinkMixin,
+):
     """Dataset sinks + ``ReferenceReader`` / ``CheckpointStore`` / ``RawArchiveReader``."""
 
     def __init__(self, storage: Any) -> None:

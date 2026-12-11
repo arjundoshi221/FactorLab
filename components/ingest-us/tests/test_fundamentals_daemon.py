@@ -276,3 +276,55 @@ def test_next_run_is_the_next_daily_slot():
     from datetime import time
 
     assert job.next_run(at(2026, 1, 5), time(3, 30)) == datetime(2026, 1, 6, 3, 30, tzinfo=UTC)
+
+
+def test_earnings_are_collected_for_every_mapped_company_daily():
+    store = Store(stored={AAPL, MSFT}, latest={E_AAPL: at(2025, 5, 1), E_MSFT: at(2025, 5, 1)})
+    asked = []
+
+    def earnings(request):
+        asked.append([c.padded for c in request.companies])
+        return {"fundamentals.earnings_events:finnhub": {"status": "success", "rows_written": 0}}
+
+    summary = job.run_once(
+        store=store,
+        coverage=Coverage(),
+        policy=POLICY,
+        identifiers=Identifiers(),
+        source=Statements(),
+        fetch=lambda request: Summary(),
+        mapper=UsGaapMapper(),
+        earnings=earnings,
+    )
+    # Nothing was due for statements, but earnings cover the whole mapped list.
+    assert summary["fetched"] == 0 and asked == [[AAPL, MSFT]]
+    assert summary["earnings"]["fundamentals.earnings_events:finnhub"]["status"] == "success"
+
+
+def test_one_failing_earnings_binding_does_not_stop_the_others(monkeypatch):
+    from factorlab.ingest.bindings import Binding
+
+    monkeypatch.setattr(
+        job, "monitor_client", lambda service: type("M", (), {"error": lambda *a, **k: None})()
+    )
+    finnhub = Binding(dataset="fundamentals.earnings_events", market="USA", provider="finnhub")
+    edgar = Binding(
+        dataset="fundamentals.earnings_events", market="USA", provider="edgar", role="secondary"
+    )
+
+    def run(binding, request):
+        if binding.provider == "finnhub":
+            raise RuntimeError("boom")
+        return Summary(rows_written=2)
+
+    out = job.collect([finnhub, edgar], run)(job.CompanyRequest("USA", ()))  # pyright: ignore[reportPrivateImportUsage]
+    assert out["fundamentals.earnings_events:finnhub"]["status"] == "failed"
+    assert out["fundamentals.earnings_events:edgar"] == {"status": "success", "rows_written": 2}
+
+
+def test_earnings_bindings_are_the_shipped_writing_ones():
+    from factorlab.ingest.bindings import load_bindings
+
+    chosen = job.earnings_bindings(load_bindings().bindings, ("edgar",))
+    assert {b.pipeline for b in chosen} == {"fundamentals.earnings_events:edgar"}
+    assert job.earnings_bindings(load_bindings().bindings, ("edgar",))[0].provider == "edgar"

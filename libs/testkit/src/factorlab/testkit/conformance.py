@@ -87,6 +87,17 @@ def _ref(data: Mapping[str, Any]) -> InstrumentRef:
     return InstrumentRef(**{k: v for k, v in data.items() if k != "_type"})
 
 
+def _company(data: Mapping[str, Any]) -> CompanyRef:
+    """A ``CompanyRef`` from requests.json: ``id`` (with ``scheme``) or legacy ``cik``."""
+    fields = dict(data)
+    if "cik" in fields:
+        if "id" in fields:
+            raise ValueError("a company names either cik or id, not both")
+        fields["id"] = fields.pop("cik")
+        fields.setdefault("scheme", "cik")
+    return CompanyRef(**fields)
+
+
 def load_request(dataset_id: str, data: Mapping[str, Any]) -> Any:
     spec = DATASETS[dataset_id]
     if spec.request_type is ReferenceRequest:
@@ -95,7 +106,7 @@ def load_request(dataset_id: str, data: Mapping[str, Any]) -> Any:
         return CompanyRequest(
             market=data["market"],
             params=data.get("params", {}),
-            companies=tuple(CompanyRef(**c) for c in data["companies"]),
+            companies=tuple(_company(c) for c in data["companies"]),
         )
     if spec.request_type is FilingsRequest:
         return FilingsRequest(

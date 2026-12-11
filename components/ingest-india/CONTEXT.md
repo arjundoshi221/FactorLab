@@ -28,6 +28,7 @@ expected-series inventory and fills history gaps. It is a writer component (imag
   - `daemon`: the production collector (`--universe`, `--daemon`, `--once`, plus
     quote-batch and recovery-skip options; `daemon --help`).
   - `premarket`: refresh the NSE instrument master and reference data (`--exchange`, default `NSE`).
+  - `fundamentals`: the `fundamentals-in` daemon (F-056; `--daemon`, `--rebuild`), below.
   - `engine`: the provider-agnostic engine from `factorlab.orchestration.cli`
     (validate, run, daemon, replay) restricted to this component's providers.
 - Compose service `ingest-india` ([deploy/compose.yaml](deploy/compose.yaml)):
@@ -120,3 +121,5 @@ inclusively from their last stored session. Missing requested quote instruments
 fail the unit while retaining valid finalized bars.
 
 **Collection plan (F-045):** every run records `metadata_json["config"]`: `mode` (`full`/`named`), `quote_interval_s`, `futures_interval_s` (`FUTURES_SWEEP_SECONDS`), `quote_batch_size`, `recovery` and `window_utc`. Named-universe sweeps use `NAMED_SWEEP_SECONDS` (300).
+
+**Indian fundamentals (F-056, [ADR-0021](../../docs/decisions/0021-india-fundamentals-source-and-relay.md)):** [fundamentals.py](src/factorlab/components/ingest_india/fundamentals.py) runs the shared `factorlab.orchestration.fundamentals` cycle with `IN_PROFILE` (market `IND`, country `IN`, alias and scheme `isin`, service `fundamentals-in`, after 20:30 UTC). The companies are the India members of `configs/research/coverage.yaml` (holdings and watchlist). Each cycle first writes `wanted.json` into the NSE relay directory (`NseSettings.relay_dir`, host `/var/lib/factorlab/app-data/nse-relay` → `/app/data/nse-relay`): per coverage symbol its ISIN and the `NSE:` accessions already stored (`FundamentalsStore.accessions_for`), so the PC relay ([deploy/nse-relay.ps1](../../deploy/nse-relay.ps1)) downloads only new XBRL. The cycle then runs the `nse` bindings for `fundamentals.filings`, `fundamentals.earnings_events`, `fundamentals.shareholding` and `ref.corporate_actions` from the newest relayed bundles (it never calls NSE), links issuers by ISIN alias and standardizes with `IndAsMapper` (`ind-as-1`). Compose service `fundamentals-in` mirrors `fundamentals-us` (768m, `india_runtime`, the app-data and log mounts); writes `fundamentals.filings`, `fundamentals.line_items`, `fundamentals.earnings_events`, `fundamentals.shareholding_patterns` (wave 20, must be migrated first) and `ref.corporate_actions`. Trial scope: `./deploy/release-ui-trial.ps1 -Trial ingest -Scope fundamentals-in`. Nothing arrives until the PC relay has run once after the service wrote `wanted.json`.

@@ -20,6 +20,7 @@ when anything here is stale or invalid. The `feature` skill
 | [F-050](F-050-clickhouse-mcp.md) | Remote ClickHouse MCP server so Claude clients can query the v2 data | in-progress | P1 | — | api, secrets-agent, platform |
 | [F-051](F-051-unified-portfolio-pivot.md) | One shared pivot on every portfolio page, with more attributes | in-progress | P1 | — | api, web |
 | [F-052](F-052-fundamentals-foundation.md) | Point-in-time financial statements and EPS from SEC EDGAR for the coverage list | in-progress | P1 | — | ingest, storage, schema, ingest-us, api, web |
+| [F-053](F-053-earnings-and-estimates.md) | Earnings dates, surprises, guidance and analyst estimates behind a vendor-neutral estimates contract | in-progress | P1 | — | ingest, storage, schema, ingest-us, api, web |
 | [F-043](F-043-us-futures-quotes.md) | Record US futures quotes and daily contract bars from Schwab REST | in-progress | P2 | — | ingest-us, schema-migrator, storage |
 | [F-035](F-035-udp-service-monitoring.md) | Heartbeat, warning and error monitoring over UDP | review | P1 | — | runtime, ingest, schema, platform, api, web |
 | [F-037](F-037-instrument-explorer.md) | Canonical instrument data explorer | review | P1 | — | api, web |
@@ -30,6 +31,7 @@ when anything here is stale or invalid. The `feature` skill
 | [F-045](F-045-collection-plan.md) | Show each ingestion service's universe, resolution and cadence in the hub | review | P1 | — | api, web, ingest-us, ingest-india, ingest-political, ingest-broker, ingest |
 | [F-046](F-046-terminal-ui.md) | Redesign the hub as a trading terminal with Data, Portfolio and Ops sections | review | P1 | — | web, api |
 | [F-048](F-048-portfolio-attribute-pivot.md) | Pivot portfolio holdings and tagged PnL by sector (and future attributes) | review | P1 | — | api, web |
+| [F-056](F-056-india-fundamentals.md) | Point-in-time Indian fundamentals, shareholding, corporate actions and results calendar from NSE filings | review | P1 | — | ingest, storage, schema, fundamentals, orchestration, nse, testkit, ingest-india, api, web, deploy |
 | [F-044](F-044-futures-curve-tab.md) | Show US futures curves and contracts on a Market Data Futures tab | review | P2 | — | api, web, ingest-us |
 | [F-047](F-047-flex-sync-from-hub.md) | Run the IBKR Flex history sync on demand from the hub | review | P2 | — | ingest-broker, api, web |
 | [F-006](F-006-restore-edge-access-invariants.md) | Restore the Cloudflare Access invariants on the hub hostname | planned | P0 | 2026-S20 | platform, api |
@@ -43,7 +45,6 @@ when anything here is stale or invalid. The `feature` skill
 | [F-013](F-013-apply-wave-10-source-priorities.md) | Apply wave 10 (source priorities) in production | backlog | P1 | — | schema-migrator |
 | [F-025](F-025-api-verifies-access-jwt.md) | API verifies the Cloudflare Access JWT | backlog | P1 | — | api |
 | [F-026](F-026-alert-on-errors-and-failed-runs.md) | Alert on ERROR logs and failed runs | backlog | P1 | — | platform, api |
-| [F-053](F-053-earnings-and-estimates.md) | Earnings dates, surprises, guidance and analyst estimates behind a vendor-neutral estimates contract | backlog | P1 | — | ingest, storage, schema, ingest-us, api, web |
 | [F-003](F-003-pipeline-operations.md) | Pipeline operations | backlog | P2 | — | api, web, platform |
 | [F-014](F-014-port-senate-efd.md) | Re-port Senate eFD periodic transaction reports as a provider | backlog | P2 | — | ingest-political |
 | [F-015](F-015-port-senate-stock-watcher.md) | Re-port Senate Stock Watcher as a provider | backlog | P2 | — | ingest-political |

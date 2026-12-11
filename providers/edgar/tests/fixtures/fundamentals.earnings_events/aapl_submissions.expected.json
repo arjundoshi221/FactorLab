@@ -1,0 +1,38 @@
+[
+ {
+  "_type": "EarningsEventRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "cik",
+   "alias_value": "0000320193",
+   "entity_type": "issuer",
+   "name": "Apple Inc."
+  },
+  "event_key": "0000320193-26-000085",
+  "status": "reported",
+  "observed_at": "2026-07-31T20:31:10+00:00",
+  "report_date": "2026-07-31",
+  "report_time": "amc",
+  "fiscal_year": null,
+  "fiscal_quarter": null,
+  "period_end": null,
+  "eps_actual": null,
+  "eps_estimate": null,
+  "revenue_actual": null,
+  "revenue_estimate": null,
+  "eps_basis": "unknown",
+  "currency": null,
+  "accession_number": "0000320193-26-000085",
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "",
+   "trading_symbol": "AAPL",
+   "country_code": "US",
+   "isin": null,
+   "cusip": null,
+   "figi": null
+  }
+ }
+]

@@ -19,6 +19,7 @@ const matrix = {
   total: 1, limit: 1, offset: 0, generated_at: "", expected_sessions: {}, unavailable: [],
 };
 const fundamentals = { kind: "listing", id: ID, entity_id: "e", symbol: "ABBV", name: "AbbVie Inc", basis: "quarter", as_of: "2026-10-30T00:00:00Z", known_at: null, mapping: "us-gaap-1", currency: null, periods: [], labels: [], statements: [], chart: [] };
+const earnings = { kind: "listing", id: ID, entity_id: "e", symbol: "ABBV", name: "AbbVie Inc", as_of: "2026-10-30T00:00:00Z", known_at: null, next: null, history: [], consensus: [], recommendations: [], sources: [] };
 const coverage = { listing_id: ID, symbol: "ABBV", covered: true, reasons: ["holding"], policy: ["holding", "watchlist"], watchlist: false, note: "", added_at: null, updated_at: null, fundamentals_supported: true };
 const response = (body: unknown) => ({ ok: true, json: async () => body });
 
@@ -28,7 +29,7 @@ afterEach(() => vi.unstubAllGlobals());
 it("shows the price, stats, position and links instead of database tables", async () => {
   const fetcher = vi.fn(async (url: string) => {
     const range = new URL(url, "http://x").searchParams.get("range");
-    return response(url.includes("/prices") ? prices(range!) : url.includes("/matrix") ? matrix : url.includes("/fundamentals") ? fundamentals : url.includes("/coverage/") ? coverage : identity);
+    return response(url.includes("/prices") ? prices(range!) : url.includes("/matrix") ? matrix : url.includes("/fundamentals") ? fundamentals : url.includes("/earnings") ? earnings : url.includes("/coverage/") ? coverage : identity);
   });
   vi.stubGlobal("fetch", fetcher);
   render(<Ticker listingId={ID} />);

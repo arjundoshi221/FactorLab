@@ -75,3 +75,5 @@ The rest of the package is a library over `www.sec.gov`, `data.sec.gov` and `eft
 - Editing `rate_limits` or `api.user_agent_env` in `edgar.yaml` changes nothing. Set the top-level `EdgarSettings` field names instead.
 - An empty `tags` pulls every concept, and a large filer's companyfacts payload is big. Narrow `tags` for experiments.
 - The unexported, unused `company_rss_url` helper was removed; the supported index and source APIs remain.
+
+**Earnings releases (F-053):** [earnings_source.py](src/factorlab/sources/edgar/earnings_source.py) `EdgarEarningsReleases` (`EarningsEventsSource`, binding priority 20 behind finnhub) reads `submissions` and emits one `reported` event per original 8-K whose items include 2.02: `event_key` = accession number, `observed_at` = SEC acceptance, `report_time` from the New York acceptance time (before 09:30 `bmo`, from 16:00 `amc`, else `dmh`). It shares `EdgarHttpSource` (transport, `_company_units`) with `EdgarCompanyFacts`. Depends on `factorlab-calendars` for the NY zone.

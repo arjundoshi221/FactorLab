@@ -1,6 +1,9 @@
 # India Fundamentals — NSE / BSE / SEBI Filings
 
-> Status: `[design]` — research complete, endpoints identified, code not yet built
+> Status: `[design]` — superseded for financials, shareholding, corporate actions and board meetings by
+> [ADR-0021](../../decisions/0021-india-fundamentals-source-and-relay.md) (F-056): the 2026-12-11 probe found BSE's API
+> blocked by Akamai (403) even from a residential connection, and both exchanges blocked from the VPS. Those datasets
+> come from NSE through the PC relay. Insider trading, SAST and bulk/block deals below are still design only.
 
 ## Purpose
 
@@ -542,10 +545,10 @@ If the scraping approach proves too fragile (especially NSE):
 
 ## 14. Open Questions
 
-- [ ] BSE API endpoint verification — need to probe live to confirm current response shapes (anti-scraping may have changed since last check)
+- [x] BSE API endpoint verification — 2026-12-11: `403 Access Denied` (Akamai) on announcements, results, shareholding, corporate actions and board meetings, from both the PC and the VPS. See ADR-0021.
 - [ ] BSE scrip code bulk download — is the CSV at `List_Scrips.aspx` still freely downloadable?
 - [ ] NSE cookie management — should we use `jugaad-data`'s session handler as a dependency, or build our own?
-- [ ] XBRL financials — is parsing BSE XBRL filings (using `arelle` or `python-xbrl`) worth the complexity for quarterly results, or better to scrape the JSON endpoints?
+- [x] XBRL financials — yes: NSE's XBRL instances (`in-capmkt` / legacy `in-bse-fin` taxonomies) are flat and parse with the standard library; F-056 does this.
 - [ ] Backfill depth — how far back do we need insider trading history? 2 years (BSE API) vs. 5+ years (manual scraping)?
 - [ ] Schema namespace — insider trades in `alt_political` (governance data) vs. a new `governance` schema? Currently matches US senator trades pattern.
 - [ ] Rate limit testing — need to empirically measure BSE's actual rate limits (documented nowhere)

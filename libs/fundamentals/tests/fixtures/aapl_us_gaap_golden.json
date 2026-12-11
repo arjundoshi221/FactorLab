@@ -1,0 +1,101 @@
+{
+ "version": "us-gaap-1",
+ "facts": 5,
+ "history": [
+  {
+   "entity": "00000000-0000-0000-0000-000000320193",
+   "metric": "revenue",
+   "basis": "annual",
+   "period_end": "2025-09-27",
+   "period_start": "2024-09-29",
+   "value": "416161000000",
+   "unit": "currency",
+   "currency": "USD",
+   "statement": "income",
+   "fiscal_year": 2025,
+   "fiscal_quarter": null,
+   "method": "reported",
+   "source_tags": [
+    "us-gaap:Revenues"
+   ],
+   "filing": "0000320193-25-000079",
+   "as_of": "2025-10-31T00:00:00+00:00"
+  },
+  {
+   "entity": "00000000-0000-0000-0000-000000320193",
+   "metric": "revenue",
+   "basis": "annual",
+   "period_end": "2025-09-27",
+   "period_start": "2024-09-29",
+   "value": "416200000000",
+   "unit": "currency",
+   "currency": "USD",
+   "statement": "income",
+   "fiscal_year": 2025,
+   "fiscal_quarter": null,
+   "method": "reported",
+   "source_tags": [
+    "us-gaap:Revenues"
+   ],
+   "filing": "0000320193-26-000080",
+   "as_of": "2026-02-02T00:00:00+00:00"
+  },
+  {
+   "entity": "00000000-0000-0000-0000-000000320193",
+   "metric": "revenue",
+   "basis": "quarter",
+   "period_end": "2026-06-27",
+   "period_start": "2026-03-29",
+   "value": "94040000000",
+   "unit": "currency",
+   "currency": "USD",
+   "statement": "income",
+   "fiscal_year": 2026,
+   "fiscal_quarter": 3,
+   "method": "reported",
+   "source_tags": [
+    "us-gaap:Revenues"
+   ],
+   "filing": "0000320193-26-000071",
+   "as_of": "2026-08-01T00:00:00+00:00"
+  },
+  {
+   "entity": "00000000-0000-0000-0000-000000320193",
+   "metric": "eps_diluted",
+   "basis": "quarter",
+   "period_end": "2026-06-27",
+   "period_start": "2026-03-29",
+   "value": "1.57",
+   "unit": "per_share",
+   "currency": "USD",
+   "statement": "income",
+   "fiscal_year": 2026,
+   "fiscal_quarter": 3,
+   "method": "reported",
+   "source_tags": [
+    "us-gaap:EarningsPerShareDiluted"
+   ],
+   "filing": "0000320193-26-000071",
+   "as_of": "2026-08-01T00:00:00+00:00"
+  },
+  {
+   "entity": "00000000-0000-0000-0000-000000320193",
+   "metric": "total_assets",
+   "basis": "instant",
+   "period_end": "2026-06-27",
+   "period_start": null,
+   "value": "331495000000",
+   "unit": "currency",
+   "currency": "USD",
+   "statement": "balance",
+   "fiscal_year": 2026,
+   "fiscal_quarter": null,
+   "method": "reported",
+   "source_tags": [
+    "us-gaap:Assets"
+   ],
+   "filing": "0000320193-26-000071",
+   "as_of": "2026-08-01T00:00:00+00:00"
+  }
+ ]
+}

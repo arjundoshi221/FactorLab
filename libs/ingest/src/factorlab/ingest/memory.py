@@ -31,6 +31,12 @@ from factorlab.ingest.datasets.classification import (
     SharesOutstandingRecord,
     diff_sectors,
 )
+from factorlab.ingest.datasets.earnings import (
+    merged,
+    says_nothing_new,
+    snapshot_key,
+    snapshot_values,
+)
 from factorlab.ingest.datasets.political import (
     CommitteeRecord,
     FilingRef,
@@ -75,6 +81,8 @@ class InMemorySink(NullProviderStorage):
         self.entity_aliases: dict[tuple[str, str], set[UUID]] = {}
         self.committees: set[str] = set()
         self.filings: dict[tuple[str, str], dict[str, Any]] = {}
+        # earnings / estimates: (table, source, issuer, key) -> merged last stated values
+        self.snapshots: dict[tuple[Any, ...], dict[str, object]] = {}
 
     # -- ProviderStorage ---------------------------------------------------
     def archive_raw(self, capture: RawCapture, *, source: str, source_channel: str) -> UUID:
@@ -391,26 +399,83 @@ class InMemorySink(NullProviderStorage):
         found.sort(key=lambda r: (r.filing_date, r.filing_id), reverse=True)
         return [FilingRef(r.filing_id, r.filing_year, r.filing_url) for r in found[:limit]]
 
+    def _issuer_target(self, row: Any) -> Any:
+        """The issuer of a fundamentals-family row: its alias, else its ticker hint."""
+        targets = self.entity_aliases.get((row.issuer.alias_kind, row.issuer.alias_value), set())
+        target = next(iter(targets)) if len(targets) == 1 else None
+        if target is None and row.issuer_hint is not None:
+            target = self.resolve_listing(row.issuer_hint)  # the listing stands in for its issuer
+            if target is not None:
+                self.entity_aliases.setdefault(
+                    (row.issuer.alias_kind, row.issuer.alias_value), set()
+                ).add(target)
+        return target
+
     def write_fundamentals(self, rows: Sequence[Any], *, provenance: Provenance) -> WriteResult:
         self._check_lineage(provenance)
         written = unresolved = 0
         for row in rows:
-            targets = self.entity_aliases.get(
-                (row.issuer.alias_kind, row.issuer.alias_value), set()
-            )
-            target = next(iter(targets)) if len(targets) == 1 else None
-            if target is None and row.issuer_hint is not None:
-                target = self.resolve_listing(
-                    row.issuer_hint
-                )  # the listing stands in for its issuer
-                if target is not None:
-                    self.entity_aliases.setdefault(
-                        (row.issuer.alias_kind, row.issuer.alias_value), set()
-                    ).add(target)
+            target = self._issuer_target(row)
             if target is None:
                 unresolved += 1
                 continue
             self._store(f"fundamentals.{type(row).__name__}", row, provenance, target)
+            written += 1
+        return WriteResult(written, unresolved, written)
+
+    def _write_snapshots(
+        self, table: str, rows: Sequence[Any], provenance: Provenance
+    ) -> WriteResult:
+        """Append-only snapshots: a row equal to the source's last one for its key is skipped."""
+        self._check_lineage(provenance)
+        written = unresolved = unchanged = 0
+        for row in rows:
+            target = self._issuer_target(row)
+            if target is None:
+                unresolved += 1
+                continue
+            key = (table, provenance.source, target, snapshot_key(row))
+            if says_nothing_new(self.snapshots.get(key), row):
+                unchanged += 1
+                continue
+            full = merged(self.snapshots.get(key), row)
+            self.snapshots[key] = {**self.snapshots.get(key, {}), **snapshot_values(row)}
+            self._store(table, full, provenance, target)
+            written += 1
+        return WriteResult(written, unresolved, written + unchanged)
+
+    def write_earnings_events(self, rows: Sequence[Any], *, provenance: Provenance) -> WriteResult:
+        return self._write_snapshots("fundamentals.earnings_events", rows, provenance)
+
+    def write_estimates(self, rows: Sequence[Any], *, provenance: Provenance) -> WriteResult:
+        return self._write_snapshots("fundamentals.estimates", rows, provenance)
+
+    def write_shareholding(self, rows: Sequence[Any], *, provenance: Provenance) -> WriteResult:
+        """Keyed by issuer, period, category and dissemination time: a refetch replaces."""
+        self._check_lineage(provenance)
+        written = unresolved = 0
+        for row in rows:
+            target = self._issuer_target(row)
+            if target is None:
+                unresolved += 1
+                continue
+            self._store("fundamentals.shareholding_patterns", row, provenance, target)
+            written += 1
+        return WriteResult(written, unresolved, written)
+
+    def write_corporate_actions(
+        self, rows: Sequence[Any], *, provenance: Provenance
+    ) -> WriteResult:
+        """Resolved to the ISIN's listing; an unknown security is parked."""
+        self._check_lineage(provenance)
+        written = unresolved = 0
+        for row in rows:
+            target = self.resolve_listing(row.security)
+            if target is None:
+                self._park(provenance.source, row.security, "unknown security")
+                unresolved += 1
+                continue
+            self._store("ref.corporate_actions", row, provenance, target)
             written += 1
         return WriteResult(written, unresolved, written)
 

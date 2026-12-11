@@ -80,6 +80,17 @@ LATEST_ACCEPTANCE_SQL = (
     "SELECT entity_id, max(coalesce(accepted_at, filed_at)) FROM fundamentals.filings FINAL "
     "WHERE entity_id IN {entities:Array(UUID)} GROUP BY entity_id"
 )
+ACCESSIONS_SQL = (
+    "SELECT entity_id, accession_number FROM fundamentals.filings FINAL "
+    "WHERE entity_id IN {entities:Array(UUID)}"
+)
+ISINS_SQL = (
+    "SELECT l.listing_id, s.isin "
+    "FROM (SELECT listing_id, security_id FROM ref.listings FINAL "
+    "WHERE listing_id IN {ids:Array(UUID)}) AS l "
+    "INNER JOIN (SELECT security_id, isin FROM ref.securities FINAL "
+    "WHERE isin IS NOT NULL) AS s ON l.security_id = s.security_id"
+)
 HOLDINGS_SQL = (
     "SELECT o.listing_id, o.entity_id, l.trading_symbol, l.country_code "
     "FROM research.owned_listings AS o "
@@ -172,6 +183,39 @@ class FundamentalsStore(ComputationLog):
             ENTITIES_SQL, parameters={"kind": alias_kind, "values": sorted(set(values))}
         ).result_rows
         return {str(value): UUID(str(target)) for value, target in rows}
+
+    def isins_for(self, listing_ids: Sequence[UUID]) -> dict[UUID, str]:
+        """The ISIN of each listing's security (listings without one are absent).
+
+        India fundamentals key filers by ISIN, which lives on ``ref.securities`` and is
+        the same for a company's BSE and NSE listings.
+        """
+        if not listing_ids:
+            return {}
+        rows = self.client.query(
+            ISINS_SQL, parameters={"ids": sorted(set(listing_ids), key=str)}
+        ).result_rows
+        out: dict[UUID, str] = {}
+        for listing, isin in rows:
+            text = _text(isin).strip().upper()
+            if text:
+                out[UUID(str(listing))] = text
+        return out
+
+    def accessions_for(self, entity_ids: Sequence[UUID]) -> dict[UUID, set[str]]:
+        """Every stored filing's accession number per entity (entities with none are absent).
+
+        The NSE relay (ADR-0021) is told these, so it downloads only documents not stored.
+        """
+        if not entity_ids:
+            return {}
+        rows = self.client.query(
+            ACCESSIONS_SQL, parameters={"entities": sorted(set(entity_ids), key=str)}
+        ).result_rows
+        out: dict[UUID, set[str]] = {}
+        for entity, accession in rows:
+            out.setdefault(UUID(str(entity)), set()).add(_text(accession))
+        return out
 
     def latest_acceptance(self, entity_ids: Sequence[UUID]) -> dict[UUID, datetime]:
         """The newest stored filing acceptance per entity (entities with none are absent)."""

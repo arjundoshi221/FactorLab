@@ -33,6 +33,7 @@ SERVICE_SCOPES = {
     "futures-us": "ingest-us",
     "indexes-us": "ingest-us",
     "fundamentals-us": "ingest-us",
+    "fundamentals-in": "ingest-india",
 }
 DAEMONS = [name for name in SERVICES if name != "ingest-political"]
 PROTECTED = [

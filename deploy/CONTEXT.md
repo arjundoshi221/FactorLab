@@ -18,7 +18,7 @@ Owns Compose base (networks, tmpfs secrets, ClickHouse, optional IB Gateways, op
   `rollback-release.sh`); [logrotate/factorlab](logrotate/factorlab); [systemd/](systemd/);
   [ssh/60-factorlab-logs.conf](ssh/60-factorlab-logs.conf); [cron/](cron/); [clickhouse/](clickhouse/)
   config; [us-universe.yaml](us-universe.yaml) (seed only); [release.ps1](release.ps1);
-  [ishares-relay.ps1](ishares-relay.ps1) (operator-machine relay of the iShares IWV holdings file).
+  [ishares-relay.ps1](ishares-relay.ps1) (operator-machine relay of the iShares IWV holdings file); [nse-relay.ps1](nse-relay.ps1) (operator-machine relay of NSE filings for `fundamentals-in`, F-056/ADR-0021: downloads `wanted.json`, runs `python -m factorlab.sources.nse.relay` from the repo venv, installs bundles under `/var/lib/factorlab/app-data/nse-relay` as uid 10001; `-Register` adds the 13:00/22:30 scheduled task).
 - Does not own: each component's fragment `components/<name>/deploy/compose.yaml` and
   manifest; [compose.production.yml](compose.production.yml) is generated from the base plus
   fragments (`uv run python tools/components.py render-compose`), never edited; the tunnel

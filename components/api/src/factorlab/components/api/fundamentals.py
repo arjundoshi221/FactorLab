@@ -5,12 +5,14 @@ income statement and cash flow on the requested basis (single quarters, fiscal y
 trailing twelve months) with the balance sheet at the same period ends, as known at
 ``as_of`` (default now): a restatement filed later never leaks into an earlier view.
 A contract resolves to its underlying's issuer. Values come only through the
-``FundamentalsReader`` port; nothing here knows which vendor reported them.
+``FundamentalsReader`` port; nothing here knows which vendor reported them. The concept
+map follows the listing's country (``MAPPERS``): US GAAP for US listings, Ind-AS for
+Indian ones (F-056), each read at its own mapping version.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal, Protocol
 from uuid import UUID
@@ -22,14 +24,18 @@ from factorlab.clickhouse import ClickHouse
 from factorlab.components.api.catalog_query import CatalogError
 from factorlab.components.api.instruments import Instrument, InstrumentRepository, Kind
 from factorlab.fundamentals import (
-    MAPPING_VERSION,
     FundamentalsFrame,
     FundamentalsReader,
+    IndAsMapper,
     StandardizedFact,
     UsGaapMapper,
+    YamlConceptMapper,
 )
 
 FlowBasis = Literal["quarter", "annual", "ttm"]
+# Listing country -> the concept map its issuer's statements are standardized with.
+MAPPERS: dict[str, type[YamlConceptMapper]] = {"US": UsGaapMapper, "IN": IndAsMapper}
+DEFAULT_MAPPER: type[YamlConceptMapper] = UsGaapMapper
 STATEMENTS = ("income", "balance", "cashflow")
 # Metrics drawn on the Ticker page's chart, in this order when present.
 CHART_METRICS = ("revenue", "net_income", "eps_diluted", "fcf")
@@ -46,6 +52,10 @@ LABELS = {
     "sga": "SG&A",
     "r_and_d": "R&D",
     "capex": "Capital expenditure",
+    "pretax_income_before_exceptional": "Pretax income before exceptional items",
+    "share_of_associates_jv": "Share of associates & JVs",
+    "net_income_incl_minority": "Net income incl. minority interest",
+    "capital_work_in_progress": "Capital work in progress",
 }
 
 
@@ -87,11 +97,23 @@ class Instruments(Protocol):
     def instrument(self, kind: Kind, id: UUID) -> Instrument: ...
 
 
+def mapper_for_country(country: str) -> YamlConceptMapper:
+    return MAPPERS.get(country.strip().upper(), DEFAULT_MAPPER)()
+
+
 class Service:
-    def __init__(self, instruments: Instruments, reader: FundamentalsReader) -> None:
+    """``readers`` maps a mapping version to its reader; ``reader`` serves any other."""
+
+    def __init__(
+        self,
+        instruments: Instruments,
+        reader: FundamentalsReader,
+        *,
+        readers: Mapping[str, FundamentalsReader] | None = None,
+    ) -> None:
         self.instruments = instruments
         self.reader = reader
-        self.metrics = UsGaapMapper().metrics  # statement and display order
+        self.readers = dict(readers or {})
 
     def _label(self, basis: FlowBasis, values: Iterable[StandardizedFact], end: date) -> str:
         flow = next((v for v in values if v.period_end == end and v.basis == basis), None)
@@ -107,18 +129,18 @@ class Service:
         self, kind: Kind, id: UUID, *, basis: FlowBasis, periods: int, as_of: datetime
     ) -> FundamentalsResponse:
         item = self.instruments.instrument(kind, id)
+        mapper = mapper_for_country(item.country)
+        reader = self.readers.get(mapper.version, self.reader)
         entity = str(item.entity_id)
-        flows: FundamentalsFrame = self.reader.history(
-            entity, basis=basis, as_of=as_of, periods=periods
-        )
+        flows: FundamentalsFrame = reader.history(entity, basis=basis, as_of=as_of, periods=periods)
         ends = flows.periods()
-        balances = self.reader.history(entity, basis="instant", as_of=as_of)
+        balances = reader.history(entity, basis="instant", as_of=as_of)
         values = [*flows.values, *(v for v in balances.values if v.period_end in ends)]
         by_key = {(v.metric, v.period_end): v for v in values}
         blocks: list[StatementBlock] = []
         for statement in STATEMENTS:
             rows: list[FundamentalRow] = []
-            for metric, spec in self.metrics.items():
+            for metric, spec in mapper.metrics.items():  # statement and display order
                 if spec.statement != statement:
                     continue
                 cells = [by_key.get((metric, end)) for end in ends]
@@ -146,7 +168,7 @@ class Service:
             basis=basis,
             as_of=as_of,
             known_at=max((v.as_of for v in values), default=None),
-            mapping=MAPPING_VERSION,
+            mapping=mapper.version,
             currency=max(set(currencies), key=currencies.count) if currencies else None,
             periods=ends,
             labels=[self._label(basis, flows.values, end) for end in ends],
@@ -159,7 +181,11 @@ def service() -> Service:
     from factorlab.storage.fundamentals_store import ClickHouseFundamentalsReader
 
     client = ClickHouse.from_environment().client
-    return Service(InstrumentRepository(client), ClickHouseFundamentalsReader(client))
+    readers = {
+        m.version: ClickHouseFundamentalsReader(client, mapping=m.version)
+        for m in {*MAPPERS.values(), DEFAULT_MAPPER}
+    }
+    return Service(InstrumentRepository(client), readers[DEFAULT_MAPPER.version], readers=readers)
 
 
 router = APIRouter()

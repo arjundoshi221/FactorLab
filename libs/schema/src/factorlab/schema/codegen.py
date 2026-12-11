@@ -47,6 +47,9 @@ FORWARD_TABLES: dict[str, tuple[int, str]] = {
     "market.futures_quotes": (15, "futures_quotes"),
     "broker.statement_rows": (17, "broker_statement_rows"),
     "research.coverage": (18, "research_coverage"),
+    "fundamentals.earnings_events": (19, "earnings_estimates"),
+    "fundamentals.estimates": (19, "earnings_estimates"),
+    "fundamentals.shareholding_patterns": (20, "india_shareholding"),
 }
 
 # Alter existing registries only in a forward wave, leaving their original DDL frozen.

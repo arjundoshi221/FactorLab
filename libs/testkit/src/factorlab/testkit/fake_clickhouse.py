@@ -34,6 +34,30 @@ KEYS = {
         "dimensions",
     ),
     "market.futures_quotes": ("country_code", "contract_id", "source", "observed_at"),
+    # Wave 19 sort keys (F-053): append-only snapshots.
+    "fundamentals.earnings_events": ("entity_id", "source", "event_key", "observed_at"),
+    "fundamentals.estimates": (
+        "entity_id",
+        "metric",
+        "estimate_kind",
+        "bucket",
+        "fiscal_year",
+        "fiscal_period",
+        "period_end",
+        "source",
+        "broker",
+        "analyst",
+        "observed_at",
+    ),
+    # Wave 20 (F-056) and the wave-01 corporate actions.
+    "fundamentals.shareholding_patterns": (
+        "entity_id",
+        "period_end",
+        "category",
+        "source",
+        "observed_at",
+    ),
+    "ref.corporate_actions": ("security_id", "ex_date", "action_id"),
     "ref.legislator_terms": ("bioguide_id", "term_start"),
     "alt.political_committees": ("committee_id", "effective_from"),
     "alt.political_committee_memberships": (
@@ -398,6 +422,19 @@ class FakeClickHouse:
                         if r["effective_to"] is None
                     ]
                 )
+        for table in ("fundamentals.earnings_events", "fundamentals.estimates"):
+            if sql.startswith("SELECT entity_id, ") and f"FROM {table} FINAL" in sql:
+                # sinks/earnings.py STATE_SQL: a source's rows for some entities, oldest first
+                columns = sql.removeprefix("SELECT ").split(" FROM ")[0].split(", ")
+                found = sorted(
+                    (
+                        r
+                        for r in self.rows(table)
+                        if r["source"] == p["source"] and r["entity_id"] in p["entities"]
+                    ),
+                    key=lambda r: r["observed_at"],
+                )
+                return Result([tuple(r[c] for c in columns) for r in found])
         if sql.startswith("SELECT filing_id, ") and "FROM fundamentals.filings FINAL" in sql:
             from factorlab.storage.sinks.fundamentals import FILING_MERGE_COLUMNS
 
@@ -589,6 +626,27 @@ class FakeClickHouse:
         if sql.startswith("SELECT count() FROM meta.recovery_state FINAL"):
             return Result(
                 [(sum(r["listing_id"] in p["ids"] for r in self.log["meta.recovery_state"]),)]
+            )
+        if sql.startswith("SELECT entity_id, accession_number FROM fundamentals.filings FINAL"):
+            # FundamentalsStore.accessions_for: stored accession numbers per entity.
+            return Result(
+                [
+                    (f["entity_id"], f["accession_number"])
+                    for f in self.rows("fundamentals.filings")
+                    if f["entity_id"] in p["entities"]
+                ]
+            )
+        if sql.startswith("SELECT l.listing_id, s.isin FROM (SELECT listing_id, security_id"):
+            # FundamentalsStore.isins_for: listing -> its security's ISIN.
+            securities = {s_["security_id"]: s_ for s_ in self.rows("ref.securities")}
+            return Result(
+                [
+                    (listing["listing_id"], security["isin"])
+                    for listing in self.rows("ref.listings")
+                    if listing["listing_id"] in p["ids"]
+                    and (security := securities.get(listing["security_id"])) is not None
+                    and security.get("isin") is not None
+                ]
             )
         if sql.startswith("SELECT security_id, entity_id FROM ref.securities FINAL"):
             return Result(

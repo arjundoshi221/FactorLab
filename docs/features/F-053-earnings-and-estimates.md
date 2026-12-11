@@ -1,7 +1,7 @@
 ---
 id: F-053
 title: Earnings dates, surprises, guidance and analyst estimates behind a vendor-neutral estimates contract
-status: backlog
+status: in-progress
 priority: P1
 components: [ingest, storage, schema, ingest-us, api, web]
 owner: unassigned
@@ -9,7 +9,7 @@ sprint: null
 decisions: [ADR-0019]
 links: [F-052, F-054, F-055]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # F-053 Earnings and estimates
@@ -48,7 +48,7 @@ surprise signals need a point-in-time history that no cheap vendor sells.
 ## Acceptance criteria
 
 - [ ] Fixture tests for Finnhub normalization; snapshot writes add rows and never overwrite.
-- [ ] A fake paid-vendor subclass passes the estimates conformance suite.
+- [x] A fake paid-vendor subclass passes the estimates conformance suite.
 - [ ] Every coverage name shows its next report date and last four surprises.
 
 ## Rollout
@@ -59,3 +59,5 @@ Owner action: create a free Finnhub API key and add it to the secrets store.
 ## Log
 
 - 2026-12-04: created; backlog until F-052 lands.
+- 2026-12-07: in-progress. Wave 19 schema, ABCs and snapshot sinks, `providers/finnhub` (calendar, surprises, consensus, recommendations), EDGAR 8-K Item 2.02 releases, collection in `fundamentals-us`, `/earnings` endpoint and the Ticker page Earnings panel; `FINNHUB_API_KEY` delivered through the auth Worker and secrets-agent. Finnhub conformance fixtures await a recorded capture.
+- 2026-12-12: shipped without Finnhub (EDGAR 8-K releases only) together with F-056; `providers/finnhub` stays unwired until its fixtures are recorded.

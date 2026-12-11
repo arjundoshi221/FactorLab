@@ -1,0 +1,5253 @@
+[
+ {
+  "_type": "FundamentalFilingRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "form_type": "Integrated Filing - Financials (Consolidated)",
+  "filing_date": "2026-10-17",
+  "filing_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB.xml",
+  "period_end": "2026-09-30",
+  "period_type": "quarterly",
+  "fiscal_year": 2027,
+  "fiscal_period": "Q2",
+  "is_amendment": false,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  },
+  "accepted_at": "2026-10-17T12:17:13+00:00"
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdditionalTier1Ratio",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdditionalTier1Ratio",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForDecreaseIncreaseInInventories",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForDecreaseIncreaseInOtherCurrentAssets",
+  "period_end": "2026-09-30",
+  "value": "328010800000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForDecreaseIncreaseInTradeReceivables",
+  "period_end": "2026-09-30",
+  "value": "-3490400700000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForDepreciationAndAmortisationExpense",
+  "period_end": "2026-09-30",
+  "value": "22186800000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForDividendIncome",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForFinanceCosts",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss",
+  "period_end": "2026-09-30",
+  "value": "80118400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForIncreaseDecreaseInOtherCurrentLiabilities",
+  "period_end": "2026-09-30",
+  "value": "52027600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForIncreaseDecreaseInTradePayables",
+  "period_end": "2026-09-30",
+  "value": "2245080700000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForProvisions",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForReconcileProfitLoss",
+  "period_end": "2026-09-30",
+  "value": "-778268700000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForSharebasedPayments",
+  "period_end": "2026-09-30",
+  "value": "11174700000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForUnrealisedForeignExchangeLossesGains",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsForWorkingCapital",
+  "period_end": "2026-09-30",
+  "value": "-865281600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "AdjustmentsToProfitLoss",
+  "period_end": "2026-09-30",
+  "value": "87012900000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Advances",
+  "period_end": "2026-09-30",
+  "value": "33160575400000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Assets",
+  "period_end": "2026-09-30",
+  "value": "51658415800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "BalancesWithBanksAndMoneyAtCallAndShortNotice",
+  "period_end": "2026-09-30",
+  "value": "886440400000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "BasicEarningsPerShareAfterExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "25.93",
+  "unit": "INR/shares",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "BasicEarningsPerShareAfterExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "13.43",
+  "unit": "INR/shares",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "BasicEarningsPerShareBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "25.93",
+  "unit": "INR/shares",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "BasicEarningsPerShareBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "13.43",
+  "unit": "INR/shares",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Borrowings",
+  "period_end": "2026-09-30",
+  "value": "5941435400000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CET1Ratio",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CET1Ratio",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Capital",
+  "period_end": "2026-09-30",
+  "value": "15418600000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CapitalAndLiabilities",
+  "period_end": "2026-09-30",
+  "value": "51658415800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashAdvancesAndLoansMadeToOtherPartiesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashAndBalancesWithReserveBankOfIndia",
+  "period_end": "2026-09-30",
+  "value": "1751561100000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashAndCashEquivalentsCashFlowStatement",
+  "period_end": "2026-03-31",
+  "value": "3119260500000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashAndCashEquivalentsCashFlowStatement",
+  "period_end": "2026-09-30",
+  "value": "2638001500000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromLosingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "-124372500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInFinancingActivitiesBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "-124372500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "-13207300000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInInvestingActivitiesBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "-13207300000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "-344954700000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInOperatingActivitiesBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "-344954700000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsFromUsedInOperations",
+  "period_end": "2026-09-30",
+  "value": "-239462100000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashPaymentForInvestmentInPartnershipFirmOrAssociationOfPersonsOrLimitedLiabilityPartnerships",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashPaymentsForFutureContractsForwardContractsOptionContractsAndSwapContractsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashReceiptsFromFutureContractsForwardContractsOptionContractsAndSwapContractsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashReceiptsFromRepaymentOfAdvancesAndLoansMadeToOtherPartiesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "CashReceiptsFromShareOfProfitsOfPartnershipFirmOrAssociationOfPersonsOrLimitedLiabilityPartnerships",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Deposits",
+  "period_end": "2026-09-30",
+  "value": "33241463600000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DilutedEarningsPerShareAfterExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "25.87",
+  "unit": "INR/shares",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DilutedEarningsPerShareAfterExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "13.41",
+  "unit": "INR/shares",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DilutedEarningsPerShareBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "25.87",
+  "unit": "INR/shares",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DilutedEarningsPerShareBeforeExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "13.41",
+  "unit": "INR/shares",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DividendsPaidClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "200210500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DividendsReceivedClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "DividendsReceivedClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "EffectOfExchangeRateChangesOnCashAndCashEquivalents",
+  "period_end": "2026-09-30",
+  "value": "1275500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "EmployeesCost",
+  "period_end": "2026-09-30",
+  "value": "191166900000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "EmployeesCost",
+  "period_end": "2026-09-30",
+  "value": "97742000000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ExceptionalItems",
+  "period_end": "2026-09-30",
+  "value": "-19750400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ExceptionalItems",
+  "period_end": "2026-09-30",
+  "value": "-8370600000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ExpenditureExcludingProvisionsAndContingencies",
+  "period_end": "2026-09-30",
+  "value": "1986015100000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ExpenditureExcludingProvisionsAndContingencies",
+  "period_end": "2026-09-30",
+  "value": "964871500000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ExtraordinaryItems",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "FaceValueOfEquityShareCapital",
+  "period_end": "2026-09-30",
+  "value": "1",
+  "unit": "INR/shares",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "FaceValueOfEquityShareCapital",
+  "period_end": "2026-09-30",
+  "value": "1",
+  "unit": "INR/shares",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "FixedAssets",
+  "period_end": "2026-09-30",
+  "value": "164305300000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "GrossNonPerformingAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "GrossNonPerformingAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Income",
+  "period_end": "2026-09-30",
+  "value": "2624690500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Income",
+  "period_end": "2026-09-30",
+  "value": "1293586900000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "IncomeTaxesPaidRefundClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "IncomeTaxesPaidRefundClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "IncomeTaxesPaidRefundClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "105492600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "IncreaseDecreaseInCashAndCashEquivalents",
+  "period_end": "2026-09-30",
+  "value": "-481259000000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges",
+  "period_end": "2026-09-30",
+  "value": "-482534500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterSegmentRevenue",
+  "period_end": "2026-09-30",
+  "value": "1230605900000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterSegmentRevenue",
+  "period_end": "2026-09-30",
+  "value": "634489100000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestEarned",
+  "period_end": "2026-09-30",
+  "value": "1857069600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestEarned",
+  "period_end": "2026-09-30",
+  "value": "951316300000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestExpended",
+  "period_end": "2026-09-30",
+  "value": "982930600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestExpended",
+  "period_end": "2026-09-30",
+  "value": "506674300000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestOnBalancesWithReserveBankOfIndiaAndOtherInterBankFunds",
+  "period_end": "2026-09-30",
+  "value": "31598300000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestOnBalancesWithReserveBankOfIndiaAndOtherInterBankFunds",
+  "period_end": "2026-09-30",
+  "value": "15604600000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestOrDiscountOnAdvancesOrBills",
+  "period_end": "2026-09-30",
+  "value": "1364560400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestOrDiscountOnAdvancesOrBills",
+  "period_end": "2026-09-30",
+  "value": "700495300000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestPaidClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestPaidClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestReceivedClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "InterestReceivedClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "Investments",
+  "period_end": "2026-09-30",
+  "value": "13568504800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "NetSegmentAssets",
+  "period_end": "2026-09-30",
+  "value": "51658415800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "NetSegmentLiabilities",
+  "period_end": "2026-09-30",
+  "value": "51658415800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "NonPerformingAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "NonPerformingAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OperatingExpenses",
+  "period_end": "2026-09-30",
+  "value": "1003084500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OperatingExpenses",
+  "period_end": "2026-09-30",
+  "value": "458197200000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OperatingProfitBeforeProvisionAndContingencies",
+  "period_end": "2026-09-30",
+  "value": "638675400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OperatingProfitBeforeProvisionAndContingencies",
+  "period_end": "2026-09-30",
+  "value": "328715400000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherAdjustmentsForNoncashItems",
+  "period_end": "2026-09-30",
+  "value": "4616200000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherAdjustmentsForWhichCashEffectsAreInvestingOrFinancingCashFlow",
+  "period_end": "2026-09-30",
+  "value": "-896800000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherAdjustmentsToReconcileProfitLoss",
+  "period_end": "2026-09-30",
+  "value": "-30186400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherAssets",
+  "period_end": "2026-09-30",
+  "value": "2127028800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherCashPaymentsToAcquireEquityOrDebtInstrumentsOfOtherEntitiesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherCashPaymentsToAcquireInterestsInJointVenturesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherCashReceiptsFromSalesOfEquityOrDebtInstrumentsOfOtherEntitiesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherCashReceiptsFromSalesOfInterestsInJointVenturesClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherIncome",
+  "period_end": "2026-09-30",
+  "value": "767620900000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherIncome",
+  "period_end": "2026-09-30",
+  "value": "342270600000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherInflowsOutflowsOfCashClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "7703500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherInflowsOutflowsOfCashClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherInterest",
+  "period_end": "2026-09-30",
+  "value": "32365100000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherInterest",
+  "period_end": "2026-09-30",
+  "value": "14202200000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherLiabilitiesAndProvisions",
+  "period_end": "2026-09-30",
+  "value": "6440826300000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherOperatingExpenses",
+  "period_end": "2026-09-30",
+  "value": "811917600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherOperatingExpenses",
+  "period_end": "2026-09-30",
+  "value": "360455200000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherUnallocableExpenditureNetOffUnAllocableIncome",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "OtherUnallocableExpenditureNetOffUnAllocableIncome",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PaidUpValueOfEquityShareCapital",
+  "period_end": "2026-09-30",
+  "value": "15418600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PaidUpValueOfEquityShareCapital",
+  "period_end": "2026-09-30",
+  "value": "15418600000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PaymentForExtraordinaryItemsClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PaymentForExtraordinaryItemsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PaymentForExtraordinaryItemsClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PercentageOfGrossNpa",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PercentageOfGrossNpa",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PercentageOfNpa",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PercentageOfNpa",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PercentageOfShareHeldByGovernmentOfIndia",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PercentageOfShareHeldByGovernmentOfIndia",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromBorrowingsClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "159727400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromExtraordinaryItemsClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromExtraordinaryItemsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromExtraordinaryItemsClassifiedAsOperatingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromGovernmentGrantsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromIssuingDebenturesNotesBondsEtc",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromIssuingOtherEquityInstruments",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromIssuingShares",
+  "period_end": "2026-09-30",
+  "value": "13411000000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromSalesOfIntangibleAssetsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProceedsFromSalesOfTangibleAssetsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "1297200000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitBeforeExtraordinaryItemsAndTax",
+  "period_end": "2026-09-30",
+  "value": "538806600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates",
+  "period_end": "2026-09-30",
+  "value": "399447400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates",
+  "period_end": "2026-09-30",
+  "value": "207000300000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossForThePeriod",
+  "period_end": "2026-09-30",
+  "value": "399447400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossForThePeriod",
+  "period_end": "2026-09-30",
+  "value": "207000300000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossFromOrdinaryActivitiesAfterTax",
+  "period_end": "2026-09-30",
+  "value": "399447400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossFromOrdinaryActivitiesAfterTax",
+  "period_end": "2026-09-30",
+  "value": "207000300000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossFromOrdinaryActivitiesBeforeTax",
+  "period_end": "2026-09-30",
+  "value": "538806600000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossFromOrdinaryActivitiesBeforeTax",
+  "period_end": "2026-09-30",
+  "value": "278254800000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossOfMinorityInterest",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProfitLossOfMinorityInterest",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProvisionsOtherThanTaxAndContingencies",
+  "period_end": "2026-09-30",
+  "value": "80118400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ProvisionsOtherThanTaxAndContingencies",
+  "period_end": "2026-09-30",
+  "value": "42090000000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "PurchaseOfTangibleAssetsClassifiedAsInvestingActivities",
+  "period_end": "2026-09-30",
+  "value": "14504500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "RepaymentsOfBorrowingsClassifiedAsFinancingActivities",
+  "period_end": "2026-09-30",
+  "value": "105003900000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ReservesAndSurplus",
+  "period_end": "2026-09-30",
+  "value": "6019271900000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ReturnOnAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ReturnOnAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "pure",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "RevenueOnInvestments",
+  "period_end": "2026-09-30",
+  "value": "428545800000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "RevenueOnInvestments",
+  "period_end": "2026-09-30",
+  "value": "221014200000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentAssets",
+  "period_end": "2026-09-30",
+  "value": "51658415800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentFinanceCosts",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentFinanceCosts",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentLiabilities",
+  "period_end": "2026-09-30",
+  "value": "51658415800000",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentProfitBeforeTax",
+  "period_end": "2026-09-30",
+  "value": "558557000000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentProfitBeforeTax",
+  "period_end": "2026-09-30",
+  "value": "286625400000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentProfitLossBeforeTaxAndFinanceCosts",
+  "period_end": "2026-09-30",
+  "value": "558557000000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentProfitLossBeforeTaxAndFinanceCosts",
+  "period_end": "2026-09-30",
+  "value": "286625400000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentRevenue",
+  "period_end": "2026-09-30",
+  "value": "3855296400000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentRevenue",
+  "period_end": "2026-09-30",
+  "value": "1928076000000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentRevenueFromOperations",
+  "period_end": "2026-09-30",
+  "value": "2624690500000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "SegmentRevenueFromOperations",
+  "period_end": "2026-09-30",
+  "value": "1293586900000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ShareOfProfitAndLossFromPartnershipFirmOrAssociationOfPersonsOrLimitedLiabilityPartnerships",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ShareOfProfitLossOfAssociates",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "ShareOfProfitLossOfAssociates",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "TaxExpense",
+  "period_end": "2026-09-30",
+  "value": "139359200000",
+  "unit": "INR",
+  "period_start": "2026-04-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "TaxExpense",
+  "period_end": "2026-09-30",
+  "value": "71254500000",
+  "unit": "INR",
+  "period_start": "2026-07-01",
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "UnAllocableAssets",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ },
+ {
+  "_type": "LineItemRecord",
+  "issuer": {
+   "_type": "EntityRef",
+   "alias_kind": "isin",
+   "alias_value": "INE040A01034",
+   "entity_type": "issuer",
+   "name": null
+  },
+  "accession_number": "NSE:INTEGRATED_FILING_BANKING_1740913_17102026054812_WEB",
+  "taxonomy": "ind-as",
+  "tag": "UnAllocableLiabilities",
+  "period_end": "2026-09-30",
+  "value": "0",
+  "unit": "INR",
+  "period_start": null,
+  "frame": null,
+  "issuer_hint": {
+   "_type": "InstrumentRef",
+   "alias_kind": "",
+   "alias_value": "",
+   "exchange_code": "NSE",
+   "trading_symbol": "HDFCBANK",
+   "country_code": "IN",
+   "isin": "INE040A01034",
+   "cusip": null,
+   "figi": null
+  }
+ }
+]

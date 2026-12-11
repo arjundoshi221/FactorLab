@@ -34,6 +34,7 @@ ALLOWLIST = Path(__file__).with_name("boundary_allowlist.txt")
 
 # Provider names as they appear in `source` columns, and vendor-only codes.
 PROVIDER_TOKENS = (
+    "nse",
     "ishares",
     "upstox",
     "schwab",

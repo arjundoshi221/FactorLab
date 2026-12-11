@@ -144,3 +144,63 @@ def test_no_fundamentals_is_an_empty_view_not_an_error():
     finally:
         app.dependency_overrides.clear()
     assert body["periods"] == [] and body["statements"] == [] and body["known_at"] is None
+
+
+def test_an_indian_listing_reads_the_ind_as_mapping():
+    from factorlab.fundamentals import IND_AS_MAPPING_VERSION, IndAsMapper
+
+    class India(Instruments):
+        def instrument(self, kind, id):
+            return super().instrument(kind, id).model_copy(update={"country": "IN"})
+
+    jun, sep = date(2026, 6, 30), date(2026, 9, 30)
+    facts = [
+        ReportedFact(
+            str(ENTITY),
+            "q1",
+            at(2026, 7, 17),
+            "ind-as:RevenueFromOperations",
+            jun,
+            Decimal(100),
+            "INR",
+            date(2026, 4, 1),
+        ),
+        ReportedFact(
+            str(ENTITY),
+            "q2",
+            at(2026, 10, 30),
+            "ind-as:RevenueFromOperations",
+            sep,
+            Decimal(120),
+            "INR",
+            date(2026, 7, 1),
+        ),
+        # Every SEBI filing also reports the year to date, which fixes the April year.
+        ReportedFact(
+            str(ENTITY),
+            "q2",
+            at(2026, 10, 30),
+            "ind-as:RevenueFromOperations",
+            sep,
+            Decimal(220),
+            "INR",
+            date(2026, 4, 1),
+        ),
+    ]
+    india = InMemoryFundamentalsReader(standardize_history(facts, IndAsMapper()))
+    us = InMemoryFundamentalsReader([])
+    app.dependency_overrides[service] = lambda: Service(
+        India(), us, readers={IND_AS_MAPPING_VERSION: india}
+    )
+    try:
+        response = TestClient(app).get(
+            f"/hub/api/v1/market-data/instruments/listing/{LISTING}/fundamentals"
+        )
+    finally:
+        app.dependency_overrides.clear()
+    body = response.json()
+    assert body["mapping"] == "ind-as-1" and body["currency"] == "INR"
+    assert body["periods"] == ["2026-06-30", "2026-09-30"]
+    (income,) = body["statements"]
+    assert income["rows"][0]["metric"] == "revenue" and income["rows"][0]["values"] == [100, 120]
+    assert body["labels"] == ["FY2027 Q1", "FY2027 Q2"]

@@ -66,3 +66,13 @@ own `wave_NN_schema_<suffix>.sql`.
   `factorlab-db repartition apply --wave 18 --yes`. `wave_18_schema_research_coverage.sql`
   (generated, `FORWARD_TABLES`) adds `research.coverage`, the watchlist rows of the
   coverage list.
+- **Wave 19** (F-053): `wave_19_schema_earnings_estimates.sql` (generated,
+  `FORWARD_TABLES`) adds `fundamentals.earnings_events` and `fundamentals.estimates`,
+  append-only snapshot tables partitioned by `toYear(observed_at)`. Apply it with
+  `migrate apply --only wave_19_schema_earnings_estimates` before the first
+  `fundamentals-us` trial that collects earnings.
+- **Wave 20** (F-056): `wave_20_schema_india_shareholding.sql` (generated,
+  `FORWARD_TABLES`) adds `fundamentals.shareholding_patterns`, the quarterly India
+  shareholding pattern per category, partitioned by `toYear(period_end)`. Apply it with
+  `migrate apply --only wave_20_schema_india_shareholding` before the first
+  `fundamentals-in` trial.

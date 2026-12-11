@@ -15,22 +15,30 @@ const methods: Record<string, string> = {
   sum_4q: "Sum of four quarters", formula: "Derived from other lines",
 };
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
+const indian = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
-/** Statement figures: compact money and share counts, two decimals per share, percent ratios. */
-export function figure(value: number | null, unit: FundamentalRow["unit"]): string {
+/** Statement figures: compact money and share counts, two decimals per share, percent ratios.
+ * Rupee amounts are in crore (1 cr = 10 million) with Indian digit grouping, as Indian filings report them. */
+export function figure(value: number | null, unit: FundamentalRow["unit"], currency?: string | null): string {
   if (value === null) return "—";
   if (unit === "per_share") return value.toFixed(2);
   if (unit === "ratio") return `${(value * 100).toFixed(1)}%`;
+  if (unit === "currency" && currency === "INR") return `${indian.format(value / 1e7)} cr`;
   return compact.format(value);
 }
 
-function Statement({ block, labels }: { block: StatementBlock; labels: string[] }) {
+/** Which filings a mapping version standardizes. */
+export function filingSource(mapping: string): string {
+  return mapping.startsWith("ind-as") ? "NSE filings (Ind-AS)" : "SEC filings";
+}
+
+function Statement({ block, labels, currency }: { block: StatementBlock; labels: string[]; currency: string | null }) {
   return <div className="instrument-grid tk-fin__grid">
     <table aria-label={`${titles[block.statement]} statement`}>
       <thead><tr><th scope="col">{titles[block.statement]}</th>{labels.map(l => <th key={l} scope="col" className="t-num">{l}</th>)}</tr></thead>
       <tbody>{block.rows.map(row => <tr key={row.metric}>
         <th scope="row">{row.label}</th>
-        {row.values.map((v, i) => <td key={i} className="t-num" title={row.methods[i] ? methods[row.methods[i]!] ?? row.methods[i]! : undefined}>{figure(v, row.unit)}</td>)}
+        {row.values.map((v, i) => <td key={i} className="t-num" title={row.methods[i] ? methods[row.methods[i]!] ?? row.methods[i]! : undefined}>{figure(v, row.unit, currency)}</td>)}
       </tr>)}</tbody>
     </table>
   </div>;
@@ -80,21 +88,21 @@ export function Fundamentals({ listingId }: { listingId: string }) {
     <WatchToggle listingId={listingId} />
     <Segmented label="Fundamentals period" value={basis} onChange={setBasis} options={bases} />
   </>}
-    footer={data && data.periods.length > 0 && <span>SEC filings, standardized ({data.mapping}){data.currency ? ` · ${data.currency}` : ""} · known as of {formatDate(data.known_at?.slice(0, 10))}. Hover a figure to see how it was derived.</span>}>
+    footer={data && data.periods.length > 0 && <span>{filingSource(data.mapping)}, standardized ({data.mapping}){data.currency ? ` · ${data.currency}${data.currency === "INR" ? " (amounts in crore)" : ""}` : ""} · known as of {formatDate(data.known_at?.slice(0, 10))}. Hover a figure to see how it was derived.</span>}>
     {Boolean(remote.error) && <p role="alert" className="notice notice--error">{errorMessage(remote.error, "Fundamentals could not be loaded.")}</p>}
     {!data && !remote.error && <p role="status" className="md-loading">Loading fundamentals…</p>}
-    {data && !data.periods.length && <p className="md-empty">No standardized fundamentals yet. They are collected for the coverage list (your holdings and watchlist) by a nightly run after 03:30 UTC, so a name added to the watchlist fills in the next morning. US listings only for now.</p>}
+    {data && !data.periods.length && <p className="md-empty">No standardized fundamentals yet. They are collected for the coverage list (your holdings and watchlist) by a nightly run (US after 03:30 UTC from SEC filings; India after 20:30 IST from NSE filings), so a name added to the watchlist fills in the next day. US and Indian listings are supported.</p>}
     {data && data.periods.length > 0 && <>
       {series && <div className="tk-fin__chart">
         {charted.length > 1 && <Segmented label="Charted metric" value={series.metric} onChange={setMetric}
           options={charted.map(m => ({ id: m, label: rows.find(r => r.metric === m)?.label ?? m }))} />}
         <SignedBars label={`${series.label} by period`} bars={data.labels.map((label, i) => ({
-          key: data.periods[i], label, value: series.values[i], display: figure(series.values[i], series.unit),
+          key: data.periods[i], label, value: series.values[i], display: figure(series.values[i], series.unit, data.currency),
         }))} />
       </div>}
       {blocks.length > 1 && <Segmented label="Statement" value={shown!.statement} onChange={setStatement}
         options={blocks.map(b => ({ id: b.statement, label: titles[b.statement] }))} />}
-      {shown && <Statement block={shown} labels={data.labels} />}
+      {shown && <Statement block={shown} labels={data.labels} currency={data.currency} />}
     </>}
   </Panel>;
 }

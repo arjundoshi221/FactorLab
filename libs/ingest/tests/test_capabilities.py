@@ -15,6 +15,12 @@ from typing import ClassVar
 import pytest
 
 from factorlab.ingest.datasets import DATASETS, Capabilities, EntityRef, FetchUnit
+from factorlab.ingest.datasets.earnings import (
+    EarningsEventRecord,
+    EarningsEventsSource,
+    EstimateRecord,
+    EstimatesSource,
+)
 from factorlab.ingest.datasets.fundamentals import (
     CompanyRef,
     CompanyRequest,
@@ -129,3 +135,82 @@ def test_filing_record_requires_aware_acceptance_time():
         FundamentalFilingRecord(
             ISSUER, "A-1", "10-Q", date(2026, 11, 1), "", accepted_at=datetime(2026, 11, 1)
         )
+
+
+# -- F-053: earnings and estimates -------------------------------------------------
+
+
+class PaidConsensus(EstimatesSource):
+    """A stand-in paid consensus vendor (EODHD, FMP): one subclass, no other change."""
+
+    provider: ClassVar[str] = "paidvendor"
+    capabilities: ClassVar[Capabilities] = Capabilities(markets=frozenset({"USA"}))
+
+    def __init__(self, settings=None, *, instance: str = "paidvendor") -> None:
+        self.instance = instance
+
+    def plan(self, request: CompanyRequest) -> Sequence[FetchUnit]:
+        return [
+            FetchUnit(f"consensus:{c.padded}", f"{self.instance}:consensus")
+            for c in request.companies
+        ]
+
+    def fetch(self, unit: FetchUnit) -> RawCapture:
+        return RawCapture(body=b"{}", request_key=unit.name, transport="http", fetched_at=NOW)
+
+    def normalize(self, capture: RawCapture) -> Sequence[EstimateRecord]:
+        common = {"issuer": ISSUER, "metric": "eps", "observed_at": NOW, "basis": "adjusted"}
+        return [
+            EstimateRecord(
+                **common,
+                kind="consensus_mean",
+                value=Decimal("2.1"),
+                fiscal_year=2027,
+                fiscal_period="Q1",
+                analyst_count=31,
+            ),
+            EstimateRecord(
+                **common,
+                kind="consensus_high",
+                value=Decimal("2.4"),
+                fiscal_year=2027,
+                fiscal_period="Q1",
+            ),
+            EstimateRecord(
+                **common,
+                kind="analyst",
+                value=Decimal("2.2"),
+                fiscal_year=2027,
+                fiscal_period="FY",
+                broker="Some Broker",
+                analyst="A. Analyst",
+            ),
+        ]  # type: ignore[arg-type]
+
+
+def test_earnings_datasets_require_their_capabilities():
+    assert DATASETS["fundamentals.earnings_events"].capability is EarningsEventsSource
+    assert DATASETS["fundamentals.estimates"].capability is EstimatesSource
+
+
+def test_a_paid_consensus_vendor_registers_and_meets_the_contract():
+    from factorlab.testkit.source_conformance import CAPABILITY_CHECKS
+
+    registry = Registry()
+    registry.register(PaidConsensus)
+    source = PaidConsensus()
+    records = list(
+        source.normalize(source.fetch(source.plan(CompanyRequest("USA", (CompanyRef("1"),)))[0]))
+    )
+    CAPABILITY_CHECKS[EstimatesSource](PaidConsensus, "paid", records)
+
+
+def test_estimate_and_event_records_validate():
+    with pytest.raises(ValueError):  # a count needs a rating bucket
+        EstimateRecord(ISSUER, "recommendation", "count", Decimal(3), NOW)
+    with pytest.raises(ValueError):  # a fiscal period needs its year
+        EstimateRecord(ISSUER, "eps", "consensus_mean", Decimal(1), NOW, fiscal_period="Q1")
+    with pytest.raises(ValueError):
+        EarningsEventRecord(ISSUER, "FY2026Q5", "reported", NOW, fiscal_quarter=5)
+    with pytest.raises(ValueError):  # naive observation time
+        EarningsEventRecord(ISSUER, "k", "scheduled", datetime(2026, 12, 1))

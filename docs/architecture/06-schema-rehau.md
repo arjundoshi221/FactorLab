@@ -1256,9 +1256,10 @@ rows are the canonical set used by snapshots. Vendor tags (`us-gaap`, `ifrs`)
 land as `line_items` rows too; a mapping job produces standardized rows.
 Mapping revisions bump `ref.dataset_versions('fundamentals.snapshots_pit_eom')`.
 
-### `fundamentals.consensus_estimates`, `holdings_13f`, `holdings_nport`, `insider_form4`
+### `holdings_13f`, `holdings_nport`, `insider_form4`
 
-Same pattern: filing header + line items + optional PIT snapshot MV.
+Same pattern: filing header + line items + optional PIT snapshot MV. (The consensus
+estimates once named here are `fundamentals.estimates`, forward Wave 19.)
 
 ---
 
@@ -4841,4 +4842,125 @@ CREATE TABLE research.coverage (
 )
 ENGINE = ReplacingMergeTree(version)
 ORDER BY (listing_id, reason);
+```
+
+## Earnings events and estimates (forward Wave 19)
+
+[F-053](../features/F-053-earnings-and-estimates.md) adds the earnings calendar, reported
+surprises, analyst consensus and company guidance. Both tables are **append-only
+snapshots**: a row records what one source said about one event or estimate at
+`observed_at`, and a later change is a new row, never an overwrite. The sink skips a row
+whose values equal what that source last said, so an unchanged daily fetch writes nothing.
+A source's feeds may each know part of an event (a calendar row knows the date, a surprise
+row the fiscal period end), so the sink compares with, and writes, the source's merged
+state: every stored row is the full picture at its `observed_at`. `observed_at` is the
+moment the value became known: the regulator's acceptance time for a filing (an 8-K
+earnings release), the fetch time for a vendor snapshot. Point-in-time reads take, per
+key, the newest row with `observed_at <= as_of`.
+Both partition by `toYear(observed_at)`: a backfill lands in the current year, so a full
+history never fans out over many partitions.
+
+### `fundamentals.earnings_events`
+
+One row per source, event and observation. `event_key` is stable per source and event:
+`FY<year>Q<quarter>` for vendors that name the fiscal quarter, the accession number for an
+SEC 8-K Item 2.02 release (whose fiscal quarter the reader infers from the issuer's
+statement period ends). `eps_basis` is `adjusted` for vendor non-GAAP EPS.
+
+```sql
+CREATE TABLE fundamentals.earnings_events (
+    entity_id          UUID,                          -- issuer, FK ref.entities
+    event_key          String,                        -- 'FY2026Q3' or an accession number
+    status             LowCardinality(String),        -- 'scheduled','reported'
+    report_date        Nullable(Date),                -- New York date of the release
+    report_time        LowCardinality(String),        -- 'bmo','amc','dmh','unknown'
+    fiscal_year        Nullable(UInt16),
+    fiscal_quarter     Nullable(UInt8),               -- 1..4
+    period_end         Nullable(Date),
+    eps_actual         Nullable(Decimal(38,4)),
+    eps_estimate       Nullable(Decimal(38,4)),       -- consensus as the source reports it
+    revenue_actual     Nullable(Decimal(38,4)),
+    revenue_estimate   Nullable(Decimal(38,4)),
+    eps_basis          LowCardinality(String),        -- 'gaap','adjusted','unknown'
+    currency_code      Nullable(FixedString(3)),
+    accession_number   Nullable(String),              -- SEC filing that announced it
+    observed_at        DateTime64(3, 'UTC'),          -- when this became known
+    source, raw_id, as_of_time, ingested_at, version
+)
+ENGINE = ReplacingMergeTree(version)
+PARTITION BY toYear(observed_at)
+ORDER BY (entity_id, source, event_key, observed_at);
+```
+
+### `fundamentals.estimates`
+
+Replaces the deferred `consensus_estimates`. One row per source, metric, estimate kind,
+period, analyst and observation. `estimate_kind` is `consensus_mean`, `consensus_median`,
+`consensus_high`, `consensus_low`, `guidance_low`, `guidance_mid`, `guidance_high`,
+`analyst` (one analyst's figure, with `broker` and `analyst` named) or `count`
+(recommendation counts per `bucket`: `strong_buy`, `buy`, `hold`, `sell`, `strong_sell`).
+`fiscal_year = 0` and `fiscal_period = ''` when the estimate names no fiscal period;
+`period_end` is then the snapshot month (recommendation trends) or empty.
+
+```sql
+CREATE TABLE fundamentals.estimates (
+    entity_id          UUID,
+    metric             LowCardinality(String),        -- 'eps','revenue','price_target','recommendation'
+    estimate_kind      LowCardinality(String),        -- 'consensus_mean','guidance_low','analyst','count',...
+    bucket             LowCardinality(String),        -- rating bucket for counts, else ''
+    basis              LowCardinality(String),        -- 'gaap','adjusted','unknown'
+    fiscal_year        UInt16,                        -- 0 = no fiscal period
+    fiscal_period      LowCardinality(String),        -- 'Q1'..'Q4','FY' or ''
+    period_end         Nullable(Date),
+    value              Decimal(38,4),
+    currency_code      Nullable(FixedString(3)),
+    analyst_count      Nullable(UInt32),
+    broker             String,                        -- '' for consensus rows
+    analyst            String,
+    document_id        Nullable(UUID),                -- research document it was extracted from
+    observed_at        DateTime64(3, 'UTC'),
+    source, raw_id, as_of_time, ingested_at, version
+)
+ENGINE = ReplacingMergeTree(version)
+PARTITION BY toYear(observed_at)
+ORDER BY (entity_id, metric, estimate_kind, bucket, fiscal_year, fiscal_period,
+          ifNull(period_end, toDate(0)), source, broker, analyst, observed_at);
+```
+
+## Forward Wave 20: India shareholding (F-056)
+
+India fundamentals ([ADR-0021](../decisions/0021-india-fundamentals-source-and-relay.md))
+reuse `fundamentals.filings` / `line_items` (taxonomies `ind-as` and `ind-as-sa`),
+`fundamentals.earnings_events` (results dates from board-meeting intimations) and the
+wave-01 `ref.corporate_actions` (dividends, bonuses stored as splits, sub-divisions; no
+announcement time is published, so `as_of_time` is the first fetch). Only the quarterly
+shareholding pattern needs a table.
+
+### `fundamentals.shareholding_patterns`
+
+One row per issuer, period end, category, source and observation. `observed_at` is the
+exchange's dissemination time of the filing, so refetching an unchanged pattern rewrites
+the same key and a revision (a later dissemination for the same period) is a new row.
+Point-in-time reads take, per category, the newest row with `observed_at <= as_of`.
+`category` is `promoter`, `public` or `employee_trusts` from the NSE summary; a fuller
+pattern adds finer categories (`fii`, `dii`, `mutual_funds`, ...) without a schema change.
+Partitioned by `toYear(period_end)`: a pattern is filed once a quarter.
+
+```sql
+CREATE TABLE fundamentals.shareholding_patterns (
+    entity_id          UUID,                          -- issuer, FK ref.entities
+    period_end         Date,                          -- quarter end the pattern describes
+    category           LowCardinality(String),        -- 'promoter','public','employee_trusts',...
+    percent            Nullable(Decimal(9,4)),        -- of total shares, 0..100
+    shares             Nullable(Decimal(38,0)),
+    holders            Nullable(UInt64),
+    pledged_percent    Nullable(Decimal(9,4)),        -- of the category's own shares
+    filing_key         String,                        -- the source's id for the filing
+    revised            Bool,
+    observed_at        DateTime64(3, 'UTC'),          -- exchange dissemination time
+    source, raw_id, as_of_time, ingested_at, version
+)
+ENGINE = ReplacingMergeTree(version)
+PARTITION BY toYear(period_end)
+ORDER BY (entity_id, period_end, category, source, observed_at);
 ```

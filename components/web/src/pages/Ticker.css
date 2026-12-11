@@ -36,3 +36,19 @@
   .tk-top { grid-template-columns: 1fr; }
   .tk-lines li { grid-template-columns: 100px minmax(0, 1fr) auto; }
 }
+
+/* Earnings: next report, surprise bars, reported quarters, consensus and ratings. */
+.tk-earn__h { margin: 14px 0 8px; font-size: var(--fs-s); font-weight: 600; color: var(--muted); }
+.tk-earn__session { color: var(--muted); }
+.tk-earn__next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.tk-earn__next dt { color: var(--muted); font-size: var(--fs-s); }
+.tk-earn__next dd { margin: 2px 0 0; }
+.tk-earn__consensus ul, .tk-earn__ratings ul { list-style: none; margin: 0; padding: 0; }
+.tk-earn__consensus li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.tk-earn__ratings li { display: grid; grid-template-columns: 90px minmax(0, 1fr) 40px; align-items: center; gap: 10px; padding: 2px 0; }
+.tk-earn__bar { height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.tk-earn__bar i { display: block; height: 100%; background: var(--accent); }
+
+@media (max-width: 900px) {
+  .tk-earn__next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

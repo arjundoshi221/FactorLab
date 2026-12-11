@@ -99,3 +99,7 @@ A change here only affects CI and local test runs; roll back with a normal rever
   `<instance>:`, stricter than the engine (which also accepts the bare instance).
 
 **Capability checks (F-052, ADR-0019):** `test_capability_contract` runs `CAPABILITY_CHECKS` for sources that subclass a capability ABC (`FinancialStatementsSource`: taxonomy declared, unit present, no line item without its filing, form present). `FakeClickHouse` keys `fundamentals.filings` by `(entity_id, filing_id)` and `fundamentals.line_items` by the Wave 18 key, and answers the filings-merge read.
+
+**F-053:** `FakeClickHouse` keys `fundamentals.earnings_events` and `fundamentals.estimates` and answers the earnings sink's `STATE_SQL`; the source conformance suite checks `EarningsEventsSource` / `EstimatesSource` records (`_check_events`, `_check_estimates`).
+
+**F-056:** `FakeClickHouse` keys `fundamentals.shareholding_patterns` and `ref.corporate_actions` (`security_id, ex_date, action_id`) and answers `FundamentalsStore.accessions_for`.

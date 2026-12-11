@@ -33,19 +33,27 @@ def test_us_scope_persists_and_protects_other_writers(runner, tmp_path):
         runner.configure_scope(tmp_path, "ingest-india", planning=False)
 
 
-@pytest.mark.parametrize("service", ["futures-us", "indexes-us", "fundamentals-us"])
-def test_service_scope_adds_one_service_and_protects_its_unit(runner, tmp_path, service):
+@pytest.mark.parametrize(
+    ("service", "unit"),
+    [
+        ("futures-us", "ingest-us"),
+        ("indexes-us", "ingest-us"),
+        ("fundamentals-us", "ingest-us"),
+        ("fundamentals-in", "ingest-india"),
+    ],
+)
+def test_service_scope_adds_one_service_and_protects_its_unit(runner, tmp_path, service, unit):
     runner.configure_scope(tmp_path, service, planning=True)
-    assert {service: "ingest-us"} == runner.SERVICES
+    assert {service: unit} == runner.SERVICES
     assert [service] == runner.DAEMONS
-    assert "factorlab-ingest-us-1" in runner.PROTECTED
+    assert f"factorlab-{unit}-1" in runner.PROTECTED
     assert "factorlab-universe-us-1" in runner.PROTECTED
     assert f"factorlab-{service}-1" not in runner.PROTECTED
     # The new service is absent from the live model: nothing to stop or pin for rollback.
-    assert runner.live({"services": {"ingest-us": {}, "universe-us": {}}}) == []
+    assert runner.live({"services": {unit: {}, "universe-us": {}}}) == []
     assert runner.live({"services": {service: {}}}) == [service]
     with pytest.raises(RuntimeError, match="differs"):
-        runner.configure_scope(tmp_path, "ingest-us", planning=False)
+        runner.configure_scope(tmp_path, unit, planning=False)
 
 
 def test_restore_removes_services_the_trial_added(runner, tmp_path, monkeypatch):

@@ -1,9 +1,10 @@
 """Concept mappers: one vendor taxonomy -> canonical metrics (ADR-0019, F-052).
 
 :class:`ConceptMapper` is the abstract layer between a statements vendor and everything
-downstream. :class:`UsGaapMapper` reads SEC XBRL (us-gaap / dei) facts; a later EODHD or
-FMP statements feed gets its own mapper over its own field names, and models never see
-the difference.
+downstream. :class:`YamlConceptMapper` implements it over a packaged concepts YAML (tag
+priority, units, derivations); :class:`UsGaapMapper` is the one for SEC XBRL (us-gaap /
+dei) facts, and an Ind-AS or EODHD mapper is another subclass naming its own YAML, so
+models never see the difference.
 
 ``map`` is stateless and pure: given the facts known at one moment (the latest version of
 each reported value), it returns every canonical value they support, with the
@@ -16,7 +17,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from importlib import resources
@@ -29,6 +30,8 @@ from factorlab.fundamentals.periods import FiscalCalendar, contiguous, months
 
 # Bump whenever concepts_us_gaap.yaml or the derivation rules change output.
 MAPPING_VERSION = "us-gaap-1"
+# Bump whenever concepts_ind_as.yaml, IndAsMapper or the derivation rules change output.
+IND_AS_MAPPING_VERSION = "ind-as-1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,18 +103,26 @@ class ConceptMapper(ABC):
         """Facts known at one moment (one entity, latest version each) -> canonical values."""
 
 
-class UsGaapMapper(ConceptMapper):
-    taxonomies: ClassVar[frozenset[str]] = frozenset({"us-gaap", "dei"})
-    version: ClassVar[str] = MAPPING_VERSION
+class YamlConceptMapper(ConceptMapper):
+    """A mapper driven by a packaged concepts YAML; subclasses name the file.
+
+    Subclasses set ``concepts_file`` (a resource of ``factorlab.fundamentals``),
+    ``default_taxonomy`` (prefix for unqualified tags in it), ``taxonomies`` and
+    ``version``. The derivations (year-to-date differences, TTM, formulas, dominant
+    currency) are shared by every taxonomy.
+    """
+
+    concepts_file: ClassVar[str]
+    default_taxonomy: ClassVar[str]
 
     def __init__(self, concepts: Mapping[str, ConceptSpec] | None = None) -> None:
         if concepts is None:
             text = (
                 resources.files("factorlab.fundamentals")
-                .joinpath("concepts_us_gaap.yaml")
+                .joinpath(self.concepts_file)
                 .read_text(encoding="utf-8")
             )
-            concepts = load_concepts(text, default_taxonomy="us-gaap")
+            concepts = load_concepts(text, default_taxonomy=self.default_taxonomy)
         self._specs = dict(concepts)
         self._wanted = {tag for spec in self._specs.values() for tag in spec.tags}
 
@@ -206,6 +217,10 @@ class UsGaapMapper(ConceptMapper):
             )
         return out
 
+    def _calendar(self, facts: Sequence[ReportedFact]) -> FiscalCalendar:
+        """The fiscal calendar the labels come from (default: the 12-month periods)."""
+        return FiscalCalendar.from_periods((f.period_start, f.period_end) for f in facts)
+
     # -- map ----------------------------------------------------------------------
 
     def map(self, facts: Sequence[ReportedFact]) -> Sequence[StandardizedFact]:
@@ -216,7 +231,7 @@ class UsGaapMapper(ConceptMapper):
             raise ValueError(f"map() takes one entity at a time, got {len(entities)}")
         [entity] = entities
         currency = self._currency(facts)
-        calendar = FiscalCalendar.from_periods((f.period_start, f.period_end) for f in facts)
+        calendar = self._calendar(facts)
         by_tag: dict[str, list[ReportedFact]] = defaultdict(list)
         for f in facts:
             if f.tag in self._wanted:
@@ -287,7 +302,73 @@ class UsGaapMapper(ConceptMapper):
         return out
 
 
-_MAPPERS: dict[str, type[ConceptMapper]] = {"us-gaap": UsGaapMapper}
+class UsGaapMapper(YamlConceptMapper):
+    """SEC XBRL facts (us-gaap / dei) over ``concepts_us_gaap.yaml``."""
+
+    concepts_file: ClassVar[str] = "concepts_us_gaap.yaml"
+    default_taxonomy: ClassVar[str] = "us-gaap"
+    taxonomies: ClassVar[frozenset[str]] = frozenset({"us-gaap", "dei"})
+    version: ClassVar[str] = MAPPING_VERSION
+
+
+class IndAsMapper(YamlConceptMapper):
+    """NSE/SEBI results XBRL (Ind-AS) over ``concepts_ind_as.yaml`` (F-056, ADR-0021).
+
+    Indian companies file consolidated and standalone results side by side; the NSE
+    source tags them ``ind-as`` and ``ind-as-sa``. One company is mapped on one basis:
+    consolidated whenever any consolidated fact is known at that moment, standalone
+    otherwise (a company without subsidiaries files only standalone). Mixing the two
+    would sum quarters from different reporting entities into one TTM.
+    """
+
+    concepts_file: ClassVar[str] = "concepts_ind_as.yaml"
+    default_taxonomy: ClassVar[str] = "ind-as"
+    taxonomies: ClassVar[frozenset[str]] = frozenset({"ind-as", "ind-as-sa"})
+    version: ClassVar[str] = IND_AS_MAPPING_VERSION
+    STANDALONE: ClassVar[str] = "ind-as-sa"
+
+    def _calendar(self, facts: Sequence[ReportedFact]) -> FiscalCalendar:
+        """Year ends from annual periods, plus those implied by year-to-date periods.
+
+        Every SEBI results filing reports year-to-date flows that start on the first day
+        of the fiscal year, so its year end (start + 1 year - 1 day) is known from the
+        first quarter on; US filers have to wait for their first 10-K. Indian fiscal
+        years are a fixed calendar (almost always April to March), so the latest year end
+        is repeated over every year the facts span: an old filing that reports only its
+        quarter is labelled too, rather than against the next known year end.
+        """
+        ends = set(super()._calendar(facts).year_ends)
+        for f in facts:
+            if f.period_start is not None and months(f.period_start, f.period_end) in (6, 9):
+                ends.add(_day_before_next_year(f.period_start))
+        if not ends:
+            return FiscalCalendar(())
+        anchor = max(ends)
+        years = range(min(f.period_end for f in facts).year, max(ends).year + 1)
+        return FiscalCalendar({*ends, *(_same_day(anchor, year) for year in years)})
+
+    def map(self, facts: Sequence[ReportedFact]) -> Sequence[StandardizedFact]:
+        consolidated = [f for f in facts if f.taxonomy == self.default_taxonomy]
+        if consolidated:
+            return super().map(consolidated)
+        standalone = [
+            replace(f, tag=f"{self.default_taxonomy}:{f.concept}")
+            for f in facts
+            if f.taxonomy == self.STANDALONE
+        ]
+        return super().map(standalone)
+
+
+def _day_before_next_year(start: date) -> date:
+    return _same_day(start, start.year + 1) - timedelta(days=1)
+
+
+def _same_day(day: date, year: int) -> date:
+    """``day`` moved to ``year`` (29 February becomes 28 February)."""
+    return date(year, day.month, min(day.day, 28 if day.month == 2 else day.day))
+
+
+_MAPPERS: dict[str, type[ConceptMapper]] = {"us-gaap": UsGaapMapper, "ind-as": IndAsMapper}
 
 
 def mapper_for(taxonomy: str) -> ConceptMapper:
@@ -303,10 +384,13 @@ def register_mapper(taxonomy: str, cls: type[ConceptMapper]) -> None:
 
 
 __all__ = [
+    "IND_AS_MAPPING_VERSION",
     "MAPPING_VERSION",
     "ConceptMapper",
     "ConceptSpec",
+    "IndAsMapper",
     "UsGaapMapper",
+    "YamlConceptMapper",
     "load_concepts",
     "mapper_for",
     "register_mapper",

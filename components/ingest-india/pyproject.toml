@@ -1,9 +1,10 @@
 [project]
 name = "factorlab-component-ingest-india"
 version = "0.1.0"
-description = "NSE equities and stock futures from Upstox into ClickHouse v2."
+description = "NSE equities and stock futures from Upstox, and NSE fundamentals, into ClickHouse v2."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "factorlab-provider-nse",
     "factorlab-core",
     "factorlab-runtime",
     "factorlab-calendars",
@@ -22,6 +23,7 @@ dependencies = [
 factorlab-ingest-india = "factorlab.components.ingest_india.cli:main"
 
 [tool.uv.sources]
+factorlab-provider-nse = { workspace = true }
 factorlab-core = { workspace = true }
 factorlab-runtime = { workspace = true }
 factorlab-calendars = { workspace = true }

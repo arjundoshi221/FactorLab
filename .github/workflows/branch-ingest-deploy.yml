@@ -3,7 +3,7 @@ name: Branch ingestion trial release
 # A tagged, CI-green commit on main replaces (or adds) the ingestion
 # services of one scope through deploy/testing/ingest_trial.py: plan, apply, verify,
 # with the preceding model restored on a failed startup. Tag ingest-trial/<scope>/<sha12>,
-# scope one of futures-us, indexes-us or fundamentals-us (each adds only that service), ingest-us,
+# scope one of futures-us, indexes-us, fundamentals-us or fundamentals-in (each adds only that service), ingest-us,
 # ingest-india, ingest-broker.
 # Normal release tags are untouched; schema migrations are never run here.
 on:
@@ -39,11 +39,11 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          [[ $TAG =~ ^ingest-trial/(futures-us|indexes-us|fundamentals-us|ingest-us|ingest-india|ingest-broker)/([0-9a-f]{12})$ ]] || {
+          [[ $TAG =~ ^ingest-trial/(futures-us|indexes-us|fundamentals-us|fundamentals-in|ingest-us|ingest-india|ingest-broker)/([0-9a-f]{12})$ ]] || {
             echo "Invalid ingestion trial tag" >&2; exit 1; }
           scope=${BASH_REMATCH[1]}
           short=${BASH_REMATCH[2]}
-          case $scope in futures-us|indexes-us|fundamentals-us) unit=ingest-us ;; *) unit=$scope ;; esac
+          case $scope in futures-us|indexes-us|fundamentals-us) unit=ingest-us ;; fundamentals-in) unit=ingest-india ;; *) unit=$scope ;; esac
           commit=$(git rev-parse HEAD)
           [[ ${commit:0:12} == "$short" ]] || { echo "Tag does not name its commit" >&2; exit 1; }
           git fetch --no-tags origin main
