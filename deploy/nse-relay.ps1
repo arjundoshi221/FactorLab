@@ -31,12 +31,15 @@ param(
     [switch]$Register,
     [string]$VpsHost = "ubuntu@145.239.75.163",
     [string]$KeyPath = (Join-Path $HOME ".ssh\factorlab_vps_ed25519"),
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepoRoot = "",
     [string]$Only = ""
 )
 
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+
+# Not a parameter default: Windows PowerShell 5.1 leaves $PSScriptRoot empty there under -File.
+if (-not $RepoRoot) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 
 $Remote = "/var/lib/factorlab/app-data/nse-relay"
 $Keep = 3  # bundles kept per symbol and kind (the daemon reads the newest)
@@ -97,7 +100,8 @@ try {
         if ($LASTEXITCODE) { throw "scp of wanted.json exited $LASTEXITCODE" }
     }
     finally {
-        & $Ssh @SshOptions $VpsHost "rm -f $remoteWanted" | Out-Null
+        # sudo: the copy is root-owned and /tmp is sticky.
+        & $Ssh @SshOptions $VpsHost "sudo -n rm -f $remoteWanted" | Out-Null
     }
 
     $relayArgs = @("-I", "-m", "factorlab.sources.nse.relay", "--wanted", $wanted, "--out", $out)
