@@ -114,9 +114,9 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - name: Workflows (actionlint, with shellcheck on every run block)
-        run: uvx --from actionlint-py==1.7.12.25 --with shellcheck-py actionlint
+        run: uvx --from actionlint-py==1.7.12.25 --with shellcheck-py==0.11.0.1 actionlint
       - name: Host scripts (shellcheck)
-        run: uvx --from shellcheck-py shellcheck -S warning deploy/scripts/*.sh deploy/scripts/factorlab-compose
+        run: uvx --from shellcheck-py==0.11.0.1 shellcheck -S warning deploy/scripts/*.sh deploy/scripts/factorlab-compose
       - name: Deploy bundles build
         run: |
           uv sync --frozen --all-packages
